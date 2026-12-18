@@ -78,7 +78,7 @@
 </section>
 
 {{-- PROFIL --}}
-<section id="profil" class="section bg-photo text-white !mt-12 md:!mt-16">
+<section id="profil" class="section bg-surface !mt-12 md:!mt-16">
   <div class="container-x grid md:grid-cols-2 gap-10 md:gap-16 items-center">
     <div class="relative order-2 md:order-1 reveal">
       <div class="relative aspect-[9/7] overflow-hidden rounded-md bg-tint">
@@ -86,19 +86,19 @@
       </div>
     </div>
     <div class="order-1 md:order-2 reveal">
-      <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold">Mengenal Lebih Dekat Desa Kami</h2>
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-primary-deep">Mengenal Lebih Dekat Desa Kami</h2>
       @if(filled($v['profile']['description'] ?? null))
-        <p class="mt-4 text-white/85">{{ $v['profile']['description'] }}</p>
+        <p class="mt-4 text-muted">{{ $v['profile']['description'] }}</p>
       @endif
       @if($v['profile']['has_content'] ?? false)
-        <a href="{{ route('profil-desa') }}" class="btn btn-light mt-6 w-full sm:w-auto">Selengkapnya Tentang Desa</a>
+        <a href="{{ route('profil-desa') }}" class="btn btn-primary mt-6 w-full sm:w-auto">Selengkapnya Tentang Desa</a>
       @endif
     </div>
   </div>
 </section>
 
 {{-- PEMERINTAHAN --}}
-<section id="pemerintahan" class="section bg-tint">
+<section id="pemerintahan" class="section bg-[var(--bg)]">
   <div class="container-x">
     <x-section-heading class="reveal" title="Pemerintahan Desa" text="Perangkat desa yang melayani masyarakat." />
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-8">
@@ -158,9 +158,9 @@
 </section>
 
 {{-- LAYANAN & TRANSPARANSI --}}
-<section id="layanan" class="section bg-photo text-white">
+<section id="layanan" class="section bg-surface">
   <div class="container-x">
-    <x-section-heading class="reveal" :light="true" title="Layanan & Transparansi Publik" text="Informasi terbuka bagi seluruh warga. Dokumen akan tersedia setelah diunggah oleh pemerintah desa." />
+    <x-section-heading class="reveal" title="Layanan & Transparansi Publik" text="Informasi terbuka bagi seluruh warga. Dokumen akan tersedia setelah diunggah oleh pemerintah desa." />
     <div class="grid sm:grid-cols-2 gap-4">
       @foreach($v['transparency'] as $t)
         <a href="{{ url($t['url']) }}" class="panel p-5 sm:p-6 flex items-start gap-4 text-[var(--ink)] hover:border-[var(--primary)] transition-colors">
@@ -176,7 +176,7 @@
 </section>
 
 {{-- GALERI --}}
-<section id="galeri" class="section bg-tint">
+<section id="galeri" class="section bg-[var(--bg)]">
   <div class="container-x">
     <x-section-heading class="reveal" title="Galeri Desa" text="Potret kegiatan dan lingkungan desa." />
     <div class="flex gap-2 mb-6 overflow-x-auto pb-1" role="group" aria-label="Filter galeri">
@@ -194,7 +194,7 @@
 </section>
 
 {{-- KONTAK --}}
-<section id="kontak" class="section bg-[var(--bg)]">
+<section id="kontak" class="section bg-surface">
   <div class="container-x">
     <div class="grid lg:grid-cols-2 overflow-hidden rounded-xl bg-primary-deep text-white reveal">
       <div class="p-6 sm:p-10">
