@@ -179,9 +179,9 @@
 <section id="galeri" class="section bg-[var(--bg)]">
   <div class="container-x">
     <x-section-heading class="reveal" title="Galeri Desa" text="Potret kegiatan dan lingkungan desa." />
-    <div class="flex gap-2 mb-6 overflow-x-auto pb-1" role="group" aria-label="Filter galeri">
-      <button data-filter="all" aria-pressed="true" class="btn btn-ghost shrink-0 aria-pressed:!bg-[var(--primary)] aria-pressed:!text-white">Semua</button>
-      @foreach($cats as $c)<button data-filter="{{ $c }}" aria-pressed="false" class="btn btn-ghost shrink-0 aria-pressed:!bg-[var(--primary)] aria-pressed:!text-white">{{ $c }}</button>@endforeach
+    <div class="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filter galeri">
+      <button data-filter="all" aria-pressed="true" class="chip">Semua</button>
+      @foreach($cats as $c)<button data-filter="{{ $c }}" aria-pressed="false" class="chip">{{ $c }}</button>@endforeach
     </div>
     <div class="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3">
       @foreach($v['gallery'] as $g)
