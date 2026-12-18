@@ -238,7 +238,7 @@
     <div><h3 class="font-bold mb-4">Tautan Cepat</h3><ul class="grid gap-2 text-white/75">
       @foreach($menu as $id => $label)<li><a class="hover:text-white inline-block py-0.5" href="#{{ $id }}">{{ $label }}</a></li>@endforeach</ul></div>
     <div><h3 class="font-bold mb-4">Informasi Publik</h3><ul class="grid gap-2 text-white/75">
-      @foreach($v['transparency'] as $t)<li><a class="hover:text-white inline-block py-0.5" href="#layanan">{{ $t['title'] }}</a></li>@endforeach</ul></div>
+      @foreach($v['transparency'] as $t)<li><a class="hover:text-white inline-block py-0.5" href="{{ url($t['url']) }}">{{ $t['title'] }}</a></li>@endforeach</ul></div>
     <div><h3 class="font-bold mb-4">Kontak</h3><ul class="grid gap-2 text-white/75">
       <li>{{ $v['contact']['address'] }}</li><li>{{ $v['contact']['phone'] }}</li><li>{{ $v['contact']['email'] }}</li></ul></div>
   </div>
