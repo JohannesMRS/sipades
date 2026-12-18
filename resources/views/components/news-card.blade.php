@@ -10,8 +10,8 @@
       <div class="aspect-[16/10] overflow-hidden rounded-md">
         <img class="img-cover" loading="lazy" src="{{ $item['image'] }}" alt="">
       </div>
-      <p class="mt-4 text-sm {{ $warn ? 'text-[var(--warn-text)]' : 'text-primary' }} font-semibold">
-        {{ $item['category'] }} <span class="text-muted font-normal">· {{ $item['date'] }}</span>
+      <p class="mt-4 text-sm flex flex-wrap gap-x-3 {{ $warn ? 'text-[var(--warn-text)]' : 'text-primary' }} font-semibold">
+        <span>{{ $item['category'] }}</span> <time class="text-muted font-normal">{{ $item['date'] }}</time>
       </p>
       <h3 class="mt-1 text-xl sm:text-2xl font-bold group-hover:underline">{{ $item['title'] }}</h3>
       <p class="mt-2 text-muted">{{ $item['excerpt'] }}</p>
@@ -24,8 +24,8 @@
         <img class="img-cover" loading="lazy" src="{{ $item['image'] }}" alt="">
       </div>
       <div class="min-w-0">
-        <p class="text-xs {{ $warn ? 'text-[var(--warn-text)]' : 'text-primary' }} font-semibold">
-          {{ $item['category'] }} <span class="text-muted font-normal">· {{ $item['date'] }}</span>
+        <p class="text-xs flex flex-wrap gap-x-3 {{ $warn ? 'text-[var(--warn-text)]' : 'text-primary' }} font-semibold">
+          <span>{{ $item['category'] }}</span> <time class="text-muted font-normal">{{ $item['date'] }}</time>
         </p>
         <h3 class="mt-1 font-bold leading-snug group-hover:underline">{{ $item['title'] }}</h3>
         <p class="mt-1 text-sm text-muted line-clamp-2">{{ $item['excerpt'] }}</p>

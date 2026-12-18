@@ -23,7 +23,7 @@
           <article class="panel p-5 flex flex-col gap-3">
             <div class="flex items-center gap-3">
               <span class="grid place-items-center size-12 rounded-md bg-primary-soft text-primary-deep"><x-icon name="doc" class="size-6"/></span>
-              <div><p class="text-xs text-muted">{{ $dokumen->category }} · {{ $dokumen->year }}</p><h2 class="font-bold leading-snug text-primary-deep">{{ $dokumen->title }}</h2></div>
+              <div><p class="text-xs text-muted flex flex-wrap gap-x-3"><span>{{ $dokumen->category }}</span> <span>{{ $dokumen->year }}</span></p><h2 class="font-bold leading-snug text-primary-deep">{{ $dokumen->title }}</h2></div>
             </div>
             @if($dokumen->description)<p class="text-sm text-muted line-clamp-3">{{ $dokumen->description }}</p>@endif
             <a href="{{ route('dokumen.download', $dokumen) }}" class="btn btn-primary mt-auto">Unduh Dokumen</a>

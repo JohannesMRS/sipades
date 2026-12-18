@@ -35,7 +35,7 @@
           <a href="{{ $n['href'] }}" class="group flex flex-col h-full">
             <div class="aspect-[16/10] overflow-hidden bg-tint"><img class="img-cover" loading="lazy" src="{{ $n['image'] }}" alt=""></div>
             <div class="p-5 flex flex-col gap-1.5 flex-1">
-              <p class="text-xs font-semibold {{ $n['category'] === 'Pengumuman' ? 'text-[var(--warn-text)]' : 'text-primary' }}">{{ $n['category'] }} <span class="text-muted font-normal">· {{ $n['date'] }}</span></p>
+              <p class="text-xs font-semibold flex flex-wrap gap-x-3 {{ $n['category'] === 'Pengumuman' ? 'text-[var(--warn-text)]' : 'text-primary' }}"><span>{{ $n['category'] }}</span> <time class="text-muted font-normal">{{ $n['date'] }}</time></p>
               <h2 class="font-bold text-lg leading-snug group-hover:underline">{{ $n['title'] }}</h2>
               <p class="text-sm text-muted line-clamp-3">{{ $n['excerpt'] }}</p>
               <span class="link mt-auto pt-2">Baca Selengkapnya</span>
