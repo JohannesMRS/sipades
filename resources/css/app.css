@@ -48,15 +48,16 @@ h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0
 .img-cover { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
 .group:hover .img-cover, .gal-item:hover .img-cover { transform: scale(1.04); }
 
-.reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
-.reveal.in { opacity: 1; transform: none; }
+/* Content stays visible without JavaScript: the hidden start state applies only once <html> has .js */
+.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
 
 dialog#lightbox { border: 0; border-radius: .5rem; padding: 0; max-width: min(94vw, 60rem); background: var(--surface); }
 dialog#lightbox::backdrop { background: rgb(10 30 20 / .8); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
   .img-cover, .btn, #navbar { transition: none; }
 }
 
