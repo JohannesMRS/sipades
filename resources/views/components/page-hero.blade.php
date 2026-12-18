@@ -11,11 +11,11 @@
     <h1 class="mt-3 text-3xl sm:text-4xl md:text-5xl font-extrabold">{{ $title }}</h1>
     <p class="mt-3 max-w-2xl text-white/85">{{ $text }}</p>
     @if($tabs)
-      <div class="mt-7 flex gap-2 overflow-x-auto pb-1" aria-label="Halaman layanan">
+      <nav class="mt-7 flex gap-6 overflow-x-auto border-b border-white/20" aria-label="Halaman layanan">
         @foreach($tabList as [$path, $label])
-          <a href="{{ url('/' . $path) }}" @class(['btn shrink-0', 'btn-light' => request()->is($path), 'btn-outline-light' => !request()->is($path)])>{{ $label }}</a>
+          <a href="{{ url('/' . $path) }}" class="tab shrink-0" @if(request()->is($path)) aria-current="page" @endif>{{ $label }}</a>
         @endforeach
-      </div>
+      </nav>
     @endif
   </div>
 </section>

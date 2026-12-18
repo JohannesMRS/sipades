@@ -3,7 +3,19 @@
   $v = [
     'name' => $setting?->name ?: 'Desa',
     'logo' => $setting?->logo ?: 'images/logo.png',
+    'transparency' => config('village.transparency', []),
+    'contact' => [
+      'address' => $setting?->address ?: config('village.contact.address', '—'),
+      'phone' => $setting?->phone ?: '—',
+      'email' => $setting?->email ?: '—',
+    ],
   ];
+  $activeMenu = match (true) {
+    request()->routeIs('apbdes', 'realisasi', 'pembangunan', 'dokumen') => 'layanan',
+    request()->routeIs('berita', 'berita.show') => 'informasi',
+    request()->routeIs('profil-desa') => 'profil',
+    default => null,
+  };
   $menu = ['beranda' => 'Beranda', 'profil' => 'Profil Desa', 'pemerintahan' => 'Pemerintahan', 'informasi' => 'Informasi', 'potensi' => 'Potensi Desa', 'layanan' => 'Layanan Desa', 'kontak' => 'Kontak'];
 @endphp
 <!DOCTYPE html>
@@ -28,7 +40,7 @@
       <span class="brand font-display font-bold hidden sm:block">{{ $v['name'] }}</span>
     </a>
     <nav class="hidden lg:flex gap-5 xl:gap-7" aria-label="Utama">
-      @foreach($menu as $id => $label)<a href="{{ url('/') }}#{{ $id }}" class="nav-link">{{ $label }}</a>@endforeach
+      @foreach($menu as $id => $label)<a href="{{ url('/') }}#{{ $id }}" @class(['nav-link', 'active' => $activeMenu === $id]) @if($activeMenu === $id) aria-current="page" @endif>{{ $label }}</a>@endforeach
     </nav>
     <button id="nav-toggle" class="burger lg:hidden grid place-items-center size-11 -mr-2" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu">
       <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -36,19 +48,14 @@
   </div>
   <div id="mobile-menu" class="hidden lg:hidden bg-surface border-t border-[var(--line)] shadow-lg">
     <nav class="container-x py-2 grid" aria-label="Seluler">
-      @foreach($menu as $id => $label)<a href="{{ url('/') }}#{{ $id }}" class="py-3.5 font-display font-medium border-b border-[var(--line)] last:border-0">{{ $label }}</a>@endforeach
+      @foreach($menu as $id => $label)<a href="{{ url('/') }}#{{ $id }}" @class(['py-3.5 font-display font-medium border-b border-[var(--line)] last:border-0', 'text-primary' => $activeMenu === $id]) @if($activeMenu === $id) aria-current="page" @endif>{{ $label }}</a>@endforeach
     </nav>
   </div>
 </header>
 
 <main>@yield('content')</main>
 
-<footer class="bg-primary-deep text-white">
-  <div class="container-x py-8 flex flex-wrap justify-between gap-3 text-xs text-white/70">
-    <p>© {{ date('Y') }} {{ $v['name'] }}. Hak cipta dilindungi.</p>
-    <a href="{{ url('/') }}" class="hover:text-white">← Kembali ke beranda</a>
-  </div>
-</footer>
+<x-site-footer :name="$v['name']" :logo="$v['logo']" :menu="$menu" :transparency="$v['transparency']" :contact="$v['contact']" :menu-base="url('/')" :back-link="true" />
 
 <div id="tip" hidden></div>
 <dialog id="lightbox" aria-label="Pratinjau gambar">

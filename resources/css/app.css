@@ -69,6 +69,11 @@ dialog#lightbox::backdrop { background: rgb(15 23 42 / .8); }
 
 
 /* ---- Halaman layanan ---- */
+/* Underlined tabs on the photo hero; the current page carries aria-current="page" */
+.tab { display: inline-flex; align-items: center; min-height: 2.75rem; margin-bottom: -1px; font-weight: 500;
+  color: rgb(255 255 255 / .75); border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+.tab:hover { color: #fff; }
+.tab[aria-current="page"] { color: #fff; border-color: #fff; font-weight: 600; }
 .brand { transition: color .25s; }
 #navbar.solid .brand { color: var(--primary); }
 
