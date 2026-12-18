@@ -3,7 +3,7 @@
 @section('content')
 <x-page-hero title="Realisasi Anggaran" text="Pantau penggunaan anggaran desa: berapa yang direncanakan, berapa yang sudah terpakai, dan berapa yang tersisa." />
 
-<section class="section curve bg-[var(--bg)]">
+<section class="section bg-[var(--bg)]">
   <div class="container-x">
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-4">

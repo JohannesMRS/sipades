@@ -3,7 +3,7 @@
 @section('content')
 <x-page-hero title="APBDes" text="Anggaran Pendapatan dan Belanja Desa: dari mana dana desa berasal dan untuk apa dana tersebut digunakan." />
 
-<section class="section curve bg-[var(--bg)]">
+<section class="section bg-[var(--bg)]">
   <div class="container-x">
     <div class="flex justify-end mb-4">
       <label class="flex items-center gap-2 text-sm font-semibold">Tahun anggaran

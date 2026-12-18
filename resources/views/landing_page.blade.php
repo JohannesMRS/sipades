@@ -78,10 +78,9 @@
 </section>
 
 {{-- PROFIL --}}
-<section id="profil" class="section curve bg-photo text-white !mt-12 md:!mt-16">
+<section id="profil" class="section bg-photo text-white !mt-12 md:!mt-16">
   <div class="container-x grid md:grid-cols-2 gap-10 md:gap-16 items-center">
     <div class="relative order-2 md:order-1 reveal">
-      <div class="absolute inset-0 translate-x-3 translate-y-3 md:translate-x-4 md:translate-y-4 rounded-md border-2 border-[var(--amber)]"></div>
       <div class="relative aspect-[9/7] overflow-hidden rounded-md bg-tint">
         <img class="img-cover" loading="lazy" src="{{ $v['profile']['image'] ?? '/images/desa.jpg' }}" alt="Suasana {{ $v['name'] }}">
       </div>
@@ -99,13 +98,13 @@
 </section>
 
 {{-- PEMERINTAHAN --}}
-<section id="pemerintahan" class="section curve bg-tint dots">
+<section id="pemerintahan" class="section bg-tint">
   <div class="container-x">
     <x-section-heading class="reveal" title="Pemerintahan Desa" text="Perangkat desa yang melayani masyarakat." />
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-8">
       @foreach($v['officials'] as $o)
         <figure class="text-center reveal">
-          <div class="aspect-[4/5] overflow-hidden rounded-t-full border-4 border-white bg-white shadow-sm">
+          <div class="aspect-[4/5] overflow-hidden rounded-md bg-tint">
             <img class="img-cover" loading="lazy" src="{{ $o['photo'] }}" alt="Foto {{ $o['role'] }}">
           </div>
           <figcaption class="mt-4">
@@ -119,7 +118,7 @@
 </section>
 
 {{-- INFORMASI & BERITA --}}
-<section id="informasi" class="section curve bg-surface">
+<section id="informasi" class="section bg-surface">
   <div class="container-x">
     <div class="flex flex-wrap items-end justify-between gap-x-6">
       <x-section-heading class="reveal" title="Informasi & Berita" text="Kabar terbaru, pengumuman penting, dan informasi publik." />
@@ -136,7 +135,7 @@
 </section>
 
 {{-- POTENSI --}}
-<section id="potensi" class="section curve bg-primary-deep text-white">
+<section id="potensi" class="section bg-primary-deep text-white">
   <div class="container-x">
     <x-section-heading class="reveal" :light="true" title="Potensi Desa" text="Wisata, usaha warga, hasil bumi, dan budaya yang menjadi kekuatan desa." />
     <div class="grid grid-cols-2 md:grid-cols-3 auto-rows-[14rem] md:auto-rows-[15rem] gap-3">
@@ -159,16 +158,16 @@
 </section>
 
 {{-- LAYANAN & TRANSPARANSI --}}
-<section id="layanan" class="section curve bg-photo text-white">
+<section id="layanan" class="section bg-photo text-white">
   <div class="container-x">
     <x-section-heading class="reveal" :light="true" title="Layanan & Transparansi Publik" text="Informasi terbuka bagi seluruh warga. Dokumen akan tersedia setelah diunggah oleh pemerintah desa." />
     <div class="grid sm:grid-cols-2 gap-4">
       @foreach($v['transparency'] as $t)
-        <a href="{{ url($t['url']) }}" class="glass rounded-md p-5 sm:p-6 flex items-start gap-4">
-          <span class="grid place-items-center size-12 shrink-0 rounded-md bg-white/15 text-[var(--primary-soft)]"><x-icon :name="$t['icon']" class="size-7"/></span>
+        <a href="{{ url($t['url']) }}" class="panel p-5 sm:p-6 flex items-start gap-4 text-[var(--ink)] hover:border-[var(--primary)] transition-colors">
+          <span class="grid place-items-center size-12 shrink-0 rounded-md bg-primary-soft text-primary"><x-icon :name="$t['icon']" class="size-7"/></span>
           <span>
-            <span class="block font-display font-bold text-lg">{{ $t['title'] }}</span>
-            <span class="block text-sm text-white/80">{{ $t['text'] }}</span>
+            <span class="block font-display font-bold text-lg text-primary-deep">{{ $t['title'] }}</span>
+            <span class="block text-sm text-muted">{{ $t['text'] }}</span>
           </span>
         </a>
       @endforeach
@@ -177,7 +176,7 @@
 </section>
 
 {{-- GALERI --}}
-<section id="galeri" class="section curve bg-tint dots">
+<section id="galeri" class="section bg-tint">
   <div class="container-x">
     <x-section-heading class="reveal" title="Galeri Desa" text="Potret kegiatan dan lingkungan desa." />
     <div class="flex gap-2 mb-6 overflow-x-auto pb-1" role="group" aria-label="Filter galeri">
@@ -195,7 +194,7 @@
 </section>
 
 {{-- KONTAK --}}
-<section id="kontak" class="section curve bg-[var(--bg)]">
+<section id="kontak" class="section bg-[var(--bg)]">
   <div class="container-x">
     <div class="grid lg:grid-cols-2 overflow-hidden rounded-xl bg-primary-deep text-white reveal">
       <div class="p-6 sm:p-10">

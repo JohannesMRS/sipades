@@ -21,7 +21,7 @@
 @endphp
 <x-page-hero title="Informasi & Berita" text="Kabar terbaru, pengumuman penting, dan informasi publik dari desa." :tabs="false" crumb="Informasi" :crumb-url="url('/') . '#informasi'" />
 
-<section class="section curve bg-[var(--bg)]">
+<section class="section bg-[var(--bg)]">
   <div class="container-x">
     <input id="bq" type="search" class="field sm:max-w-md" placeholder="Cari berita" aria-label="Cari berita">
     <div class="mt-4 flex gap-2 overflow-x-auto pb-1" id="bc" role="group" aria-label="Filter kategori">

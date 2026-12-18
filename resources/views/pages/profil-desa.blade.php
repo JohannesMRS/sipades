@@ -6,7 +6,7 @@
 @section('content')
 <x-page-hero title="Profil Desa" :text="$heroText" :tabs="false" crumb="Beranda" :crumb-url="url('/')" />
 
-<section class="section curve bg-[var(--bg)]">
+<section class="section bg-[var(--bg)]">
   <div class="container-x grid gap-6 sm:gap-8">
     @if($hasProfileContent)
       @if($photoUrl || filled($setting?->deskripsi_singkat))

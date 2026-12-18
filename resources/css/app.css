@@ -67,19 +67,6 @@ dialog#lightbox::backdrop { background: rgb(15 23 42 / .8); }
 }
 @media (min-width: 768px) { .bg-photo { background-attachment: fixed; } }
 
-.dots { background-image: radial-gradient(rgb(15 23 42 / .16) 1.3px, transparent 1.3px); background-size: 20px 20px; }
-
-/* Each section slides over the previous one with a big curved top edge */
-.curve {
-  position: relative; margin-top: -2.5rem; border-radius: 2rem 2rem 0 0;
-  padding-top: calc(clamp(3rem, 8vw, 5.5rem) + 1.5rem);
-}
-@media (min-width: 768px) { .curve { margin-top: -3.5rem; border-radius: 3.5rem 3.5rem 0 0; } }
-
-.glass { background: rgb(255 255 255 / .1); backdrop-filter: blur(10px); border: 1px solid rgb(255 255 255 / .25);
-  transition: background .2s ease, transform .2s ease; }
-.glass:hover { background: rgb(255 255 255 / .18); transform: translateY(-2px); }
-@media (prefers-reduced-motion: reduce) { .glass { transition: none; } }
 
 /* ---- Halaman layanan ---- */
 .brand { transition: color .25s; }

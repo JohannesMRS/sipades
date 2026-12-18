@@ -3,7 +3,7 @@
 @section('content')
 <x-page-hero title="Dokumen Publik" text="Tempat warga mencari dan mengunduh dokumen resmi pemerintah desa, seperti peraturan desa, laporan keuangan, dan rencana kerja." />
 
-<section class="section curve bg-[var(--bg)]">
+<section class="section bg-[var(--bg)]">
   <div class="container-x">
     <div class="grid sm:grid-cols-3 gap-3">
       <input id="dq" type="search" value="{{ $search }}" class="field sm:col-span-1" placeholder="Cari dokumen" aria-label="Cari dokumen">

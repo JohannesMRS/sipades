@@ -31,7 +31,7 @@
 @endphp
 <x-page-hero :title="$item['title']" :text="$item['category'] . ' · ' . $item['date']" :tabs="false" crumb="Informasi & Berita" :crumb-url="route('berita')" />
 
-<section class="section curve bg-[var(--bg)]">
+<section class="section bg-[var(--bg)]">
   <div class="container-x grid lg:grid-cols-3 gap-10">
     <article class="lg:col-span-2">
       <div class="aspect-[16/9] overflow-hidden rounded-md bg-tint"><img class="img-cover" src="{{ $item['image'] }}" alt="{{ $item['title'] }}"></div>

@@ -3,7 +3,7 @@
 @section('content')
 <x-page-hero title="Informasi Pembangunan" text="Proyek pembangunan desa yang sudah selesai, sedang berjalan, dan akan dilaksanakan." />
 
-<section class="section curve bg-[var(--bg)]">
+<section class="section bg-[var(--bg)]">
   <div class="container-x">
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-4">
       @foreach([['build','Total Proyek','t'],['doc','Proyek Selesai','d'],['clock','Sedang Berjalan','r'],['map','Akan Dilaksanakan','p']] as [$ic,$lb,$id])
