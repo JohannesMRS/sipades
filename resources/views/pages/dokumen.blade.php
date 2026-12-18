@@ -22,8 +22,8 @@
         @foreach($documents as $dokumen)
           <article class="panel p-5 flex flex-col gap-3">
             <div class="flex items-center gap-3">
-              <span class="grid place-items-center size-12 rounded-md bg-light text-deep"><x-icon name="doc" class="size-6"/></span>
-              <div><p class="text-xs text-muted">{{ $dokumen->category }} · {{ $dokumen->year }}</p><h2 class="font-bold leading-snug text-deep">{{ $dokumen->title }}</h2></div>
+              <span class="grid place-items-center size-12 rounded-md bg-primary-soft text-primary-deep"><x-icon name="doc" class="size-6"/></span>
+              <div><p class="text-xs text-muted">{{ $dokumen->category }} · {{ $dokumen->year }}</p><h2 class="font-bold leading-snug text-primary-deep">{{ $dokumen->title }}</h2></div>
             </div>
             @if($dokumen->description)<p class="text-sm text-muted line-clamp-3">{{ $dokumen->description }}</p>@endif
             <a href="{{ route('dokumen.download', $dokumen) }}" class="btn btn-primary mt-auto">Unduh Dokumen</a>
@@ -32,8 +32,8 @@
       </div>
     @else
       <div class="panel mt-6 px-6 py-16 text-center">
-        <span class="mx-auto grid place-items-center size-20 rounded-full bg-light text-deep"><x-icon name="doc" class="size-10"/></span>
-        <h2 id="et" class="mt-6 text-2xl font-bold text-deep">{{ $search || $category || $year ? 'Dokumen Tidak Ditemukan' : 'Belum Ada Dokumen' }}</h2>
+        <span class="mx-auto grid place-items-center size-20 rounded-full bg-primary-soft text-primary-deep"><x-icon name="doc" class="size-10"/></span>
+        <h2 id="et" class="mt-6 text-2xl font-bold text-primary-deep">{{ $search || $category || $year ? 'Dokumen Tidak Ditemukan' : 'Belum Ada Dokumen' }}</h2>
         <p id="ep" class="mt-2 mx-auto max-w-md text-muted">{{ $search || $category || $year ? 'Belum ada dokumen yang cocok dengan pencarian atau filter Anda. Coba ubah kata kunci atau pilih "Semua".' : 'Dokumen publik desa belum tersedia saat ini. Silakan kunjungi kembali halaman ini untuk mendapatkan informasi dan dokumen terbaru.' }}</p>
         <a href="{{ url('/') }}#layanan" class="btn btn-ghost mt-6">Kembali ke Layanan Desa</a>
       </div>

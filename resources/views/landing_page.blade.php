@@ -66,9 +66,9 @@
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--line)] rounded-lg overflow-hidden border border-[var(--line)] shadow-sm">
       @foreach($v['stats'] as $s)
         <div class="bg-surface p-4 sm:p-6 flex items-center gap-3 sm:gap-4">
-          <span class="text-deep shrink-0 hidden sm:block"><x-icon :name="$s['icon']" class="size-7"/></span>
+          <span class="text-primary-deep shrink-0 hidden sm:block"><x-icon :name="$s['icon']" class="size-7"/></span>
           <div>
-            <p class="font-display text-xl sm:text-3xl font-extrabold text-forest leading-none">{{ $s['value'] }}</p>
+            <p class="font-display text-xl sm:text-3xl font-extrabold text-primary leading-none">{{ $s['value'] }}</p>
             <p class="mt-1 text-xs sm:text-sm text-muted">{{ $s['label'] }}</p>
           </div>
         </div>
@@ -82,7 +82,7 @@
   <div class="container-x grid md:grid-cols-2 gap-10 md:gap-16 items-center">
     <div class="relative order-2 md:order-1 reveal">
       <div class="absolute inset-0 translate-x-3 translate-y-3 md:translate-x-4 md:translate-y-4 rounded-md border-2 border-[var(--amber)]"></div>
-      <div class="relative aspect-[9/7] overflow-hidden rounded-md bg-soft">
+      <div class="relative aspect-[9/7] overflow-hidden rounded-md bg-tint">
         <img class="img-cover" loading="lazy" src="{{ $v['profile']['image'] ?? '/images/desa.jpg' }}" alt="Suasana {{ $v['name'] }}">
       </div>
     </div>
@@ -99,7 +99,7 @@
 </section>
 
 {{-- PEMERINTAHAN --}}
-<section id="pemerintahan" class="section curve bg-soft dots">
+<section id="pemerintahan" class="section curve bg-tint dots">
   <div class="container-x">
     <x-section-heading class="reveal" title="Pemerintahan Desa" text="Perangkat desa yang melayani masyarakat." />
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-8">
@@ -109,7 +109,7 @@
             <img class="img-cover" loading="lazy" src="{{ $o['photo'] }}" alt="Foto {{ $o['role'] }}">
           </div>
           <figcaption class="mt-4">
-            <p class="font-display font-bold leading-snug text-deep">{{ $o['name'] }}</p>
+            <p class="font-display font-bold leading-snug text-primary-deep">{{ $o['name'] }}</p>
             <p class="text-sm text-muted">{{ $o['role'] }}</p>
           </figcaption>
         </figure>
@@ -136,7 +136,7 @@
 </section>
 
 {{-- POTENSI --}}
-<section id="potensi" class="section curve bg-deep text-white">
+<section id="potensi" class="section curve bg-primary-deep text-white">
   <div class="container-x">
     <x-section-heading class="reveal" :light="true" title="Potensi Desa" text="Wisata, usaha warga, hasil bumi, dan budaya yang menjadi kekuatan desa." />
     <div class="grid grid-cols-2 md:grid-cols-3 auto-rows-[14rem] md:auto-rows-[15rem] gap-3">
@@ -144,7 +144,7 @@
         @php
           $span = match($i) { 0 => 'col-span-2 md:row-span-2', 3 => 'col-span-2', 4 => 'col-span-2 md:col-span-1', default => '' };
         @endphp
-        <article class="group relative overflow-hidden rounded-md bg-forest {{ $span }}">
+        <article class="group relative overflow-hidden rounded-md bg-primary {{ $span }}">
           <img class="img-cover absolute inset-0" loading="lazy" src="{{ $p['image'] }}" alt="">
           <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
           <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
@@ -165,7 +165,7 @@
     <div class="grid sm:grid-cols-2 gap-4">
       @foreach($v['transparency'] as $t)
         <a href="{{ url($t['url']) }}" class="glass rounded-md p-5 sm:p-6 flex items-start gap-4">
-          <span class="grid place-items-center size-12 shrink-0 rounded-md bg-white/15 text-[var(--light)]"><x-icon :name="$t['icon']" class="size-7"/></span>
+          <span class="grid place-items-center size-12 shrink-0 rounded-md bg-white/15 text-[var(--primary-soft)]"><x-icon :name="$t['icon']" class="size-7"/></span>
           <span>
             <span class="block font-display font-bold text-lg">{{ $t['title'] }}</span>
             <span class="block text-sm text-white/80">{{ $t['text'] }}</span>
@@ -177,16 +177,16 @@
 </section>
 
 {{-- GALERI --}}
-<section id="galeri" class="section curve bg-soft dots">
+<section id="galeri" class="section curve bg-tint dots">
   <div class="container-x">
     <x-section-heading class="reveal" title="Galeri Desa" text="Potret kegiatan dan lingkungan desa." />
     <div class="flex gap-2 mb-6 overflow-x-auto pb-1" role="group" aria-label="Filter galeri">
-      <button data-filter="all" aria-pressed="true" class="btn btn-ghost shrink-0 aria-pressed:!bg-[var(--forest)] aria-pressed:!text-white">Semua</button>
-      @foreach($cats as $c)<button data-filter="{{ $c }}" aria-pressed="false" class="btn btn-ghost shrink-0 aria-pressed:!bg-[var(--forest)] aria-pressed:!text-white">{{ $c }}</button>@endforeach
+      <button data-filter="all" aria-pressed="true" class="btn btn-ghost shrink-0 aria-pressed:!bg-[var(--primary)] aria-pressed:!text-white">Semua</button>
+      @foreach($cats as $c)<button data-filter="{{ $c }}" aria-pressed="false" class="btn btn-ghost shrink-0 aria-pressed:!bg-[var(--primary)] aria-pressed:!text-white">{{ $c }}</button>@endforeach
     </div>
     <div class="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3">
       @foreach($v['gallery'] as $g)
-        <button class="gal-item aspect-[4/3] rounded-md overflow-hidden bg-forest" data-cat="{{ $g['cat'] }}" data-full="{{ $g['src'] }}" data-alt="{{ $g['alt'] }}" aria-label="Perbesar: {{ $g['alt'] }}">
+        <button class="gal-item aspect-[4/3] rounded-md overflow-hidden bg-primary" data-cat="{{ $g['cat'] }}" data-full="{{ $g['src'] }}" data-alt="{{ $g['alt'] }}" aria-label="Perbesar: {{ $g['alt'] }}">
           <img class="img-cover" loading="lazy" src="{{ $g['src'] }}" alt="{{ $g['alt'] }}">
         </button>
       @endforeach
@@ -197,26 +197,26 @@
 {{-- KONTAK --}}
 <section id="kontak" class="section curve bg-[var(--bg)]">
   <div class="container-x">
-    <div class="grid lg:grid-cols-2 overflow-hidden rounded-xl bg-deep text-white reveal">
+    <div class="grid lg:grid-cols-2 overflow-hidden rounded-xl bg-primary-deep text-white reveal">
       <div class="p-6 sm:p-10">
         <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold">Kontak & Lokasi</h2>
         <ul class="mt-6 grid gap-5">
           @foreach([['pin','Alamat','address'],['phone','Telepon','phone'],['mail','Email','email'],['clock','Jam Operasional','hours']] as [$ic,$lb,$k])
             <li class="flex gap-4">
-              <span class="mt-0.5 text-[var(--light)]"><x-icon :name="$ic" class="size-6"/></span>
+              <span class="mt-0.5 text-[var(--primary-soft)]"><x-icon :name="$ic" class="size-6"/></span>
               <div><p class="font-display font-semibold text-sm">{{ $lb }}</p><p class="text-white/80">{{ $v['contact'][$k] }}</p></div>
             </li>
           @endforeach
         </ul>
         <a href="#" class="btn btn-light mt-8 w-full sm:w-auto">Hubungi Pemerintah Desa</a>
       </div>
-      <div class="relative min-h-72 lg:min-h-0 bg-forest">
+      <div class="relative min-h-72 lg:min-h-0 bg-primary">
         @if($v['contact']['map_embed'])
           <iframe src="{{ $v['contact']['map_embed'] }}" title="Peta lokasi kantor desa" class="absolute inset-0 size-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           <a href="{{ $v['contact']['map_link'] }}" target="_blank" rel="noopener" class="btn btn-light !min-h-10 text-sm absolute bottom-3 left-3 shadow">Buka di Google Maps</a>
         @else
           <div class="h-full min-h-72 grid place-items-center text-center p-6 text-white/80">
-            <div><x-icon name="map" class="size-8 mx-auto text-[var(--light)]"/><p class="mt-2 text-sm">Peta Google Maps akan ditampilkan di sini.</p></div>
+            <div><x-icon name="map" class="size-8 mx-auto text-[var(--primary-soft)]"/><p class="mt-2 text-sm">Peta Google Maps akan ditampilkan di sini.</p></div>
           </div>
         @endif
       </div>
@@ -226,7 +226,7 @@
 </main>
 
 {{-- FOOTER --}}
-<footer class="bg-deep text-white">
+<footer class="bg-primary-deep text-white">
   <div class="container-x py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 text-sm">
     <div>
       <div class="flex items-center gap-2.5">

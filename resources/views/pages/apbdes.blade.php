@@ -14,34 +14,34 @@
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       @foreach([['coins','Total Pendapatan','inc'],['build','Total Belanja','exp'],['chart','Pembiayaan (Netto)','fin'],['area','Total Anggaran','all']] as [$ic,$lb,$id])
         <div class="panel p-4 sm:p-5">
-          <span class="text-deep"><x-icon :name="$ic" class="size-6"/></span>
+          <span class="text-primary-deep"><x-icon :name="$ic" class="size-6"/></span>
           <p class="mt-3 text-sm text-muted">{{ $lb }}</p>
-          <p id="s-{{ $id }}" class="font-display text-lg sm:text-2xl font-extrabold text-forest break-words"></p>
+          <p id="s-{{ $id }}" class="font-display text-lg sm:text-2xl font-extrabold text-primary break-words"></p>
           <p id="n-{{ $id }}" class="text-xs text-muted"></p>
         </div>
       @endforeach
     </div>
 
     <div class="panel p-5 sm:p-6 mt-6">
-      <h2 class="font-bold text-lg text-deep">Realisasi Anggaran</h2>
+      <h2 class="font-bold text-lg text-primary-deep">Realisasi Anggaran</h2>
       <dl class="mt-5 grid sm:grid-cols-3 gap-5">
-        <div><dt class="text-sm text-muted">Dianggarkan</dt><dd id="d-b" class="font-display text-xl sm:text-2xl font-extrabold text-deep break-words"></dd></div>
-        <div><dt class="text-sm text-muted">Terealisasi</dt><dd id="d-r" class="font-display text-xl sm:text-2xl font-extrabold text-forest break-words"></dd></div>
+        <div><dt class="text-sm text-muted">Dianggarkan</dt><dd id="d-b" class="font-display text-xl sm:text-2xl font-extrabold text-primary-deep break-words"></dd></div>
+        <div><dt class="text-sm text-muted">Terealisasi</dt><dd id="d-r" class="font-display text-xl sm:text-2xl font-extrabold text-primary break-words"></dd></div>
         <div><dt class="text-sm text-muted">Sisa anggaran</dt><dd id="d-s" class="font-display text-xl sm:text-2xl font-extrabold text-[var(--warn-text)] break-words"></dd></div>
       </dl>
     </div>
 
     <div class="panel p-5 sm:p-6 mt-6">
-      <h2 class="font-bold text-lg text-deep">Perbandingan Anggaran dan Realisasi</h2>
+      <h2 class="font-bold text-lg text-primary-deep">Perbandingan Anggaran dan Realisasi</h2>
       <div class="mt-2 mb-5 flex flex-wrap gap-4 text-sm">
-        <span class="flex items-center gap-2"><i class="size-3 rounded bg-deep"></i>Anggaran</span>
+        <span class="flex items-center gap-2"><i class="size-3 rounded bg-primary-deep"></i>Anggaran</span>
         <span class="flex items-center gap-2"><i class="size-3 rounded bg-[var(--amber)]"></i>Realisasi</span>
       </div>
       <div id="chart"></div>
     </div>
 
-    <div class="mt-10"><h2 class="text-xl sm:text-2xl font-bold text-deep">Rincian Pendapatan Desa</h2><div id="income" class="mt-4"></div></div>
-    <div class="mt-10"><h2 class="text-xl sm:text-2xl font-bold text-deep">Rincian Belanja Desa</h2><div id="expense" class="mt-4"></div></div>
+    <div class="mt-10"><h2 class="text-xl sm:text-2xl font-bold text-primary-deep">Rincian Pendapatan Desa</h2><div id="income" class="mt-4"></div></div>
+    <div class="mt-10"><h2 class="text-xl sm:text-2xl font-bold text-primary-deep">Rincian Belanja Desa</h2><div id="expense" class="mt-4"></div></div>
   </div>
 </section>
 @endsection
@@ -75,7 +75,7 @@ function draw(y) {
   const groups = [...new Set(I.map(x => x[0]))];
   q('#income').innerHTML = groups.map(g => {
     const rows = I.filter(x => x[0] === g);
-    return `<div class="panel p-4 sm:p-6 mb-4"><h3 class="font-bold text-deep mb-3">${g}</h3>${hdr}${rows.map(x => row(x[1], x[2], x[3])).join('')}${row('Jumlah', sum(rows, x => x[2]), sum(rows, x => x[3]), true)}</div>`;
+    return `<div class="panel p-4 sm:p-6 mb-4"><h3 class="font-bold text-primary-deep mb-3">${g}</h3>${hdr}${rows.map(x => row(x[1], x[2], x[3])).join('')}${row('Jumlah', sum(rows, x => x[2]), sum(rows, x => x[3]), true)}</div>`;
   }).join('');
 
   q('#expense').innerHTML = `<div class="panel p-4 sm:p-6">${hdr}` + Object.entries(BID).map(([k, n]) => {

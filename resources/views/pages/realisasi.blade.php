@@ -9,22 +9,22 @@
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-4">
       @foreach([['area','Total Anggaran','a'],['coins','Total Realisasi','r'],['clock','Sisa Anggaran','s'],['chart','Persentase Realisasi','p']] as [$ic,$lb,$id])
         <div class="panel p-4 sm:p-5">
-          <span class="text-deep"><x-icon :name="$ic" class="size-6"/></span>
+          <span class="text-primary-deep"><x-icon :name="$ic" class="size-6"/></span>
           <p class="mt-3 text-sm text-muted">{{ $lb }}</p>
-          <p id="s-{{ $id }}" class="font-display text-lg sm:text-2xl font-extrabold text-forest break-words"></p>
+          <p id="s-{{ $id }}" class="font-display text-lg sm:text-2xl font-extrabold text-primary break-words"></p>
         </div>
       @endforeach
     </div>
 
     <div class="panel p-5 sm:p-6 mt-6">
-      <h2 class="font-bold text-lg text-deep">Anggaran dan Realisasi per Bidang</h2>
+      <h2 class="font-bold text-lg text-primary-deep">Anggaran dan Realisasi per Bidang</h2>
       <dl class="mt-3 mb-5 grid sm:grid-cols-3 gap-2 text-sm text-muted">
         <div><dt class="font-semibold text-ink inline">Anggaran:</dt> target atau batas dana yang direncanakan.</div>
         <div><dt class="font-semibold text-ink inline">Realisasi:</dt> dana yang sudah dibayarkan.</div>
         <div><dt class="font-semibold text-ink inline">Sisa:</dt> anggaran dikurangi realisasi.</div>
       </dl>
       <div class="mb-4 flex flex-wrap gap-4 text-sm">
-        <span class="flex items-center gap-2"><i class="size-3 rounded bg-deep"></i>Anggaran</span>
+        <span class="flex items-center gap-2"><i class="size-3 rounded bg-primary-deep"></i>Anggaran</span>
         <span class="flex items-center gap-2"><i class="size-3 rounded bg-[var(--amber)]"></i>Realisasi</span>
       </div>
       <div id="chart"></div>
@@ -32,7 +32,7 @@
 
     <div class="panel p-4 sm:p-6 mt-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <h2 class="font-bold text-lg text-deep">Rincian Realisasi per Kegiatan</h2>
+        <h2 class="font-bold text-lg text-primary-deep">Rincian Realisasi per Kegiatan</h2>
         <div class="flex gap-2">
           <button id="dl-xls" class="btn btn-ghost">Unduh Excel</button>
           <button id="dl-pdf" class="btn btn-primary">Unduh PDF</button>

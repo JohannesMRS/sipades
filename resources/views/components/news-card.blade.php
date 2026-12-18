@@ -10,7 +10,7 @@
       <div class="aspect-[16/10] overflow-hidden rounded-md">
         <img class="img-cover" loading="lazy" src="{{ $item['image'] }}" alt="">
       </div>
-      <p class="mt-4 text-sm {{ $warn ? 'text-[var(--warn-text)]' : 'text-forest' }} font-semibold">
+      <p class="mt-4 text-sm {{ $warn ? 'text-[var(--warn-text)]' : 'text-primary' }} font-semibold">
         {{ $item['category'] }} <span class="text-muted font-normal">· {{ $item['date'] }}</span>
       </p>
       <h3 class="mt-1 text-xl sm:text-2xl font-bold group-hover:underline">{{ $item['title'] }}</h3>
@@ -24,7 +24,7 @@
         <img class="img-cover" loading="lazy" src="{{ $item['image'] }}" alt="">
       </div>
       <div class="min-w-0">
-        <p class="text-xs {{ $warn ? 'text-[var(--warn-text)]' : 'text-forest' }} font-semibold">
+        <p class="text-xs {{ $warn ? 'text-[var(--warn-text)]' : 'text-primary' }} font-semibold">
           {{ $item['category'] }} <span class="text-muted font-normal">· {{ $item['date'] }}</span>
         </p>
         <h3 class="mt-1 font-bold leading-snug group-hover:underline">{{ $item['title'] }}</h3>

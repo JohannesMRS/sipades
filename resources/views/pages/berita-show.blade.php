@@ -34,7 +34,7 @@
 <section class="section curve bg-[var(--bg)]">
   <div class="container-x grid lg:grid-cols-3 gap-10">
     <article class="lg:col-span-2">
-      <div class="aspect-[16/9] overflow-hidden rounded-md bg-soft"><img class="img-cover" src="{{ $item['image'] }}" alt="{{ $item['title'] }}"></div>
+      <div class="aspect-[16/9] overflow-hidden rounded-md bg-tint"><img class="img-cover" src="{{ $item['image'] }}" alt="{{ $item['title'] }}"></div>
       <div class="mt-6 grid gap-4 text-base sm:text-lg leading-relaxed max-w-prose">
         @foreach($paras as $p)
           @if(isset($item['content'])){!! \App\Support\NewsHtml::sanitize($p) !!}@else<p>{{ $p }}</p>@endif
@@ -45,7 +45,7 @@
     </article>
     @if($others->isNotEmpty())
       <aside>
-        <h2 class="font-bold text-lg text-deep mb-4">Berita Lainnya</h2>
+        <h2 class="font-bold text-lg text-primary-deep mb-4">Berita Lainnya</h2>
         @foreach($others as $n)<x-news-card :item="$n" />@endforeach
       </aside>
     @endif

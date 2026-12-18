@@ -43,7 +43,7 @@
 
 <main>@yield('content')</main>
 
-<footer class="bg-deep text-white">
+<footer class="bg-primary-deep text-white">
   <div class="container-x py-8 flex flex-wrap justify-between gap-3 text-xs text-white/70">
     <p>© {{ date('Y') }} {{ $v['name'] }}. Hak cipta dilindungi.</p>
     <a href="{{ url('/') }}" class="hover:text-white">← Kembali ke beranda</a>
@@ -66,7 +66,7 @@ const qa = s => [...document.querySelectorAll(s)];
 
 // Horizontal comparison bars: g = [{l: label, b: budget, r: realization}]
 const bars = g => g.map(x => `<div class="mb-5"><p class="text-sm font-semibold mb-1.5">${x.l}</p>` +
-  [['Anggaran', x.b, 'bg-deep'], ['Realisasi', x.r, 'bg-[var(--amber)]']].map(([n, v, c]) =>
+  [['Anggaran', x.b, 'bg-primary-deep'], ['Realisasi', x.r, 'bg-[var(--amber)]']].map(([n, v, c]) =>
     `<div class="flex items-center gap-2 mb-1"><div class="flex-1 h-5 rounded bg-black/5"><div tabindex="0" data-tip="${x.l} · ${n}: ${rp(v)}" class="h-5 rounded ${c}" style="width:${v ? Math.max(2, v / x.b * 100) : 0}%"></div></div><span class="w-20 text-right text-xs text-muted">${cm(v)}</span></div>`).join('') + '</div>').join('');
 
 // Tooltip
