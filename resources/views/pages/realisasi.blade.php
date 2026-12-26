@@ -5,10 +5,15 @@
 
 <section class="section bg-[var(--bg)]">
   <div class="container-x">
+    <div class="flex justify-end">
+      <label class="flex items-center gap-2 text-muted">Tahun anggaran
+        <select id="f-y" class="field !w-auto">@foreach(array_keys($budget['years']) as $y)<option value="{{ $y }}">{{ $y }}</option>@endforeach</select>
+      </label>
+    </div>
 
     <section class="panel p-5 sm:p-8 mt-4 grid lg:grid-cols-[5fr_7fr] gap-6 lg:gap-10 lg:items-end" aria-label="Ringkasan realisasi anggaran">
       <div>
-        <p class="text-muted">Persentase Realisasi</p>
+        <p class="text-muted">Persentase Realisasi <span id="s-year"></span></p>
         <p id="s-p" class="font-display font-extrabold text-primary-deep leading-tight text-[clamp(2.25rem,5vw,3.5rem)] tabular-nums"></p>
         <div class="mt-4 h-3 rounded-full bg-tint overflow-hidden"><div id="s-meter" class="h-full rounded-full bg-primary" style="width:0"></div></div>
         <p id="n-updated" class="mt-3 text-sm text-muted"></p>
@@ -48,11 +53,10 @@
           @endif
         </div>
       </div>
-      <div class="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
         <input id="f-q" type="search" class="field" placeholder="Cari nama kegiatan" aria-label="Cari nama kegiatan">
         <select id="f-b" class="field" aria-label="Filter bidang"><option value="">Semua bidang</option>@foreach($budget['bidang'] as $k => $n)<option value="{{ $k }}">{{ $n }}</option>@endforeach</select>
         <select id="f-s" class="field" aria-label="Filter status"><option value="">Semua status</option><option>Belum Dimulai</option><option>Sedang Berjalan</option><option>Selesai</option></select>
-        <select id="f-y" class="field" aria-label="Tahun anggaran">@foreach(array_keys($budget['years']) as $y)<option value="{{ $y }}">{{ $y }}</option>@endforeach</select>
       </div>
       <div class="mt-5">
         <table class="rt">
@@ -92,6 +96,7 @@ const filtered = () => acts().filter(x =>
 function summary() {
   const A = acts(), b = sum(A, x => x[2]), r = sum(A, x => x[3]);
   set('s-a', rp(b)); set('s-r', rp(r)); set('s-s', rp(b - r)); set('s-p', pc(r, b).toLocaleString('id-ID') + '%');
+  set('s-year', yr());
   const updated = D[yr()].updated; set('n-updated', updated ? `Data diperbarui ${updated} oleh Pemerintah Desa.` : '');
   q('#s-meter').style.width = Math.min(pc(r, b), 100) + '%';
   const fields = Object.entries(BID).map(([k, n]) => { const rows = A.filter(x => x[1] == k); return [n, sum(rows, x => x[2]), sum(rows, x => x[3])]; });
