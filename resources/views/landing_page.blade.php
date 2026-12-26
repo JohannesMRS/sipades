@@ -87,7 +87,7 @@
         <x-section-heading title="Layanan & Transparansi Publik" text="Informasi terbuka bagi seluruh warga. Dokumen akan tersedia setelah diunggah oleh pemerintah desa." />
         @if($v['budget'] ?? null)
           @php $b = $v['budget']; @endphp
-          <div class="tabular-nums">
+          <a href="{{ route('realisasi') }}" class="group block tabular-nums rounded-lg -m-4 p-4 hover:bg-[var(--bg)] transition-colors motion-reduce:transition-none">
             <p class="text-muted">Belanja desa yang sudah terealisasi, tahun anggaran {{ $b['year'] }}</p>
             <p class="font-display font-extrabold leading-none text-primary text-[clamp(3.5rem,8vw,5.5rem)]">{{ str_replace('.', ',', (string) $b['percent']) }}%</p>
             <div class="mt-5 h-3 rounded-full bg-tint overflow-hidden" role="img" aria-label="{{ str_replace(".", ",", (string) $b["percent"]) }} persen belanja terealisasi"><div class="h-full rounded-full bg-primary" style="width: {{ min($b['percent'], 100) }}%"></div></div>
@@ -96,7 +96,11 @@
                 <div><dt class="text-sm text-muted">{{ $label }}</dt><dd class="font-display font-bold text-lg text-primary-deep whitespace-nowrap">{{ $b[$key] }}</dd></div>
               @endforeach
             </dl>
-          </div>
+            <p class="mt-4 text-sm text-muted"><span class="font-semibold text-[var(--ink)]">Realisasi:</span> dana yang sudah dibayarkan.</p>
+            @if($b['has_gap'])
+              <p class="mt-1 text-sm text-muted">Selisih belanja ditutup dari pembiayaan desa.</p>
+            @endif
+          </a>
         @endif
       </div>
       <ul class="border-t border-[var(--line)] reveal">
@@ -277,15 +281,32 @@
     <div class="grid lg:grid-cols-2 overflow-hidden rounded-xl bg-primary-deep text-white reveal">
       <div class="p-6 sm:p-10">
         <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold">Kontak & Lokasi</h2>
+        @php
+          $phoneDigits = preg_replace('/[^0-9+]/', '', (string) ($v['contact']['phone'] ?? ''));
+          $email = (string) ($v['contact']['email'] ?? '');
+          $contactLinks = [
+              'phone' => $phoneDigits !== '' ? 'tel:'.$phoneDigits : null,
+              'email' => filter_var($email, FILTER_VALIDATE_EMAIL) ? 'mailto:'.$email : null,
+          ];
+          $contactAction = $contactLinks['phone'] ?? $contactLinks['email'];
+        @endphp
         <ul class="mt-6 grid gap-5">
           @foreach([['pin','Alamat','address'],['phone','Telepon','phone'],['mail','Email','email'],['clock','Jam Operasional','hours']] as [$ic,$lb,$k])
             <li class="flex gap-4">
               <span class="mt-0.5 text-[var(--primary-soft)]"><x-icon :name="$ic" class="size-6"/></span>
-              <div><p class="font-display font-semibold text-sm">{{ $lb }}</p><p class="text-white/80">{{ $v['contact'][$k] }}</p></div>
+              <div><p class="font-display font-semibold text-sm">{{ $lb }}</p>
+                @if(($contactLinks[$k] ?? null))
+                  <a href="{{ $contactLinks[$k] }}" class="inline-block py-0.5 text-white/80 underline underline-offset-4 decoration-white/40 hover:text-white">{{ $v['contact'][$k] }}</a>
+                @else
+                  <p class="text-white/80">{{ $v['contact'][$k] }}</p>
+                @endif
+              </div>
             </li>
           @endforeach
         </ul>
-        <a href="#" class="btn btn-light mt-8 w-full sm:w-auto">Hubungi Pemerintah Desa</a>
+        @if($contactAction)
+          <a href="{{ $contactAction }}" class="btn btn-light mt-8 w-full sm:w-auto">Hubungi Pemerintah Desa</a>
+        @endif
       </div>
       <div class="relative min-h-72 lg:min-h-0 bg-primary">
         @if($v['contact']['map_embed'])
