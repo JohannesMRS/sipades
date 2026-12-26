@@ -7,6 +7,7 @@ use App\Models\Gallery;
 use App\Models\PerangkatDesa;
 use App\Models\PotensiDesa;
 use App\Models\VillageSetting;
+use App\Services\BudgetDataService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -118,6 +119,8 @@ class AppServiceProvider extends ServiceProvider
                 'map_link' => $mapLink,
             ];
 
+            $village['budget'] = $this->budgetSummary(app(BudgetDataService::class)->all());
+
             if ($news !== []) {
                 $village['news'] = $news;
             }
@@ -130,5 +133,36 @@ class AppServiceProvider extends ServiceProvider
 
             $view->with('v', $village);
         });
+    }
+
+    /**
+     * Summary of the latest active budget year for the home page, or null when no year exists.
+     *
+     * @param  array{years: array<int, array{income: array<int, array<int, mixed>>, activities: array<int, array<int, mixed>>}>}  $budget
+     * @return array{year: int, percent: float, income: string, expense: string, realized: string}|null
+     */
+    private function budgetSummary(array $budget): ?array
+    {
+        $year = array_key_first($budget['years'] ?? []);
+
+        if ($year === null) {
+            return null;
+        }
+
+        $data = $budget['years'][$year];
+        $income = array_sum(array_column($data['income'], 2));
+        $expense = array_sum(array_column($data['activities'], 2));
+        $realized = array_sum(array_column($data['activities'], 3));
+        $compact = fn (int $amount): string => $amount >= 1_000_000_000
+            ? 'Rp '.number_format($amount / 1_000_000_000, 2, ',', '.').' M'
+            : 'Rp '.number_format($amount / 1_000_000, 0, ',', '.').' jt';
+
+        return [
+            'year' => (int) $year,
+            'percent' => $expense > 0 ? round($realized / $expense * 100, 1) : 0.0,
+            'income' => $compact($income),
+            'expense' => $compact($expense),
+            'realized' => $compact($realized),
+        ];
     }
 }

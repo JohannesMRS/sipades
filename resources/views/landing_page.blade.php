@@ -160,17 +160,36 @@
 {{-- LAYANAN & TRANSPARANSI --}}
 <section id="layanan" class="section bg-surface">
   <div class="container-x">
-    <x-section-heading class="reveal" title="Layanan & Transparansi Publik" text="Informasi terbuka bagi seluruh warga. Dokumen akan tersedia setelah diunggah oleh pemerintah desa." />
-    <div class="grid sm:grid-cols-2 gap-4">
-      @foreach($v['transparency'] as $t)
-        <a href="{{ url($t['url']) }}" class="panel p-5 sm:p-6 flex items-start gap-4 text-[var(--ink)] hover:border-[var(--primary)] transition-colors">
-          <span class="grid place-items-center size-12 shrink-0 rounded-md bg-primary-soft text-primary"><x-icon :name="$t['icon']" class="size-7"/></span>
-          <span>
-            <span class="block font-display font-bold text-lg text-primary-deep">{{ $t['title'] }}</span>
-            <span class="block text-sm text-muted">{{ $t['text'] }}</span>
-          </span>
-        </a>
-      @endforeach
+    <div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-start">
+      <div class="reveal">
+        <x-section-heading title="Layanan & Transparansi Publik" text="Informasi terbuka bagi seluruh warga. Dokumen akan tersedia setelah diunggah oleh pemerintah desa." />
+        @if($v['budget'] ?? null)
+          @php($b = $v['budget'])
+          <div class="tabular-nums">
+            <p class="text-muted">Belanja desa yang sudah terealisasi, tahun anggaran {{ $b['year'] }}</p>
+            <p class="font-display font-extrabold leading-none text-primary text-[clamp(3.5rem,8vw,5.5rem)]">{{ str_replace('.', ',', (string) $b['percent']) }}%</p>
+            <div class="mt-5 h-3 rounded-full bg-tint overflow-hidden" role="img" aria-label="{{ str_replace(".", ",", (string) $b["percent"]) }} persen belanja terealisasi"><div class="h-full rounded-full bg-primary" style="width: {{ min($b['percent'], 100) }}%"></div></div>
+            <dl class="mt-7 grid sm:grid-cols-3 gap-4">
+              @foreach([['Pendapatan', 'income'], ['Belanja', 'expense'], ['Terealisasi', 'realized']] as [$label, $key])
+                <div><dt class="text-sm text-muted">{{ $label }}</dt><dd class="font-display font-bold text-lg text-primary-deep whitespace-nowrap">{{ $b[$key] }}</dd></div>
+              @endforeach
+            </dl>
+          </div>
+        @endif
+      </div>
+      <ul class="border-t border-[var(--line)] reveal">
+        @foreach($v['transparency'] as $t)
+          <li class="border-b border-[var(--line)]">
+            <a href="{{ url($t['url']) }}" class="group flex items-center justify-between gap-6 py-5 sm:py-6 text-[var(--ink)]">
+              <span>
+                <span class="block font-display font-bold text-xl text-primary-deep group-hover:text-primary transition-colors">{{ $t['title'] }}</span>
+                <span class="block text-muted">{{ $t['text'] }}</span>
+              </span>
+              <svg viewBox="0 0 24 24" class="size-6 shrink-0 text-primary transition-transform group-hover:translate-x-1 motion-reduce:transition-none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+        @endforeach
+      </ul>
     </div>
   </div>
 </section>
