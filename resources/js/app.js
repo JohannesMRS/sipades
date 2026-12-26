@@ -45,3 +45,11 @@ const fallback = img => {
 };
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG') fallback(e.target); }, true);
 $$('img').forEach(i => { if (i.complete && i.naturalWidth === 0) fallback(i); });
+
+// Charts: load Chart.js only on pages that have a [data-chart] canvas, then hand the helpers to page scripts
+if ($('[data-chart]')) {
+  import('./charts.js').then(charts => {
+    window.sipadesCharts = charts;
+    window.dispatchEvent(new CustomEvent('charts:ready', { detail: charts }));
+  });
+}

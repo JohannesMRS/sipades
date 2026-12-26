@@ -8,6 +8,10 @@
   --on-dark: #FFFFFF; --neutral-bg: #F1F5F9;
   --on-dark-rgb: 255 255 255; --shade-rgb: 15 23 42;
   --focus: var(--primary); --focus-on-dark: var(--on-dark);
+  /* Chart series: validated categorical slots in fixed order (dataviz palette); budget and realization reuse slots 1 and 4 */
+  --chart-series-1: #257de0; --chart-series-2: #f47230; --chart-series-3: #00b894;
+  --chart-series-4: #f2a600; --chart-series-5: #ee7fac; --chart-series-6: #008a17;
+  --chart-budget: var(--chart-series-1); --chart-realized: var(--chart-series-4);
   --font-body: 'Source Sans 3', system-ui, sans-serif;
   --font-display: 'Lexend', system-ui, sans-serif;
 }
