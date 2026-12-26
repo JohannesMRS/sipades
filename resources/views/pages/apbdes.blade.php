@@ -11,10 +11,10 @@
       </label>
     </div>
 
-    {{-- Ringkasan berhierarki: total anggaran sebagai angka utama --}}
+    {{-- Ringkasan berhierarki: total pengeluaran desa sebagai angka utama --}}
     <section class="panel p-5 sm:p-8 grid lg:grid-cols-[5fr_7fr] gap-6 lg:gap-10 lg:items-end" aria-label="Ringkasan APBDes">
       <div>
-        <p class="text-muted">Total Anggaran</p>
+        <p class="text-muted">Total Pengeluaran Desa</p>
         <p id="s-all" class="font-display font-extrabold text-primary-deep leading-tight text-[clamp(1.9rem,3.6vw,2.9rem)] whitespace-nowrap tabular-nums"></p>
         <p id="n-all" class="mt-1 text-sm text-muted"></p>
       </div>
@@ -105,7 +105,7 @@ function draw(y) {
   const fb = pb - kb, fr = pr - kr;
   const ab = eb + kb;
 
-  set('s-all', rp(ab)); set('n-all', 'Belanja + pengeluaran pembiayaan');
+  set('s-all', rp(ab)); set('n-all', 'Belanja ditambah pembayaran pembiayaan (misalnya cicilan atau penyertaan modal)');
   set('s-inc', 'Rp\u00A0' + cm(ib)); set('n-inc', `Realisasi Rp\u00A0${cm(ir)}`);
   set('s-exp', 'Rp\u00A0' + cm(eb)); set('n-exp', `Realisasi Rp\u00A0${cm(er)}`);
   set('s-fin', 'Rp\u00A0' + cm(fb)); set('n-fin', `Penerimaan ${cm(pb)} − pengeluaran ${cm(kb)}`);
