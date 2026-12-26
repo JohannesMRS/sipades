@@ -3,9 +3,9 @@
 @section('content')
 @php
   $items = collect($items->items())->map(function ($berita) {
-      $category = $berita->category?->name ?? 'Berita';
       return [
-          'category' => $category,
+          'category' => $berita->category?->name ?? 'Berita',
+          'category_slug' => $berita->category?->slug ?? '',
           'date' => $berita->published_at?->translatedFormat('j F Y') ?? '—',
           'title' => $berita->title,
           'excerpt' => $berita->excerpt,
@@ -25,13 +25,13 @@
   <div class="container-x">
     <input id="bq" type="search" class="field sm:max-w-md" placeholder="Cari berita" aria-label="Cari berita">
     <div class="mt-4 flex gap-2 overflow-x-auto pb-1" id="bc" role="group" aria-label="Filter kategori">
-      <button data-c="" aria-pressed="true" class="btn btn-ghost shrink-0 aria-pressed:!bg-[var(--primary)] aria-pressed:!text-white">Semua</button>
+      <button data-c="" aria-pressed="{{ $category === '' ? 'true' : 'false' }}" class="btn btn-ghost shrink-0 aria-pressed:!bg-[var(--primary)] aria-pressed:!text-white">Semua</button>
       @foreach($cats as $c)<button data-c="{{ $c->slug }}" aria-pressed="{{ $category === $c->slug ? 'true' : 'false' }}" class="btn btn-ghost shrink-0 aria-pressed:!bg-[var(--primary)] aria-pressed:!text-white">{{ $c->name }}</button>@endforeach
     </div>
 
     <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
       @foreach($items as $n)
-        <article class="news-item panel overflow-hidden" data-cat="{{ $n['category'] }}" data-t="{{ Str::lower($n['title'].' '.$n['excerpt']) }}">
+        <article class="news-item panel overflow-hidden" data-cat="{{ $n['category_slug'] }}" data-t="{{ Str::lower($n['title'].' '.$n['excerpt']) }}">
           <a href="{{ $n['href'] }}" class="group flex flex-col h-full">
             <div class="aspect-[16/10] overflow-hidden bg-tint"><img class="img-cover" loading="lazy" src="{{ $n['image'] }}" alt=""></div>
             <div class="p-5 flex flex-col gap-1.5 flex-1">
@@ -52,7 +52,7 @@
 
 @push('scripts')
 <script>
-const PER = 6, st = { p: 1, c: '', s: '' };
+const PER = 6, st = { p: 1, c: @js($category), s: '' };
 function render() {
   const all = qa('.news-item');
   const m = all.filter(el => (!st.c || el.dataset.cat === st.c) && (!st.s || el.dataset.t.includes(st.s)));
