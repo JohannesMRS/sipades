@@ -58,4 +58,27 @@ class BeritaPublicTest extends TestCase
         $this->get('/berita?q=PBB')->assertOk()->assertSee('Pengumuman Pajak PBB');
         $this->get('/berita?kategori=pengumuman')->assertOk()->assertSee('Pengumuman Pajak PBB');
     }
+
+    public function test_news_index_paginates_beyond_the_first_six_items(): void
+    {
+        $category = BeritaCategory::query()->create(['name' => 'Berita', 'slug' => 'berita']);
+        foreach (range(1, 7) as $number) {
+            Berita::factory()->create([
+                'berita_category_id' => $category->id,
+                'title' => 'Kabar Nomor '.$number,
+                'slug' => 'kabar-nomor-'.$number,
+                'published_at' => now()->subDays($number),
+            ]);
+        }
+
+        $this->get('/berita')
+            ->assertOk()
+            ->assertSee('Menampilkan 1–6 dari 7 berita')
+            ->assertDontSee('Kabar Nomor 7');
+
+        $this->get('/berita?page=2')
+            ->assertOk()
+            ->assertSee('Kabar Nomor 7')
+            ->assertSee('aria-current="page"', false);
+    }
 }
