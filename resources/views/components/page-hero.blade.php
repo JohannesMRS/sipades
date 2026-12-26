@@ -11,7 +11,7 @@
     <h1 class="mt-3 text-3xl sm:text-4xl md:text-5xl font-extrabold">{{ $title }}</h1>
     <p class="mt-3 max-w-2xl text-white/85">{{ $text }}</p>
     @if($tabs)
-      <nav class="mt-7 flex gap-6 overflow-x-auto border-b border-white/20" aria-label="Halaman layanan">
+      <nav class="mt-7 grid grid-cols-2 gap-x-6 sm:flex sm:gap-6 sm:border-b sm:border-white/20" aria-label="Halaman layanan">
         @foreach($tabList as [$path, $label])
           <a href="{{ url('/' . $path) }}" class="tab shrink-0" @if(request()->is($path)) aria-current="page" @endif>{{ $label }}</a>
         @endforeach

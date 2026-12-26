@@ -15,7 +15,7 @@
       @endforeach
     </div>
 
-    <div class="mt-8 flex gap-2 overflow-x-auto pb-1" id="tabs" role="group" aria-label="Filter status">
+    <div class="mt-8 flex flex-wrap gap-2" id="tabs" role="group" aria-label="Filter status">
       @foreach(['' => 'Semua', 'Selesai' => 'Selesai', 'Sedang Berjalan' => 'Sedang Berjalan', 'Akan Dilaksanakan' => 'Akan Dilaksanakan'] as $val => $lb)
         <button data-s="{{ $val }}" aria-pressed="{{ $val === '' ? 'true' : 'false' }}" class="btn btn-ghost shrink-0 aria-pressed:!bg-[var(--primary)] aria-pressed:!text-white">{{ $lb }}</button>
       @endforeach

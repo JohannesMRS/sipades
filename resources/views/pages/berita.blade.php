@@ -26,7 +26,7 @@
       @if($category !== '')<input type="hidden" name="kategori" value="{{ $category }}">@endif
       <input id="bq" name="q" type="search" value="{{ $search }}" class="field sm:max-w-md" placeholder="Cari berita" aria-label="Cari berita">
     </form>
-    <nav class="mt-4 flex gap-2 overflow-x-auto pb-1" aria-label="Filter kategori">
+    <nav class="mt-4 flex flex-wrap gap-2" aria-label="Filter kategori">
       <a href="{{ route('berita', array_filter(['q' => $search])) }}" @if($category === '') aria-current="page" @endif class="btn btn-ghost shrink-0 aria-[current=page]:!bg-[var(--primary)] aria-[current=page]:!text-white">Semua</a>
       @foreach($cats as $c)<a href="{{ route('berita', array_filter(['q' => $search, 'kategori' => $c->slug])) }}" @if($category === $c->slug) aria-current="page" @endif class="btn btn-ghost shrink-0 aria-[current=page]:!bg-[var(--primary)] aria-[current=page]:!text-white">{{ $c->name }}</a>@endforeach
     </nav>
