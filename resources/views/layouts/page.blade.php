@@ -38,7 +38,7 @@
   <div class="container-x flex items-center justify-between h-16 lg:h-[4.5rem] gap-4">
     <a href="{{ url('/') }}" class="flex items-center gap-2.5" aria-label="{{ $v['name'] }}">
       <span class="flex rounded-md bg-white p-1"><img src="{{ asset($v['logo']) }}" alt="Logo {{ $v['name'] }}" class="h-8 w-auto"></span>
-      <span class="brand font-display font-bold hidden sm:block">{{ $v['name'] }}</span>
+      <span class="brand font-display font-bold truncate max-w-[11rem] sm:max-w-none">{{ $v['name'] }}</span>
     </a>
     <nav class="hidden lg:flex gap-5 xl:gap-7" aria-label="Utama">
       @foreach($menu as $id => $label)<a href="{{ $menuUrl($id) }}" @class(['nav-link', 'active' => $activeMenu === $id]) @if($activeMenu === $id) aria-current="page" @endif>{{ $label }}</a>@endforeach

@@ -131,6 +131,7 @@ dialog#lightbox::backdrop { background: rgb(var(--shade-rgb) / .8); }
 .tab:hover { color: var(--on-dark); }
 .tab[aria-current="page"] { color: var(--on-dark); border-color: var(--on-dark); font-weight: 600; }
 .brand { transition: color .25s; }
+#navbar:not(.solid):not([data-solid]) .brand { color: var(--on-dark); }
 #navbar.solid .brand { color: var(--primary); }
 
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; }
