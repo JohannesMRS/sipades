@@ -29,6 +29,19 @@
       </dl>
     </section>
 
+    {{-- Arti istilah anggaran dalam bahasa warga, pola yang sama dengan halaman Realisasi --}}
+    <dl class="panel p-5 sm:p-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3 text-sm text-muted">
+      @foreach([
+        ['Pendapatan', 'uang yang diterima desa dalam satu tahun.'],
+        ['Belanja', 'uang yang dipakai desa untuk kegiatan dan pembangunan.'],
+        ['Pembiayaan (Netto)', 'dana di luar pendapatan dan belanja, misalnya sisa dana tahun lalu atau penyertaan modal ke BUMDes; netto berarti penerimaan dikurangi pengeluarannya.'],
+        ['Pendapatan Transfer', 'dana dari pemerintah, seperti Dana Desa dan Alokasi Dana Desa.'],
+        ['PADes', 'pendapatan dari desa sendiri, misalnya hasil usaha dan sewa aset desa.'],
+      ] as [$term, $meaning])
+        <div><dt class="font-semibold text-[var(--ink)] inline">{{ $term }}:</dt> <dd class="inline">{{ $meaning }}</dd></div>
+      @endforeach
+    </dl>
+
     <div class="grid lg:grid-cols-[5fr_7fr] gap-6">
       <section class="panel p-5 sm:p-8">
         <h2 class="font-bold text-lg text-primary-deep">Sumber Pendapatan</h2>
