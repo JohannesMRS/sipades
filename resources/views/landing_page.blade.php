@@ -86,7 +86,7 @@
   <div class="container-x">
     <div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-start">
       <div class="reveal">
-        <x-section-heading title="Layanan & Transparansi Publik" text="Informasi terbuka bagi seluruh warga. Dokumen akan tersedia setelah diunggah oleh pemerintah desa." />
+        <x-section-heading title="Layanan & Transparansi Publik" text="Informasi terbuka bagi seluruh warga. Dokumen akan tersedia setelah diunggah oleh pemerintah desa." text-class="hidden md:block" />
         @if($v['budget'] ?? null)
           @php $b = $v['budget']; @endphp
           <a href="{{ route('realisasi') }}" class="group block tabular-nums rounded-lg -m-4 p-4 hover:bg-[var(--bg)] transition-colors motion-reduce:transition-none">
