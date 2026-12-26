@@ -101,7 +101,7 @@ const D = @json($budget['years']), BID = @json($budget['bidang']);
 const set = (id, v) => q('#' + id).textContent = v;
 const pctText = (r, b) => Math.round(pc(r, b)).toLocaleString('id-ID') + '%';
 const row = (name, sub, b, r, strong = false) => `<tr class="${strong ? 'font-bold' : ''}">
-  <td data-label="Uraian">${esc(name)}${sub ? `<br><span class="text-muted text-sm font-normal">${esc(sub)}</span>` : ''}</td>
+  <td data-label="Uraian" class="rt-title">${esc(name)}${sub ? `<br><span class="text-muted text-sm font-normal">${esc(sub)}</span>` : ''}</td>
   <td data-label="Anggaran" class="md:text-right tabular-nums">${rp(b)}</td>
   <td data-label="Realisasi" class="md:text-right tabular-nums">${rp(r)}</td>
   <td data-label="%" class="md:text-right tabular-nums">${pctText(r, b)}</td></tr>`;
@@ -129,7 +129,7 @@ function draw(y) {
   qa('[data-year-label]').forEach(el => el.textContent = y);
 
   const compare = [['Pendapatan', ib, ir], ['Belanja', eb, er], ['Pembiayaan (netto)', fb, fr]];
-  q('#compare-table').innerHTML = compare.map(c => `<tr><td data-label="Uraian">${c[0]}</td><td data-label="Anggaran" class="md:text-right tabular-nums">${rp(c[1])}</td><td data-label="Realisasi" class="md:text-right tabular-nums">${rp(c[2])}</td></tr>`).join('');
+  q('#compare-table').innerHTML = compare.map(c => `<tr><td data-label="Uraian" class="rt-title">${c[0]}</td><td data-label="Anggaran" class="md:text-right tabular-nums">${rp(c[1])}</td><td data-label="Realisasi" class="md:text-right tabular-nums">${rp(c[2])}</td></tr>`).join('');
 
   const shares = incomeShares(I);
   set('income-total', 'Rp\u00A0' + cm(ib));

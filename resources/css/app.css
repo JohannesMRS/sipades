@@ -149,6 +149,9 @@ dialog#proyek::backdrop { background: rgb(var(--shade-rgb) / .75); }
   .rt tr { display: block; border: 1px solid var(--line); border-radius: .6rem; margin-bottom: .75rem; padding: .4rem .75rem; }
   .rt td { display: flex; justify-content: space-between; gap: 1rem; border: 0; padding: .35rem 0; text-align: right; }
   .rt td::before { content: attr(data-label); color: var(--muted); text-align: left; flex-shrink: 0; }
+  /* Sel pertama jadi judul kartu: rata kiri, tanpa label, keterangan turun ke baris berikutnya */
+  .rt td.rt-title { display: block; text-align: left; font-weight: 600; padding-bottom: .5rem; margin-bottom: .25rem; border-bottom: 1px solid var(--line); }
+  .rt td.rt-title::before { content: none; }
 }
 @media print {
   body * { visibility: hidden; }
