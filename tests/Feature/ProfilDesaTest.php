@@ -113,8 +113,8 @@ class ProfilDesaTest extends TestCase
             ->assertSeeText('Deskripsi Singkat')
             ->assertSeeText('Tampil di beranda. Tulis 2 sampai 3 kalimat.')
             ->assertSeeText('Letak Geografis')
-            ->assertSee('imagePreviewHeight: "250"', false)
-            ->assertSee('panelAspectRatio: "9:7"', false)
-            ->assertSee('imageEditorAspectRatioOptions', false);
+            ->assertSee("imagePreviewHeight: '250'", false)
+            ->assertSee("panelAspectRatio: '9:7'", false)
+            ->assertSee('isImageEditorExplicitlyEnabled: true', false);
     }
 }
