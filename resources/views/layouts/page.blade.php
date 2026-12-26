@@ -70,6 +70,8 @@ const pc = (r, b) => b ? Math.round(r / b * 1000) / 10 : 0;
 const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
 const q = s => document.querySelector(s);
 const qa = s => [...document.querySelectorAll(s)];
+// Runs fn with the chart helpers from resources/js/charts.js once they are loaded
+const whenCharts = fn => window.sipadesCharts ? fn(window.sipadesCharts) : addEventListener('charts:ready', e => fn(e.detail), { once: true });
 
 // Horizontal comparison bars: g = [{l: label, b: budget, r: realization}]
 const bars = g => g.map(x => `<div class="mb-5"><p class="text-sm font-semibold mb-1.5">${x.l}</p>` +

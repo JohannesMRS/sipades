@@ -17,7 +17,6 @@ Chart.defaults.font.family = token('--font-body');
 Chart.defaults.font.size = 14;
 Chart.defaults.color = token('--muted');
 Chart.defaults.animation = reducedMotion() ? false : { duration: 500 };
-Chart.defaults.plugins.legend.display = false;
 
 const tooltip = (label) => ({
     backgroundColor: token('--primary-deep'),
