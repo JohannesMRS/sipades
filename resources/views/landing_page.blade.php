@@ -1,6 +1,6 @@
 @php
   $v = $v ?? ['name' => 'Desa', 'logo' => 'images/logo.png', 'stats' => [], 'officials' => [], 'news' => [], 'potentials' => [], 'transparency' => [], 'gallery' => [], 'contact' => ['address' => '—', 'phone' => '—', 'email' => '—', 'hours' => '—', 'map_embed' => null, 'map_link' => '#'], 'images' => ['profile' => 'images/desa.jpg']];
-  $menu = ['beranda' => 'Beranda', 'profil' => 'Profil Desa', 'pemerintahan' => 'Pemerintahan', 'informasi' => 'Informasi', 'potensi' => 'Potensi Desa', 'layanan' => 'Layanan Desa', 'kontak' => 'Kontak'];
+  $menu = ['beranda' => 'Beranda', 'layanan' => 'Layanan Desa', 'profil' => 'Profil Desa', 'pemerintahan' => 'Pemerintahan', 'informasi' => 'Informasi', 'potensi' => 'Potensi Desa', 'kontak' => 'Kontak'];
   $cats = collect($v['gallery'])->pluck('cat')->unique();
 @endphp
 <!DOCTYPE html>
@@ -79,7 +79,7 @@
   </div>
 </section>
 
-{{-- LAYANAN & TRANSPARANSI --}}
+LAYANAN & TRANSPARANSI
 <section id="layanan" class="section bg-surface !mt-12 md:!mt-16">
   <div class="container-x">
     <div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-start">

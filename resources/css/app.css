@@ -20,6 +20,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.65; }
 h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.2; }
 
+/* Component and helper classes live in the components layer, so Tailwind utilities (hidden, sm:hidden, p-*, …) can still override them */
+@layer components {
 .bg-surface { background: var(--surface); } .bg-tint { background: var(--tint); }
 .bg-primary { background: var(--primary); } .bg-primary-deep { background: var(--primary-deep); }
 .bg-primary-soft { background: var(--primary-soft); }
@@ -159,4 +161,5 @@ dialog#proyek { max-height: 90svh; overflow-y: auto; overscroll-behavior: contai
 dialog#lightbox { max-height: 92svh; }
 @media (max-width: 639px) {
   dialog#proyek { width: calc(100vw - 1.5rem); border-radius: .75rem; }
+}
 }
