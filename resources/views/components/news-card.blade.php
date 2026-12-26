@@ -24,7 +24,7 @@
         <img class="img-cover" loading="lazy" src="{{ $item['image'] }}" alt="">
       </div>
       <div class="min-w-0">
-        <p class="text-xs flex flex-wrap gap-x-3 {{ $warn ? 'text-[var(--warn-text)]' : 'text-primary' }} font-semibold">
+        <p class="text-sm flex flex-wrap gap-x-3 {{ $warn ? 'text-[var(--warn-text)]' : 'text-primary' }} font-semibold">
           <span>{{ $item['category'] }}</span> <time class="text-muted font-normal">{{ $item['date'] }}</time>
         </p>
         <h3 class="mt-1 font-bold leading-snug group-hover:underline">{{ $item['title'] }}</h3>

@@ -80,7 +80,7 @@
           <dl class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             @foreach($summary as $label => $value)
               <div class="rounded-lg bg-tint p-4">
-                <dt class="text-xs leading-relaxed text-muted sm:text-sm">{{ $label }}</dt>
+                <dt class="text-sm leading-relaxed text-muted">{{ $label }}</dt>
                 <dd class="mt-1 wrap-break-word font-display text-lg font-bold text-primary sm:text-xl">{{ $value }}</dd>
               </div>
             @endforeach

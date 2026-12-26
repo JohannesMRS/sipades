@@ -55,7 +55,7 @@
             <canvas id="c-income" data-chart role="img" aria-label="Diagram donat sumber pendapatan desa"></canvas>
             <div class="pointer-events-none absolute inset-0 grid place-content-center text-center">
               <b id="income-total" class="font-display text-lg text-primary-deep tabular-nums"></b>
-              <span class="text-xs text-muted">pendapatan</span>
+              <span class="text-sm text-muted">pendapatan</span>
             </div>
           </div>
           <ul id="income-key" class="grid gap-2 text-sm"></ul>
@@ -101,7 +101,7 @@ const D = @json($budget['years']), BID = @json($budget['bidang']);
 const set = (id, v) => q('#' + id).textContent = v;
 const pctText = (r, b) => Math.round(pc(r, b)).toLocaleString('id-ID') + '%';
 const row = (name, sub, b, r, strong = false) => `<tr class="${strong ? 'font-bold' : ''}">
-  <td data-label="Uraian">${name}${sub ? `<br><span class="text-muted text-xs font-normal">${sub}</span>` : ''}</td>
+  <td data-label="Uraian">${name}${sub ? `<br><span class="text-muted text-sm font-normal">${sub}</span>` : ''}</td>
   <td data-label="Anggaran" class="md:text-right tabular-nums">${rp(b)}</td>
   <td data-label="Realisasi" class="md:text-right tabular-nums">${rp(r)}</td>
   <td data-label="%" class="md:text-right tabular-nums">${pctText(r, b)}</td></tr>`;

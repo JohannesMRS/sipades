@@ -71,7 +71,7 @@
           <span class="text-primary-deep shrink-0 hidden sm:block"><x-icon :name="$s['icon']" class="size-7"/></span>
           <div>
             <p class="font-display text-xl sm:text-3xl font-extrabold text-primary leading-none">{{ $s['value'] }}</p>
-            <p class="mt-1 text-xs sm:text-sm text-muted">{{ $s['label'] }}</p>
+            <p class="mt-1 text-sm text-muted">{{ $s['label'] }}</p>
           </div>
         </div>
       @endforeach
@@ -250,7 +250,7 @@
           <img class="img-cover absolute inset-0" loading="lazy" src="{{ $p['image'] }}" alt="">
           <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
           <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-            <p class="text-xs text-white/80">{{ $p['category'] }}</p>
+            <p class="text-sm text-white/80">{{ $p['category'] }}</p>
             <h3 class="mt-0.5 font-bold text-lg {{ $i === 0 ? 'sm:text-2xl' : '' }}">{{ $p['title'] }}</h3>
             <p class="mt-1 text-sm text-white/85 {{ $i === 0 ? '' : 'hidden sm:block' }}">{{ $p['text'] }}</p>
           </div>
