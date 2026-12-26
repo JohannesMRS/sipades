@@ -45,7 +45,9 @@
 <main id="main">
 {{-- HERO --}}
 <section id="beranda" class="relative isolate min-h-[100svh] flex items-end text-white">
-  <img src="{{ asset('images/desa.jpg') }}" alt="Pemandangan {{ $v['name'] }}" class="absolute inset-0 -z-10 size-full object-cover" fetchpriority="high">
+  <div class="absolute inset-0 -z-10 overflow-hidden">
+    <img id="heroMedia" src="{{ asset('images/desa.jpg') }}" alt="Pemandangan {{ $v['name'] }}" class="absolute inset-x-0 -top-[12%] h-[124%] w-full object-cover will-change-transform" fetchpriority="high">
+  </div>
   <div class="absolute inset-0 -z-10 hero-shade"></div>
   <div class="container-x pt-32 pb-32 md:pb-36">
     <div class="max-w-2xl">

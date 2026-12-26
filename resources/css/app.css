@@ -133,9 +133,6 @@ dialog#lightbox::backdrop { background: rgb(var(--shade-rgb) / .8); }
 
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; }
 .field { min-height: 2.75rem; width: 100%; border: 1px solid var(--line); border-radius: .5rem; background: var(--on-dark); padding: .5rem .75rem; }
-.badge { display: inline-block; font-size: .75rem; font-weight: 600; padding: .15rem .6rem; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
-.badge-warn { background: var(--warn-bg); color: var(--warn-text); }
-.badge-gray { background: var(--neutral-bg); color: var(--muted); }
 
 #tip { position: fixed; z-index: 60; pointer-events: none; background: var(--primary-deep); color: var(--on-dark); font-size: .8rem; padding: .35rem .6rem; border-radius: .4rem; max-width: 18rem; }
 dialog#proyek { border: 0; border-radius: .75rem; padding: 0; width: min(94vw, 52rem); max-height: 90vh; background: var(--surface); }

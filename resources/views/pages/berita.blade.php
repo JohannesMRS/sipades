@@ -62,9 +62,7 @@ function render() {
   all.forEach(el => el.classList.add('hidden'));
   m.slice(a, a + PER).forEach(el => el.classList.remove('hidden'));
   q('#empty').classList.toggle('hidden', m.length > 0);
-  q('#pager').innerHTML = pages > 1 ? `<span class="text-muted">${m.length} berita · halaman ${st.p} dari ${pages}</span>
-    <div class="flex gap-2"><button class="btn btn-ghost !min-h-10" data-go="${st.p - 1}" ${st.p === 1 ? 'disabled style="opacity:.4"' : ''}>Sebelumnya</button>
-    <button class="btn btn-ghost !min-h-10" data-go="${st.p + 1}" ${st.p === pages ? 'disabled style="opacity:.4"' : ''}>Berikutnya</button></div>` : '';
+  q('#pager').innerHTML = pages > 1 ? pagerHtml({ page: st.p, pages, start: a, shown: Math.min(PER, m.length - a), total: m.length, noun: 'berita' }) : '';
 }
 q('#bq').addEventListener('input', e => { st.s = e.target.value.trim().toLowerCase(); st.p = 1; render(); });
 q('#bc').addEventListener('click', e => {

@@ -31,7 +31,6 @@
 <script>
 const P = @json($projects);
 const dt = s => new Date(s).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-const badge = s => s === 'Selesai' ? 'badge' : s === 'Sedang Berjalan' ? 'badge badge-warn' : 'badge badge-gray';
 const set = (id, v) => q('#' + id).textContent = v;
 set('s-t', P.length); set('s-d', P.filter(p => p.status === 'Selesai').length);
 set('s-r', P.filter(p => p.status === 'Sedang Berjalan').length); set('s-p', P.filter(p => p.status === 'Akan Dilaksanakan').length);
@@ -42,7 +41,7 @@ function list(f) {
   <button data-i="${i}" class="group panel overflow-hidden text-left flex flex-col hover:border-[var(--primary)] transition-colors">
     <div class="aspect-[16/10] overflow-hidden bg-tint"><img class="img-cover" loading="lazy" src="${p.image}" alt="Foto ${p.name}"></div>
     <div class="p-5 flex flex-col gap-2 flex-1">
-      <div class="flex items-center justify-between gap-2"><span class="${badge(p.status)}">${p.status}</span><span class="text-xs text-muted">${p.cat}</span></div>
+      <div class="flex items-center justify-between gap-2"><span class="text-sm">${statusLabel(p.status)}</span><span class="text-xs text-muted">${p.cat}</span></div>
       <h3 class="font-bold text-lg leading-snug">${p.name}</h3>
       <p class="text-sm text-muted">${p.loc}</p>
       <p class="text-sm"><span class="text-muted">Anggaran:</span> <b>${rp(p.budget)}</b></p>
@@ -62,7 +61,7 @@ q('#list').addEventListener('click', e => {
   <div class="aspect-[16/8] bg-tint"><img class="img-cover" src="${p.image}" alt="Foto ${p.name}"></div>
   <button data-x class="absolute right-3 top-3 btn btn-primary !min-h-0 !p-2 size-10" aria-label="Tutup">✕</button>
   <div class="p-5 sm:p-8">
-    <span class="${badge(p.status)}">${p.status}</span>
+    ${statusLabel(p.status)}
     <h2 class="mt-2 text-2xl font-bold text-primary-deep">${p.name}</h2>
     <p class="mt-2 text-muted">${p.desc}</p>
     <dl class="mt-5 grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">${info.map(([k, v]) => `<div><dt class="text-muted">${k}</dt><dd class="font-semibold">${v}</dd></div>`).join('')}</dl>

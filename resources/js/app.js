@@ -53,3 +53,19 @@ if ($('[data-chart]')) {
     window.dispatchEvent(new CustomEvent('charts:ready', { detail: charts }));
   });
 }
+
+// Subtle hero parallax: only the photo moves (transform only), off when reduced motion is requested
+const heroMedia = document.getElementById('heroMedia');
+if (heroMedia) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let ticking = false;
+  const paint = () => {
+    ticking = false;
+    const height = heroMedia.parentElement.offsetHeight;
+    heroMedia.style.transform = still.matches || scrollY > height ? heroMedia.style.transform : `translate3d(0, ${scrollY * 0.2}px, 0)`;
+    if (still.matches) heroMedia.style.transform = '';
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+  still.addEventListener('change', paint);
+  paint();
+}
