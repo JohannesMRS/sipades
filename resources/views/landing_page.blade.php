@@ -79,7 +79,7 @@
   </div>
 </section>
 
-LAYANAN & TRANSPARANSI
+{{-- LAYANAN & TRANSPARANSI --}}
 <section id="layanan" class="section bg-surface !mt-12 md:!mt-16">
   <div class="container-x">
     <div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-start">
