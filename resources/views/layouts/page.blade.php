@@ -70,9 +70,11 @@ const cm = n => n >= 1e9 ? (n / 1e9).toLocaleString('id-ID', { maximumFractionDi
 const pc = (r, b) => b ? Math.round(r / b * 1000) / 10 : 0;
 const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
 const q = s => document.querySelector(s);
+// Escapes text from the database before it goes into innerHTML templates (admin input must never become markup)
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const qa = s => [...document.querySelectorAll(s)];
 // Status of an activity or project: a coloured dot plus the status text, same size as the table text
-const statusLabel = s => `<span class="status ${s === 'Selesai' ? 'status-done' : s === 'Sedang Berjalan' ? 'status-running' : 'status-idle'}">${s}</span>`;
+const statusLabel = s => `<span class="status ${s === 'Selesai' ? 'status-done' : s === 'Sedang Berjalan' ? 'status-running' : 'status-idle'}">${esc(s)}</span>`;
 // Percentage with a small progress bar
 const progressCell = p => `<span class="progress-cell"><span>${Math.round(p)}%</span><span class="progress-track"><i style="width:${Math.min(p, 100)}%"></i></span></span>`;
 // Numbered pagination: ‹ 1 2 3 … 8 › plus "Menampilkan a–b dari n"; buttons carry data-go for the page's click handler

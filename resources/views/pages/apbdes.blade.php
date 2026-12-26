@@ -101,7 +101,7 @@ const D = @json($budget['years']), BID = @json($budget['bidang']);
 const set = (id, v) => q('#' + id).textContent = v;
 const pctText = (r, b) => Math.round(pc(r, b)).toLocaleString('id-ID') + '%';
 const row = (name, sub, b, r, strong = false) => `<tr class="${strong ? 'font-bold' : ''}">
-  <td data-label="Uraian">${name}${sub ? `<br><span class="text-muted text-sm font-normal">${sub}</span>` : ''}</td>
+  <td data-label="Uraian">${esc(name)}${sub ? `<br><span class="text-muted text-sm font-normal">${esc(sub)}</span>` : ''}</td>
   <td data-label="Anggaran" class="md:text-right tabular-nums">${rp(b)}</td>
   <td data-label="Realisasi" class="md:text-right tabular-nums">${rp(r)}</td>
   <td data-label="%" class="md:text-right tabular-nums">${pctText(r, b)}</td></tr>`;
@@ -136,7 +136,7 @@ function draw(y) {
   whenCharts(charts => {
     charts.shareDoughnutChart(q('#c-income'), { labels: shares.map(s => s[0]), values: shares.map(s => s[1]) });
     charts.budgetBarChart(q('#c-compare'), { labels: compare.map(c => c[0]), budget: compare.map(c => c[1]), realized: compare.map(c => c[2]) });
-    q('#income-key').innerHTML = shares.map((s, i) => `<li class="grid grid-cols-[.75rem_1fr_auto] gap-2.5 items-center"><i class="size-3 rounded-sm" style="background:${charts.seriesColor(i)}"></i><span>${s[0]}</span><span class="text-muted tabular-nums">${ib ? Math.round(s[1] / ib * 100) : 0}%</span></li>`).join('');
+    q('#income-key').innerHTML = shares.map((s, i) => `<li class="grid grid-cols-[.75rem_1fr_auto] gap-2.5 items-center"><i class="size-3 rounded-sm" style="background:${charts.seriesColor(i)}"></i><span>${esc(s[0])}</span><span class="text-muted tabular-nums">${ib ? Math.round(s[1] / ib * 100) : 0}%</span></li>`).join('');
   });
 
   q('#income').innerHTML = I.map(x => row(x[1], x[0], x[2], x[3])).join('') + row('Jumlah', '', ib, ir, true);

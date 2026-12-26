@@ -107,7 +107,7 @@ function table() {
   st.p = Math.min(st.p, pages);
   const start = (st.p - 1) * PER;
   q('#rows').innerHTML = F.slice(start, start + PER).map((x, i) => `<tr>
-    <td data-label="No.">${start + i + 1}</td><td data-label="Kegiatan" class="font-medium">${x[0]}</td><td data-label="Bidang">${BID[x[1]]}</td>
+    <td data-label="No.">${start + i + 1}</td><td data-label="Kegiatan" class="font-medium">${esc(x[0])}</td><td data-label="Bidang">${esc(BID[x[1]])}</td>
     <td data-label="Anggaran">${rp(x[2])}</td><td data-label="Realisasi">${rp(x[3])}</td><td data-label="Sisa">${rp(x[2] - x[3])}</td>
     <td data-label="%">${progressCell(pc(x[3], x[2]))}</td><td data-label="Status">${statusLabel(x[4])}</td></tr>`).join('');
   q('#empty').classList.toggle('hidden', F.length > 0);
@@ -131,7 +131,7 @@ q('#dl-pdf').addEventListener('click', () => {
   const F = filtered();
   q('#print').innerHTML = `<h1 style="font-size:18px;font-weight:700">Laporan Realisasi Anggaran Desa ${yr()}</h1>
   <table style="width:100%;border-collapse:collapse;font-size:11px"><thead><tr>${['No', 'Kegiatan', 'Bidang', 'Anggaran', 'Realisasi', 'Sisa', '%', 'Status'].map(h => `<th style="border:1px solid #999;padding:4px;text-align:left">${h}</th>`).join('')}</tr></thead><tbody>
-  ${F.map((x, i) => `<tr>${[i + 1, x[0], BID[x[1]], rp(x[2]), rp(x[3]), rp(x[2] - x[3]), pc(x[3], x[2]) + '%', x[4]].map(c => `<td style="border:1px solid #999;padding:4px">${c}</td>`).join('')}</tr>`).join('')}
+  ${F.map((x, i) => `<tr>${[i + 1, x[0], BID[x[1]], rp(x[2]), rp(x[3]), rp(x[2] - x[3]), pc(x[3], x[2]) + '%', x[4]].map(c => `<td style="border:1px solid #999;padding:4px">${esc(c)}</td>`).join('')}</tr>`).join('')}
   </tbody></table>`;
   window.print();
 });

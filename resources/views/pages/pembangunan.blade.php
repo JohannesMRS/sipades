@@ -39,11 +39,11 @@ const prog = p => `<div class="h-2.5 rounded-full bg-black/10 overflow-hidden"><
 function list(f) {
   q('#list').innerHTML = P.map((p, i) => ({ p, i })).filter(({ p }) => !f || p.status === f).map(({ p, i }) => `
   <button data-i="${i}" class="group panel overflow-hidden text-left flex flex-col hover:border-[var(--primary)] transition-colors">
-    <div class="aspect-[16/10] overflow-hidden bg-tint"><img class="img-cover" loading="lazy" src="${p.image}" alt="Foto ${p.name}"></div>
+    <div class="aspect-[16/10] overflow-hidden bg-tint"><img class="img-cover" loading="lazy" src="${esc(p.image)}" alt="Foto ${esc(p.name)}"></div>
     <div class="p-5 flex flex-col gap-2 flex-1">
-      <div class="flex items-center justify-between gap-2"><span class="text-sm">${statusLabel(p.status)}</span><span class="text-sm text-muted">${p.cat}</span></div>
-      <h3 class="font-bold text-lg leading-snug">${p.name}</h3>
-      <p class="text-sm text-muted">${p.loc}</p>
+      <div class="flex items-center justify-between gap-2"><span class="text-sm">${statusLabel(p.status)}</span><span class="text-sm text-muted">${esc(p.cat)}</span></div>
+      <h3 class="font-bold text-lg leading-snug">${esc(p.name)}</h3>
+      <p class="text-sm text-muted">${esc(p.loc)}</p>
       <p class="text-sm"><span class="text-muted">Anggaran:</span> <b>${rp(p.budget)}</b></p>
       <p class="text-sm text-muted">${dt(p.start)} – ${dt(p.end)}</p>
       ${p.status === 'Sedang Berjalan' ? `<div class="mt-1"><div class="flex justify-between text-sm mb-1"><span>Progres</span><b>${p.progress}%</b></div>${prog(p.progress)}</div>` : ''}
@@ -56,20 +56,20 @@ q('#list').addEventListener('click', e => {
   const b = e.target.closest('[data-i]'); if (!b) return;
   const p = P[b.dataset.i];
   const stages = [['Sebelum', 'Sebelum pembangunan'], ['Proses', 'Proses pembangunan'], ['Setelah', 'Setelah pembangunan']];
-  const info = [['Lokasi', p.loc], ['Total dana', rp(p.budget)], ['Sumber dana', p.source], ['Pelaksana', p.exec], ['Tanggal mulai', dt(p.start)], ['Estimasi selesai', dt(p.end)], ['Status', p.status], ['Bidang', p.cat]];
+  const info = [['Lokasi', p.loc], ['Total dana', rp(p.budget)], ['Sumber dana', p.source], ['Pelaksana', p.exec], ['Tanggal mulai', dt(p.start)], ['Estimasi selesai', dt(p.end)], ['Status', p.status], ['Bidang', p.cat]].map(([k, v]) => [k, esc(v)]);
   q('#detail').innerHTML = `
-  <div class="aspect-[16/8] bg-tint"><img class="img-cover" src="${p.image}" alt="Foto ${p.name}"></div>
+  <div class="aspect-[16/8] bg-tint"><img class="img-cover" src="${esc(p.image)}" alt="Foto ${esc(p.name)}"></div>
   <button data-x class="absolute right-3 top-3 btn btn-primary !min-h-0 !p-2 size-10" aria-label="Tutup">✕</button>
   <div class="p-5 sm:p-8">
     ${statusLabel(p.status)}
-    <h2 class="mt-2 text-2xl font-bold text-primary-deep">${p.name}</h2>
-    <p class="mt-2 text-muted">${p.desc}</p>
+    <h2 class="mt-2 text-2xl font-bold text-primary-deep">${esc(p.name)}</h2>
+    <p class="mt-2 text-muted">${esc(p.desc)}</p>
     <dl class="mt-5 grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">${info.map(([k, v]) => `<div><dt class="text-muted">${k}</dt><dd class="font-semibold">${v}</dd></div>`).join('')}</dl>
     <div class="mt-5"><div class="flex justify-between text-sm mb-1"><span class="text-muted">Persentase progres</span><b>${p.progress}%</b></div>${prog(p.progress)}</div>
     <h3 class="mt-8 text-lg font-bold text-primary-deep">Dokumentasi Progres</h3>
     ${p.docs.length ? stages.map(([k, label]) => { const d = p.docs.filter(x => x.stage === k); return d.length ? `<h4 class="mt-4 mb-2 text-sm font-semibold">${label}</h4><div class="grid grid-cols-2 sm:grid-cols-3 gap-3">${d.map(x => `
-      <figure><button data-full="${x.img}" data-alt="${x.caption}" class="block w-full aspect-[4/3] overflow-hidden rounded-md bg-tint group" aria-label="Perbesar: ${x.caption}"><img class="img-cover" loading="lazy" src="${x.img}" alt="${x.caption}"></button>
-      <figcaption class="mt-1 text-sm"><span class="text-muted">${dt(x.date)}</span><br>${x.caption}</figcaption></figure>`).join('')}</div>` : ''; }).join('')
+      <figure><button data-full="${esc(x.img)}" data-alt="${esc(x.caption)}" class="block w-full aspect-[4/3] overflow-hidden rounded-md bg-tint group" aria-label="Perbesar: ${esc(x.caption)}"><img class="img-cover" loading="lazy" src="${esc(x.img)}" alt="${esc(x.caption)}"></button>
+      <figcaption class="mt-1 text-sm"><span class="text-muted">${dt(x.date)}</span><br>${esc(x.caption)}</figcaption></figure>`).join('')}</div>` : ''; }).join('')
       : '<p class="mt-2 text-sm text-muted">Dokumentasi belum tersedia karena proyek belum dimulai.</p>'}
   </div>`;
   dlg.showModal();
