@@ -11,22 +11,25 @@
       </label>
     </div>
 
-    {{-- Ringkasan berhierarki: total pengeluaran desa sebagai angka utama --}}
-    <section class="panel p-5 sm:p-8 grid lg:grid-cols-[5fr_7fr] gap-6 lg:gap-10 lg:items-end" aria-label="Ringkasan APBDes">
+    {{-- Ringkasan: pendapatan dan belanja berdampingan sebagai angka utama, pembiayaan sebagai penjelas selisih --}}
+    <section class="panel p-5 sm:p-8 grid lg:grid-cols-[8fr_4fr] gap-6 lg:gap-10 lg:items-end" aria-label="Ringkasan APBDes">
       <div>
-        <p class="text-muted">Total Pengeluaran Desa</p>
-        <p id="s-all" class="font-display font-extrabold text-primary-deep leading-tight text-[clamp(1.9rem,3.6vw,2.9rem)] whitespace-nowrap tabular-nums"></p>
-        <p id="n-all" class="mt-1 text-sm text-muted"></p>
+        <dl class="grid sm:grid-cols-2 gap-x-10 gap-y-5 tabular-nums">
+          @foreach([['Pendapatan', 'inc'], ['Belanja', 'exp']] as [$label, $id])
+            <div>
+              <dt class="text-muted">{{ $label }}</dt>
+              <dd id="s-{{ $id }}" class="font-display font-extrabold text-primary-deep leading-tight text-[clamp(1.6rem,3vw,2.4rem)] whitespace-nowrap"></dd>
+              <dd id="n-{{ $id }}" class="text-sm text-muted"></dd>
+            </div>
+          @endforeach
+        </dl>
+        <p id="n-gap" class="mt-4 text-muted"></p>
         <p id="n-updated" class="mt-1 text-sm text-muted"></p>
       </div>
-      <dl class="grid sm:grid-cols-3 gap-4 sm:gap-0 border-t lg:border-t-0 lg:border-l border-[var(--line)] pt-5 lg:pt-0 tabular-nums">
-        @foreach([['Total Pendapatan', 'inc'], ['Total Belanja', 'exp'], ['Pembiayaan (Netto)', 'fin']] as [$label, $id])
-          <div class="sm:px-5 sm:first:pl-0 lg:first:pl-5">
-            <dt class="text-muted">{{ $label }}</dt>
-            <dd id="s-{{ $id }}" class="font-display font-bold text-xl text-primary-deep whitespace-nowrap"></dd>
-            <dd id="n-{{ $id }}" class="text-sm text-muted"></dd>
-          </div>
-        @endforeach
+      <dl class="border-t lg:border-t-0 lg:border-l border-[var(--line)] pt-5 lg:pt-0 lg:pl-8 tabular-nums">
+        <dt class="text-muted">Pembiayaan (Netto)</dt>
+        <dd id="s-fin" class="font-display font-bold text-xl text-primary-deep whitespace-nowrap"></dd>
+        <dd id="n-fin" class="text-sm text-muted"></dd>
       </dl>
     </section>
 
@@ -117,12 +120,11 @@ function draw(y) {
   const fs = t => [sum(F.filter(x => x[0] === t), x => x[2]), sum(F.filter(x => x[0] === t), x => x[3])];
   const [pb, pr] = fs('Penerimaan'), [kb, kr] = fs('Pengeluaran');
   const fb = pb - kb, fr = pr - kr;
-  const ab = eb + kb;
 
   set('n-updated', d.updated ? `Data diperbarui ${d.updated} oleh Pemerintah Desa.` : '');
-  set('s-all', rp(ab)); set('n-all', 'Belanja ditambah pembayaran pembiayaan (misalnya cicilan atau penyertaan modal)');
-  set('s-inc', 'Rp\u00A0' + cm(ib)); set('n-inc', `Realisasi Rp\u00A0${cm(ir)}`);
-  set('s-exp', 'Rp\u00A0' + cm(eb)); set('n-exp', `Realisasi Rp\u00A0${cm(er)}`);
+  set('s-inc', rp(ib)); set('n-inc', `Realisasi Rp\u00A0${cm(ir)}`);
+  set('s-exp', rp(eb)); set('n-exp', `Realisasi Rp\u00A0${cm(er)}`);
+  set('n-gap', eb > ib ? `Belanja lebih besar Rp\u00A0${cm(eb - ib)}; selisihnya ditutup dari pembiayaan.` : '');
   set('s-fin', 'Rp\u00A0' + cm(fb)); set('n-fin', `Penerimaan ${cm(pb)} − pengeluaran ${cm(kb)}`);
   qa('[data-year-label]').forEach(el => el.textContent = y);
 
