@@ -5,17 +5,17 @@
 
 <section class="section bg-[var(--bg)]">
   <div class="container-x">
-    <div class="grid sm:grid-cols-3 gap-3">
-      <input id="dq" type="search" value="{{ $search }}" class="field sm:col-span-1" placeholder="Cari dokumen" aria-label="Cari dokumen">
-      <select id="dc" class="field" aria-label="Kategori dokumen">
+    <form id="doc-filter" method="get" action="{{ route('dokumen') }}" role="search" class="grid sm:grid-cols-3 gap-3">
+      <input id="dq" name="q" type="search" value="{{ $search }}" class="field sm:col-span-1" placeholder="Cari dokumen" aria-label="Cari dokumen">
+      <select id="dc" name="category" class="field" aria-label="Kategori dokumen">
         <option value="">Semua kategori</option>
         @foreach($categories as $c)<option value="{{ $c }}" @selected($category === $c)>{{ $c }}</option>@endforeach
       </select>
-      <select id="dy" class="field" aria-label="Tahun">
+      <select id="dy" name="year" class="field" aria-label="Tahun">
         <option value="">Semua tahun</option>
         @foreach($years as $y)<option value="{{ $y }}" @selected($year === (string) $y)>{{ $y }}</option>@endforeach
       </select>
-    </div>
+    </form>
 
     @if($documents->isNotEmpty())
       <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
@@ -44,20 +44,7 @@
 
 @push('scripts')
 <script>
-let searchTimer;
-const applyDocumentFilter = () => {
-  const params = new URLSearchParams();
-  const search = q('#dq').value.trim();
-  const category = q('#dc').value;
-  const year = q('#dy').value;
-  if (search) params.set('q', search);
-  if (category) params.set('category', category);
-  if (year) params.set('year', year);
-  const query = params.toString();
-  window.location.assign('{{ route('dokumen') }}' + (query ? '?' + query : ''));
-};
-q('#dq').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(applyDocumentFilter, 500); });
-q('#dc').addEventListener('change', applyDocumentFilter);
-q('#dy').addEventListener('change', applyDocumentFilter);
+// Search submits on Enter (no reload while typing); category and year apply as soon as they change
+qa('#doc-filter select').forEach(select => select.addEventListener('change', () => q('#doc-filter').requestSubmit()));
 </script>
 @endpush
