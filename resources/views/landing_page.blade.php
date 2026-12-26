@@ -95,6 +95,22 @@
       @endif
     </div>
   </div>
+  @if(filled($v['profile']['vision'] ?? null) || filled($v['profile']['missions'] ?? []))
+    <div class="container-x mt-14 md:mt-20 pt-10 md:pt-12 border-t border-[var(--line)] grid md:grid-cols-[10rem_minmax(0,1fr)] gap-x-12 gap-y-6 reveal">
+      @if(filled($v['profile']['vision'] ?? null))
+        <h3 class="font-semibold text-primary">Visi</h3>
+        <blockquote class="font-display font-medium text-[clamp(1.3rem,2.4vw,1.75rem)] leading-snug text-primary-deep max-w-3xl whitespace-pre-line">{{ $v['profile']['vision'] }}</blockquote>
+      @endif
+      @if(filled($v['profile']['missions'] ?? []))
+        <h3 class="font-semibold text-primary md:mt-4">Misi</h3>
+        <ol class="grid gap-5 max-w-3xl md:mt-4">
+          @foreach($v['profile']['missions'] as $mission)
+            <li class="grid grid-cols-[3rem_minmax(0,1fr)] items-baseline"><span class="font-display font-bold text-xl text-primary tabular-nums" aria-hidden="true">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><span>{{ $mission }}</span></li>
+          @endforeach
+        </ol>
+      @endif
+    </div>
+  @endif
 </section>
 
 {{-- PEMERINTAHAN --}}

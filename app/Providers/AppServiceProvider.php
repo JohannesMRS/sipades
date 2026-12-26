@@ -89,6 +89,8 @@ class AppServiceProvider extends ServiceProvider
             $profileMissions = is_array($setting?->misi) ? $setting->misi : [];
             $village['profile'] = [
                 'description' => $setting?->deskripsi_singkat,
+                'vision' => filled($setting?->visi) ? trim((string) $setting->visi) : null,
+                'missions' => collect($profileMissions)->map(fn ($mission): string => trim(is_array($mission) ? (string) (reset($mission) ?: '') : (string) $mission))->filter()->values()->all(),
                 'image' => filled($profileImage)
                     ? (str_starts_with($profileImage, 'http://') || str_starts_with($profileImage, 'https://')
                         ? $profileImage
