@@ -79,8 +79,45 @@
   </div>
 </section>
 
+{{-- LAYANAN & TRANSPARANSI --}}
+<section id="layanan" class="section bg-surface !mt-12 md:!mt-16">
+  <div class="container-x">
+    <div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-start">
+      <div class="reveal">
+        <x-section-heading title="Layanan & Transparansi Publik" text="Informasi terbuka bagi seluruh warga. Dokumen akan tersedia setelah diunggah oleh pemerintah desa." />
+        @if($v['budget'] ?? null)
+          @php $b = $v['budget']; @endphp
+          <div class="tabular-nums">
+            <p class="text-muted">Belanja desa yang sudah terealisasi, tahun anggaran {{ $b['year'] }}</p>
+            <p class="font-display font-extrabold leading-none text-primary text-[clamp(3.5rem,8vw,5.5rem)]">{{ str_replace('.', ',', (string) $b['percent']) }}%</p>
+            <div class="mt-5 h-3 rounded-full bg-tint overflow-hidden" role="img" aria-label="{{ str_replace(".", ",", (string) $b["percent"]) }} persen belanja terealisasi"><div class="h-full rounded-full bg-primary" style="width: {{ min($b['percent'], 100) }}%"></div></div>
+            <dl class="mt-7 grid sm:grid-cols-3 gap-4">
+              @foreach([['Pendapatan', 'income'], ['Belanja', 'expense'], ['Terealisasi', 'realized']] as [$label, $key])
+                <div><dt class="text-sm text-muted">{{ $label }}</dt><dd class="font-display font-bold text-lg text-primary-deep whitespace-nowrap">{{ $b[$key] }}</dd></div>
+              @endforeach
+            </dl>
+          </div>
+        @endif
+      </div>
+      <ul class="border-t border-[var(--line)] reveal">
+        @foreach($v['transparency'] as $t)
+          <li class="border-b border-[var(--line)]">
+            <a href="{{ url($t['url']) }}" class="group flex items-center justify-between gap-6 py-5 sm:py-6 text-[var(--ink)]">
+              <span>
+                <span class="block font-display font-bold text-xl text-primary-deep group-hover:text-primary transition-colors">{{ $t['title'] }}</span>
+                <span class="block text-muted">{{ $t['text'] }}</span>
+              </span>
+              <svg viewBox="0 0 24 24" class="size-6 shrink-0 text-primary transition-transform group-hover:translate-x-1 motion-reduce:transition-none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+        @endforeach
+      </ul>
+    </div>
+  </div>
+</section>
+
 {{-- PROFIL --}}
-<section id="profil" class="section bg-surface !mt-12 md:!mt-16">
+<section id="profil" class="section bg-[var(--bg)]">
   <div class="container-x grid md:grid-cols-2 gap-10 md:gap-16 items-center">
     <div class="relative order-2 md:order-1 reveal">
       <div class="relative aspect-[9/7] overflow-hidden rounded-md bg-tint">
@@ -116,7 +153,7 @@
 </section>
 
 {{-- PEMERINTAHAN --}}
-<section id="pemerintahan" class="section bg-[var(--bg)]">
+<section id="pemerintahan" class="section bg-surface">
   <div class="container-x">
     <x-section-heading class="reveal" title="Pemerintahan Desa" text="Perangkat desa yang melayani masyarakat." />
     @php
@@ -141,7 +178,7 @@
 </section>
 
 {{-- INFORMASI & BERITA --}}
-<section id="informasi" class="section bg-surface">
+<section id="informasi" class="section bg-[var(--bg)]">
   <div class="container-x">
     <div class="flex flex-wrap items-end justify-between gap-x-6">
       <x-section-heading class="reveal" title="Informasi & Berita" text="Kabar terbaru, pengumuman penting, dan informasi publik." />
@@ -212,43 +249,6 @@
           </div>
         </article>
       @endforeach
-    </div>
-  </div>
-</section>
-
-{{-- LAYANAN & TRANSPARANSI --}}
-<section id="layanan" class="section bg-surface">
-  <div class="container-x">
-    <div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-start">
-      <div class="reveal">
-        <x-section-heading title="Layanan & Transparansi Publik" text="Informasi terbuka bagi seluruh warga. Dokumen akan tersedia setelah diunggah oleh pemerintah desa." />
-        @if($v['budget'] ?? null)
-          @php($b = $v['budget'])
-          <div class="tabular-nums">
-            <p class="text-muted">Belanja desa yang sudah terealisasi, tahun anggaran {{ $b['year'] }}</p>
-            <p class="font-display font-extrabold leading-none text-primary text-[clamp(3.5rem,8vw,5.5rem)]">{{ str_replace('.', ',', (string) $b['percent']) }}%</p>
-            <div class="mt-5 h-3 rounded-full bg-tint overflow-hidden" role="img" aria-label="{{ str_replace(".", ",", (string) $b["percent"]) }} persen belanja terealisasi"><div class="h-full rounded-full bg-primary" style="width: {{ min($b['percent'], 100) }}%"></div></div>
-            <dl class="mt-7 grid sm:grid-cols-3 gap-4">
-              @foreach([['Pendapatan', 'income'], ['Belanja', 'expense'], ['Terealisasi', 'realized']] as [$label, $key])
-                <div><dt class="text-sm text-muted">{{ $label }}</dt><dd class="font-display font-bold text-lg text-primary-deep whitespace-nowrap">{{ $b[$key] }}</dd></div>
-              @endforeach
-            </dl>
-          </div>
-        @endif
-      </div>
-      <ul class="border-t border-[var(--line)] reveal">
-        @foreach($v['transparency'] as $t)
-          <li class="border-b border-[var(--line)]">
-            <a href="{{ url($t['url']) }}" class="group flex items-center justify-between gap-6 py-5 sm:py-6 text-[var(--ink)]">
-              <span>
-                <span class="block font-display font-bold text-xl text-primary-deep group-hover:text-primary transition-colors">{{ $t['title'] }}</span>
-                <span class="block text-muted">{{ $t['text'] }}</span>
-              </span>
-              <svg viewBox="0 0 24 24" class="size-6 shrink-0 text-primary transition-transform group-hover:translate-x-1 motion-reduce:transition-none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </li>
-        @endforeach
-      </ul>
     </div>
   </div>
 </section>
