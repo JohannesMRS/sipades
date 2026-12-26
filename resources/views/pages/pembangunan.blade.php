@@ -5,22 +5,16 @@
 
 <section class="section bg-[var(--bg)]">
   <div class="container-x">
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-4">
-      @foreach([['build','Total Proyek','t'],['doc','Proyek Selesai','d'],['clock','Sedang Berjalan','r'],['map','Akan Dilaksanakan','p']] as [$ic,$lb,$id])
-        <div class="panel p-4 sm:p-5">
-          <span class="text-primary-deep"><x-icon :name="$ic" class="size-6"/></span>
-          <p class="mt-3 text-sm text-muted">{{ $lb }}</p>
-          <p id="s-{{ $id }}" class="font-display text-2xl sm:text-3xl font-extrabold text-primary"></p>
-        </div>
-      @endforeach
-    </div>
-
-    <div class="mt-8 flex flex-wrap gap-2" id="tabs" role="group" aria-label="Filter status">
-      @foreach(['' => 'Semua', 'Selesai' => 'Selesai', 'Sedang Berjalan' => 'Sedang Berjalan', 'Akan Dilaksanakan' => 'Akan Dilaksanakan'] as $val => $lb)
-        <button data-s="{{ $val }}" aria-pressed="{{ $val === '' ? 'true' : 'false' }}" class="btn btn-ghost shrink-0 aria-pressed:!bg-[var(--primary)] aria-pressed:!text-white">{{ $lb }}</button>
+    {{-- Jumlah proyek per status langsung di tombol filter (dirender di server), tanpa kartu angka terpisah --}}
+    @php $projectList = collect($projects); @endphp
+    <div class="flex flex-wrap gap-2" id="tabs" role="group" aria-label="Filter status">
+      @foreach(['' => 'Semua', 'Selesai' => 'Selesai', 'Sedang Berjalan' => 'Sedang Berjalan', 'Akan Dilaksanakan' => 'Belum Dimulai'] as $val => $lb)
+        <button data-s="{{ $val }}" aria-pressed="{{ $val === '' ? 'true' : 'false' }}" class="btn btn-ghost shrink-0 aria-pressed:!bg-[var(--primary)] aria-pressed:!text-white">{{ $lb }} <span class="tabular-nums font-normal">({{ $val === '' ? $projectList->count() : $projectList->where('status', $val)->count() }})</span></button>
       @endforeach
     </div>
     <div id="list" class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+
+    <x-budget-contact class="mt-8" />
   </div>
 </section>
 
@@ -31,9 +25,6 @@
 <script>
 const P = @json($projects);
 const dt = s => new Date(s).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-const set = (id, v) => q('#' + id).textContent = v;
-set('s-t', P.length); set('s-d', P.filter(p => p.status === 'Selesai').length);
-set('s-r', P.filter(p => p.status === 'Sedang Berjalan').length); set('s-p', P.filter(p => p.status === 'Akan Dilaksanakan').length);
 const prog = p => `<div class="h-2.5 rounded-full bg-black/10 overflow-hidden"><div class="h-2.5 bg-primary" style="width:${p}%"></div></div>`;
 
 function list(f) {
@@ -42,21 +33,30 @@ function list(f) {
     <div class="aspect-[16/10] overflow-hidden bg-tint"><img class="img-cover" loading="lazy" src="${esc(p.image)}" alt="Foto ${esc(p.name)}"></div>
     <div class="p-5 flex flex-col gap-2 flex-1">
       <div class="flex items-center justify-between gap-2"><span class="text-sm">${statusLabel(p.status)}</span><span class="text-sm text-muted">${esc(p.cat)}</span></div>
-      <h3 class="font-bold text-lg leading-snug">${esc(p.name)}</h3>
+      <h2 class="font-bold text-lg leading-snug">${esc(p.name)}</h2>
       <p class="text-sm text-muted">${esc(p.loc)}</p>
       <p class="text-sm"><span class="text-muted">Anggaran:</span> <b>${rp(p.budget)}</b></p>
       <p class="text-sm text-muted">${dt(p.start)} – ${dt(p.end)}</p>
       ${p.status === 'Sedang Berjalan' ? `<div class="mt-1"><div class="flex justify-between text-sm mb-1"><span>Progres</span><b>${p.progress}%</b></div>${prog(p.progress)}</div>` : ''}
     </div></button>`).join('') || '<p class="text-muted">Belum ada proyek pada status ini.</p>';
 }
-q('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; qa('#tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); list(b.dataset.s); });
+// The chosen status stays in the URL (?status=Selesai) so a filtered list can be shared
+function pick(status) {
+  qa('#tabs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.s === status));
+  list(status);
+}
+q('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-s]'); if (!b) return;
+  pick(b.dataset.s);
+  history.replaceState(null, '', b.dataset.s ? `?status=${encodeURIComponent(b.dataset.s)}` : location.pathname);
+});
 
 const dlg = q('#proyek');
 q('#list').addEventListener('click', e => {
   const b = e.target.closest('[data-i]'); if (!b) return;
   const p = P[b.dataset.i];
   const stages = [['Sebelum', 'Sebelum pembangunan'], ['Proses', 'Proses pembangunan'], ['Setelah', 'Setelah pembangunan']];
-  const info = [['Lokasi', p.loc], ['Total dana', rp(p.budget)], ['Sumber dana', p.source], ['Pelaksana', p.exec], ['Tanggal mulai', dt(p.start)], ['Estimasi selesai', dt(p.end)], ['Status', p.status], ['Bidang', p.cat]].map(([k, v]) => [k, esc(v)]);
+  const info = [['Lokasi', p.loc], ['Total dana', rp(p.budget)], ['Sumber dana', p.source], ['Pelaksana', p.exec], ['Tanggal mulai', dt(p.start)], ['Estimasi selesai', dt(p.end)], ['Status', statusText(p.status)], ['Bidang', p.cat]].map(([k, v]) => [k, esc(v)]);
   q('#detail').innerHTML = `
   <div class="aspect-[16/8] bg-tint"><img class="img-cover" src="${esc(p.image)}" alt="Foto ${esc(p.name)}"></div>
   <button data-x class="absolute right-3 top-3 btn btn-primary !min-h-0 !p-2 size-10" aria-label="Tutup">✕</button>
@@ -79,6 +79,7 @@ dlg.addEventListener('click', e => {
   const f = e.target.closest('[data-full]');
   if (f) { q('#lightbox-img').src = f.dataset.full; q('#lightbox-img').alt = f.dataset.alt; q('#lightbox').showModal(); }
 });
-list('');
+const initialStatus = new URLSearchParams(location.search).get('status');
+pick(qa('#tabs button').some(x => x.dataset.s === initialStatus) ? initialStatus : '');
 </script>
 @endpush

@@ -8,8 +8,8 @@ const token = (name) => getComputedStyle(document.documentElement).getPropertyVa
 export const rupiah = (amount) => 'Rp\u00A0' + Math.round(amount).toLocaleString('id-ID');
 
 export const compactRupiah = (amount) => amount >= 1e9
-    ? (amount / 1e9).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' M'
-    : Math.round(amount / 1e6).toLocaleString('id-ID') + ' jt';
+    ? (amount / 1e9).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' miliar'
+    : Math.round(amount / 1e6).toLocaleString('id-ID') + ' juta';
 
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -50,6 +50,7 @@ export function budgetBarChart(canvas, { labels, budget, realized, horizontal = 
     const valueAxis = horizontal ? 'x' : 'y';
     const categoryAxis = horizontal ? 'y' : 'x';
     const bar = { borderRadius: 4, borderSkipped: 'start', maxBarThickness: 28 };
+    const narrow = canvas.clientWidth < 480;
 
     return new Chart(canvas, {
         type: 'bar',
@@ -70,18 +71,20 @@ export function budgetBarChart(canvas, { labels, budget, realized, horizontal = 
                     beginAtZero: true,
                     grid: { color: token('--line') },
                     border: { display: false },
-                    ticks: { callback: (value) => compactRupiah(value) },
+                    ticks: { maxRotation: 0, maxTicksLimit: narrow ? 4 : 9, callback: (value) => compactRupiah(value) },
                 },
                 [categoryAxis]: {
                     grid: { display: false },
                     border: { color: token('--line') },
                     ticks: {
                         autoSkip: false,
+                        maxRotation: 0,
                         color: token('--ink'),
                         callback(value) {
                             const label = this.getLabelForValue(value);
 
-                            return horizontal ? wrapLabel(label) : label;
+                            // Labels wrap instead of tilting, shorter lines on narrow screens
+                            return wrapLabel(label, horizontal ? (narrow ? 14 : 22) : (narrow ? 10 : 16));
                         },
                     },
                 },

@@ -34,6 +34,7 @@
   @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
+<a href="#isi" class="skip-link">Langsung ke isi</a>
 <header id="navbar" data-solid class="sticky top-0 z-40">
   <div class="container-x flex items-center justify-between h-16 lg:h-[4.5rem] gap-4">
     <a href="{{ url('/') }}" class="flex items-center gap-2.5" aria-label="{{ $v['name'] }}">
@@ -54,7 +55,7 @@
   </div>
 </header>
 
-<main>@yield('content')</main>
+<main id="isi" tabindex="-1">@yield('content')</main>
 
 <x-site-footer :name="$v['name']" :logo="$v['logo']" :menu="$menu" :transparency="$v['transparency']" :contact="$v['contact']" :menu-base="url('/')" :back-link="true" />
 
@@ -66,17 +67,21 @@
 
 <script>
 const rp = n => 'Rp\u00A0' + Math.round(n).toLocaleString('id-ID');
-const cm = n => n >= 1e9 ? (n / 1e9).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' M' : Math.round(n / 1e6).toLocaleString('id-ID') + ' jt';
+const cm = n => n >= 1e9 ? (n / 1e9).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' miliar' : Math.round(n / 1e6).toLocaleString('id-ID') + ' juta';
 const pc = (r, b) => b ? Math.round(r / b * 1000) / 10 : 0;
+// Percentage text with one decimal, the same rounding everywhere (68,1%)
+const pcText = (r, b) => pc(r, b).toLocaleString('id-ID') + '%';
 const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
 const q = s => document.querySelector(s);
 // Escapes text from the database before it goes into innerHTML templates (admin input must never become markup)
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const qa = s => [...document.querySelectorAll(s)];
+// Projects store "Akan Dilaksanakan"; the public site shows it as "Belum Dimulai", like budget activities
+const statusText = s => s === 'Akan Dilaksanakan' ? 'Belum Dimulai' : s;
 // Status of an activity or project: a coloured dot plus the status text, same size as the table text
-const statusLabel = s => `<span class="status ${s === 'Selesai' ? 'status-done' : s === 'Sedang Berjalan' ? 'status-running' : 'status-idle'}">${esc(s)}</span>`;
+const statusLabel = s => `<span class="status ${s === 'Selesai' ? 'status-done' : s === 'Sedang Berjalan' ? 'status-running' : 'status-idle'}">${esc(statusText(s))}</span>`;
 // Percentage with a small progress bar
-const progressCell = p => `<span class="progress-cell"><span>${Math.round(p)}%</span><span class="progress-track"><i style="width:${Math.min(p, 100)}%"></i></span></span>`;
+const progressCell = p => `<span class="progress-cell"><span>${p.toLocaleString('id-ID')}%</span><span class="progress-track"><i style="width:${Math.min(p, 100)}%"></i></span></span>`;
 // Numbered pagination: ‹ 1 2 3 … 8 › plus "Menampilkan a–b dari n"; buttons carry data-go for the page's click handler
 function pagerHtml({ page, pages, start, shown, total, noun }) {
   if (!total) return '';

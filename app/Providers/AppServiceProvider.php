@@ -159,8 +159,8 @@ class AppServiceProvider extends ServiceProvider
         $expense = array_sum(array_column($data['activities'], 2));
         $realized = array_sum(array_column($data['activities'], 3));
         $compact = fn (int $amount): string => $amount >= 1_000_000_000
-            ? 'Rp '.number_format($amount / 1_000_000_000, 2, ',', '.').' M'
-            : 'Rp '.number_format($amount / 1_000_000, 0, ',', '.').' jt';
+            ? 'Rp '.number_format($amount / 1_000_000_000, 2, ',', '.').' miliar'
+            : 'Rp '.number_format($amount / 1_000_000, 0, ',', '.').' juta';
 
         return [
             'year' => (int) $year,

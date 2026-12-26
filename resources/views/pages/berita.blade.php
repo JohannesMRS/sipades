@@ -22,9 +22,11 @@
 
 <section class="section bg-[var(--bg)]">
   <div class="container-x">
-    <form method="get" action="{{ route('berita') }}" role="search">
+    <form method="get" action="{{ route('berita') }}" role="search" class="flex flex-wrap gap-2">
       @if($category !== '')<input type="hidden" name="kategori" value="{{ $category }}">@endif
-      <input id="bq" name="q" type="search" value="{{ $search }}" class="field sm:max-w-md" placeholder="Cari berita" aria-label="Cari berita">
+      <input id="bq" name="q" type="search" value="{{ $search }}" class="field flex-1 min-w-0 sm:max-w-md" placeholder="Cari berita" aria-label="Cari berita">
+      <button type="submit" class="btn btn-primary">Cari</button>
+      @if($search !== '' || $category !== '')<a href="{{ route('berita') }}" class="btn btn-ghost">Hapus filter</a>@endif
     </form>
     <nav class="mt-4 flex flex-wrap gap-2" aria-label="Filter kategori">
       <a href="{{ route('berita', array_filter(['q' => $search])) }}" @if($category === '') aria-current="page" @endif class="btn btn-ghost shrink-0 aria-[current=page]:!bg-[var(--primary)] aria-[current=page]:!text-white">Semua</a>

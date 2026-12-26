@@ -17,6 +17,7 @@
   @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
+<a href="#main" class="skip-link">Langsung ke isi</a>
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-white focus:p-3">Lewati ke konten</a>
 
 {{-- NAVBAR --}}
@@ -56,7 +57,7 @@
       <p class="mt-5 text-base sm:text-lg text-white/85 max-w-xl">Lihat dari mana dana desa berasal, untuk apa dipakai, dan pembangunan yang sedang berjalan.</p>
       <div class="mt-8 flex flex-col sm:flex-row gap-3">
         <a href="{{ route('apbdes') }}" class="btn btn-light">Lihat Anggaran Desa</a>
-        <a href="#informasi" class="btn btn-outline-light">Lihat Informasi</a>
+        <a href="#informasi" class="btn btn-outline-light">Berita &amp; Pengumuman</a>
       </div>
     </div>
   </div>
@@ -86,7 +87,7 @@
   <div class="container-x">
     <div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-start">
       <div class="reveal">
-        <x-section-heading title="Layanan & Transparansi Publik" text="Informasi terbuka bagi seluruh warga. Dokumen akan tersedia setelah diunggah oleh pemerintah desa." text-class="hidden md:block" />
+        <x-section-heading title="Layanan & Transparansi Publik" text="Ringkasan anggaran desa tahun berjalan, langsung dari data APBDes." text-class="hidden md:block" />
         @if($v['budget'] ?? null)
           @php $b = $v['budget']; @endphp
           <a href="{{ route('realisasi') }}" class="group block tabular-nums rounded-lg -m-4 p-4 hover:bg-[var(--bg)] transition-colors motion-reduce:transition-none">
@@ -249,7 +250,7 @@
         @php
           $span = match($i) { 0 => 'col-span-2 md:row-span-2', 3 => 'col-span-2', 4 => 'col-span-2 md:col-span-1', default => '' };
         @endphp
-        <article class="group relative overflow-hidden rounded-md bg-primary {{ $span }}">
+        <article class="relative overflow-hidden rounded-md bg-primary {{ $span }}">
           <img class="img-cover absolute inset-0" loading="lazy" src="{{ $p['image'] }}" alt="">
           <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
           <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
@@ -267,10 +268,12 @@
 <section id="galeri" class="section bg-[var(--bg)]">
   <div class="container-x">
     <x-section-heading class="reveal" title="Galeri Desa" text="Potret kegiatan dan lingkungan desa." />
+    @if($cats->count() > 1)
     <div class="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filter galeri">
       <button data-filter="all" aria-pressed="true" class="chip">Semua</button>
       @foreach($cats as $c)<button data-filter="{{ $c }}" aria-pressed="false" class="chip">{{ $c }}</button>@endforeach
     </div>
+    @endif
     <div class="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3">
       @foreach($v['gallery'] as $g)
         <button class="gal-item aspect-[4/3] rounded-md overflow-hidden bg-primary" data-cat="{{ $g['cat'] }}" data-full="{{ $g['src'] }}" data-alt="{{ $g['alt'] }}" aria-label="Perbesar: {{ $g['alt'] }}">
@@ -302,7 +305,7 @@
               <span class="mt-0.5 text-[var(--primary-soft)]"><x-icon :name="$ic" class="size-6"/></span>
               <div><p class="font-display font-semibold text-sm">{{ $lb }}</p>
                 @if(($contactLinks[$k] ?? null))
-                  <a href="{{ $contactLinks[$k] }}" class="inline-block py-0.5 text-white/80 underline underline-offset-4 decoration-white/40 hover:text-white">{{ $v['contact'][$k] }}</a>
+                  <a href="{{ $contactLinks[$k] }}" class="inline-flex items-center min-h-11 text-white/80 underline underline-offset-4 decoration-white/40 hover:text-white">{{ $v['contact'][$k] }}</a>
                 @else
                   <p class="text-white/80">{{ $v['contact'][$k] }}</p>
                 @endif

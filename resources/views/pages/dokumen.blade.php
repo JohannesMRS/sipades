@@ -5,8 +5,11 @@
 
 <section class="section bg-[var(--bg)]">
   <div class="container-x">
-    <form id="doc-filter" method="get" action="{{ route('dokumen') }}" role="search" class="grid sm:grid-cols-3 gap-3">
-      <input id="dq" name="q" type="search" value="{{ $search }}" class="field sm:col-span-1" placeholder="Cari dokumen" aria-label="Cari dokumen">
+    <form id="doc-filter" method="get" action="{{ route('dokumen') }}" role="search" class="grid sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_1fr_1fr_auto] gap-3">
+      <div class="flex gap-2">
+        <input id="dq" name="q" type="search" value="{{ $search }}" class="field min-w-0" placeholder="Cari dokumen" aria-label="Cari dokumen">
+        <button type="submit" class="btn btn-primary">Cari</button>
+      </div>
       <select id="dc" name="category" class="field" aria-label="Kategori dokumen">
         <option value="">Semua kategori</option>
         @foreach($categories as $c)<option value="{{ $c }}" @selected($category === $c)>{{ $c }}</option>@endforeach
@@ -15,6 +18,7 @@
         <option value="">Semua tahun</option>
         @foreach($years as $y)<option value="{{ $y }}" @selected($year === (string) $y)>{{ $y }}</option>@endforeach
       </select>
+      @if($search || $category || $year)<a href="{{ route('dokumen') }}" class="btn btn-ghost">Hapus filter</a>@endif
     </form>
 
     @if($documents->isNotEmpty())

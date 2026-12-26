@@ -1,13 +1,34 @@
 @extends('layouts.page')
 @section('title', 'APBDes')
 @section('content')
+@php
+  // Ringkasan tahun awal dirender di server, jadi angka tetap terbaca tanpa JavaScript; skrip memperbaruinya saat tahun diganti
+  $initialYear = array_key_exists((string) request('tahun'), $budget['years']) ? request('tahun') : array_key_first($budget['years']);
+  $yearData = $budget['years'][$initialYear] ?? [];
+  $sumOf = fn ($rows, $index) => collect($rows)->sum(fn ($row) => $row[$index]);
+  $incomeBudget = $sumOf($yearData['income'] ?? [], 2);
+  $expenseBudget = $sumOf($yearData['activities'] ?? [], 2);
+  $financing = collect($yearData['financing'] ?? []);
+  $financingIn = $sumOf($financing->where(0, 'Penerimaan'), 2);
+  $financingOut = $sumOf($financing->where(0, 'Pengeluaran'), 2);
+  $rupiah = fn ($amount) => "Rp\u{00A0}".number_format($amount, 0, ',', '.');
+  $compact = fn ($amount) => abs($amount) >= 1_000_000_000
+      ? rtrim(rtrim(number_format($amount / 1_000_000_000, 2, ',', '.'), '0'), ',').' miliar'
+      : number_format($amount / 1_000_000, 0, ',', '.').' juta';
+  $initial = [
+      'inc' => $rupiah($incomeBudget),
+      'exp' => $rupiah($expenseBudget),
+      'n-inc' => "Realisasi Rp\u{00A0}".$compact($sumOf($yearData['income'] ?? [], 3)),
+      'n-exp' => "Realisasi Rp\u{00A0}".$compact($sumOf($yearData['activities'] ?? [], 3)),
+  ];
+@endphp
 <x-page-hero title="APBDes" text="Anggaran Pendapatan dan Belanja Desa: dari mana dana desa berasal dan untuk apa dana tersebut digunakan." />
 
 <section class="section bg-[var(--bg)]">
   <div class="container-x grid gap-6">
     <div class="flex justify-end">
       <label class="flex items-center gap-2 text-muted">Tahun anggaran
-        <select id="year" class="field !w-auto">@foreach(array_keys($budget['years']) as $y)<option value="{{ $y }}">{{ $y }}</option>@endforeach</select>
+        <select id="year" class="field !w-auto">@foreach(array_keys($budget['years']) as $y)<option value="{{ $y }}" @selected((string) $y === (string) $initialYear)>{{ $y }}</option>@endforeach</select>
       </label>
     </div>
 
@@ -18,18 +39,18 @@
           @foreach([['Pendapatan', 'inc'], ['Belanja', 'exp']] as [$label, $id])
             <div>
               <dt class="text-muted">{{ $label }}</dt>
-              <dd id="s-{{ $id }}" class="font-display font-extrabold text-primary-deep leading-tight text-[clamp(1.6rem,3vw,2.4rem)] whitespace-nowrap"></dd>
-              <dd id="n-{{ $id }}" class="text-sm text-muted"></dd>
+              <dd id="s-{{ $id }}" class="font-display font-extrabold text-primary-deep leading-tight text-[clamp(1.6rem,3vw,2.4rem)] whitespace-nowrap">{{ $initial[$id] }}</dd>
+              <dd id="n-{{ $id }}" class="text-sm text-muted">{{ $initial['n-'.$id] }}</dd>
             </div>
           @endforeach
         </dl>
-        <p id="n-gap" class="mt-4 text-muted"></p>
-        <p id="n-updated" class="mt-1 text-sm text-muted"></p>
+        <p id="n-gap" class="mt-4 text-muted">@if($expenseBudget > $incomeBudget)Belanja lebih besar Rp&nbsp;{{ $compact($expenseBudget - $incomeBudget) }}; selisihnya ditutup dari pembiayaan.@endif</p>
+        <p id="n-updated" class="mt-1 text-sm text-muted">@if($yearData['updated'] ?? null)Data diperbarui {{ $yearData['updated'] }} oleh Pemerintah Desa.@endif</p>
       </div>
       <dl class="border-t lg:border-t-0 lg:border-l border-[var(--line)] pt-5 lg:pt-0 lg:pl-8 tabular-nums">
         <dt class="text-muted">Pembiayaan (Netto)</dt>
-        <dd id="s-fin" class="font-display font-bold text-xl text-primary-deep whitespace-nowrap"></dd>
-        <dd id="n-fin" class="text-sm text-muted"></dd>
+        <dd id="s-fin" class="font-display font-bold text-xl text-primary-deep whitespace-nowrap">Rp&nbsp;{{ $compact($financingIn - $financingOut) }}</dd>
+        <dd id="n-fin" class="text-sm text-muted">Penerimaan {{ $compact($financingIn) }} − pengeluaran {{ $compact($financingOut) }}</dd>
       </dl>
     </section>
 
@@ -91,6 +112,8 @@
         <tbody id="expense"></tbody>
       </table>
     </section>
+
+    <x-budget-contact />
   </div>
 </section>
 @endsection
@@ -99,7 +122,10 @@
 <script>
 const D = @json($budget['years']), BID = @json($budget['bidang']);
 const set = (id, v) => q('#' + id).textContent = v;
-const pctText = (r, b) => Math.round(pc(r, b)).toLocaleString('id-ID') + '%';
+const pctText = pcText;
+// Income rows grouped by source (PADes, transfer, other), largest first inside each group
+const GROUP_ORDER = ['Pendapatan Asli Desa (PADes)', 'Pendapatan Transfer', 'Pendapatan Lain-lain'];
+const groupRank = g => { const i = GROUP_ORDER.indexOf(g); return i === -1 ? GROUP_ORDER.length : i; };
 const row = (name, sub, b, r, strong = false) => `<tr class="${strong ? 'font-bold' : ''}">
   <td data-label="Uraian" class="rt-title">${esc(name)}${sub ? `<br><span class="text-muted text-sm font-normal">${esc(sub)}</span>` : ''}</td>
   <td data-label="Anggaran" class="md:text-right tabular-nums">${rp(b)}</td>
@@ -139,13 +165,14 @@ function draw(y) {
     q('#income-key').innerHTML = shares.map((s, i) => `<li class="grid grid-cols-[.75rem_1fr_auto] gap-2.5 items-center"><i class="size-3 rounded-sm" style="background:${charts.seriesColor(i)}"></i><span>${esc(s[0])}</span><span class="text-muted tabular-nums">${ib ? Math.round(s[1] / ib * 100) : 0}%</span></li>`).join('');
   });
 
-  q('#income').innerHTML = I.map(x => row(x[1], x[0], x[2], x[3])).join('') + row('Jumlah', '', ib, ir, true);
+  q('#income').innerHTML = [...I].sort((a, b) => groupRank(a[0]) - groupRank(b[0]) || b[2] - a[2]).map(x => row(x[1], x[0], x[2], x[3])).join('') + row('Jumlah', '', ib, ir, true);
   q('#expense').innerHTML = Object.entries(BID).map(([k, n]) => {
     const rows = A.filter(x => x[1] == k);
     return row(n, '', sum(rows, x => x[2]), sum(rows, x => x[3]));
   }).join('') + row('Jumlah Belanja', '', eb, er, true);
 }
-q('#year').addEventListener('change', e => draw(e.target.value));
+// The chosen year stays in the URL (?tahun=2026) so the view can be shared
+q('#year').addEventListener('change', e => { draw(e.target.value); history.replaceState(null, '', `?tahun=${encodeURIComponent(e.target.value)}`); });
 draw(q('#year').value);
 </script>
 @endpush

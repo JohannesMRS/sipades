@@ -11,7 +11,8 @@
   /* Chart series: validated categorical slots in fixed order (dataviz palette); budget and realization reuse slots 1 and 4 */
   --chart-series-1: #257de0; --chart-series-2: #f47230; --chart-series-3: #00b894;
   --chart-series-4: #f2a600; --chart-series-5: #ee7fac; --chart-series-6: #008a17;
-  --chart-budget: var(--chart-series-1); --chart-realized: var(--chart-series-4);
+  /* Realization uses a darker amber than slot 4 so bars keep 3:1 contrast on white (validated pair with slot 1) */
+  --chart-budget: var(--chart-series-1); --chart-realized: #c27c00;
   --status-done: #15803D; --status-running: #B45309; --status-idle: #64748B;
   --font-body: 'Source Sans 3', system-ui, sans-serif;
   --font-display: 'Lexend', system-ui, sans-serif;
@@ -58,7 +59,16 @@ h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0
 .hero-shade { background: linear-gradient(to top, rgb(var(--shade-rgb) / .88) 0%, rgb(var(--shade-rgb) / .5) 55%, rgb(var(--shade-rgb) / .65) 100%); }
 
 .img-cover { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
-.group:hover .img-cover, .gal-item:hover .img-cover { transform: scale(1.04); }
+/* Zoom only on photos that are links or buttons, so it signals something to click */
+a.group:hover .img-cover, button.group:hover .img-cover, .gal-item:hover .img-cover { transform: scale(1.04); }
+
+/* Skip link: hidden until focused with the keyboard */
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 70; background: var(--primary-deep); color: var(--on-dark); padding: .75rem 1rem; border-radius: .5rem; font-weight: 600; }
+.skip-link:focus { top: 1rem; }
+
+/* Text link inside cards and notes */
+.link { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.text-ink { color: var(--ink); }
 
 /* Content stays visible without JavaScript: the hidden start state applies only once <html> has .js */
 .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
@@ -79,8 +89,8 @@ dialog#lightbox::backdrop { background: rgb(var(--shade-rgb) / .8); }
 }
 
 
-/* Gallery filter chips: small pills that wrap; 36px tall with 8px gaps keeps them easy to tap */
-.chip { display: inline-flex; align-items: center; min-height: 2.25rem; padding: .3rem .9rem; border-radius: 999px; font-size: .875rem; font-weight: 500;
+/* Gallery filter chips: pills that wrap; 44px tall keeps them easy to tap */
+.chip { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .3rem .9rem; border-radius: 999px; font-size: .875rem; font-weight: 500;
   border: 1px solid var(--line); background: var(--surface); color: var(--muted); transition: background .2s, color .2s, border-color .2s; }
 .chip:hover { border-color: var(--primary); color: var(--primary); }
 .chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-dark); }
@@ -115,7 +125,7 @@ dialog#lightbox::backdrop { background: rgb(var(--shade-rgb) / .8); }
 .status-done { --status-dot: var(--status-done); }
 .status-running { --status-dot: var(--status-running); }
 .status-idle { --status-dot: var(--status-idle); }
-.progress-cell { display: inline-grid; grid-template-columns: 2.75rem 4rem; gap: .5rem; align-items: center; }
+.progress-cell { display: inline-grid; grid-template-columns: 3.5rem 4rem; gap: .5rem; align-items: center; }
 .progress-track { height: .375rem; background: var(--tint); border-radius: 999px; overflow: hidden; }
 .progress-track i { display: block; height: 100%; background: var(--primary); }
 /* Numbered pagination */
@@ -136,12 +146,13 @@ dialog#lightbox::backdrop { background: rgb(var(--shade-rgb) / .8); }
 
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; }
 .field { min-height: 2.75rem; width: 100%; border: 1px solid var(--line); border-radius: .5rem; background: var(--on-dark); padding: .5rem .75rem; }
+.field::placeholder { color: var(--muted); opacity: 1; }
 
 #tip { position: fixed; z-index: 60; pointer-events: none; background: var(--primary-deep); color: var(--on-dark); font-size: .875rem; padding: .35rem .6rem; border-radius: .4rem; max-width: 18rem; }
 dialog#proyek { border: 0; border-radius: .75rem; padding: 0; width: min(94vw, 52rem); max-height: 90vh; background: var(--surface); }
 dialog#proyek::backdrop { background: rgb(var(--shade-rgb) / .75); }
 
-.rt { width: 100%; font-size: .875rem; }
+.rt { width: 100%; font-size: 1rem; }
 .rt th { text-align: left; font-weight: 600; color: var(--muted); padding: .6rem .75rem; border-bottom: 2px solid var(--line); white-space: nowrap; }
 .rt td { padding: .7rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 @media (max-width: 767px) {
