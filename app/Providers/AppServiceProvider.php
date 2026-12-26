@@ -45,6 +45,9 @@ class AppServiceProvider extends ServiceProvider
             $news = Berita::query()->published()->with('category')->orderByDesc('is_featured')->latest('published_at')->take(4)->get()->map(fn (Berita $berita): array => [
                 'category' => $berita->category?->name ?? 'Berita',
                 'date' => $berita->published_at?->translatedFormat('j F Y') ?? '—',
+                'day' => $berita->published_at?->format('j'),
+                'month' => $berita->published_at?->translatedFormat('M Y'),
+                'datetime' => $berita->published_at?->toDateString(),
                 'title' => $berita->title,
                 'excerpt' => $berita->excerpt,
                 'image' => $berita->image

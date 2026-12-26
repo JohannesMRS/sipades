@@ -83,6 +83,9 @@ dialog#lightbox::backdrop { background: rgb(var(--shade-rgb) / .8); }
 .chip:hover { border-color: var(--primary); color: var(--primary); }
 .chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-dark); }
 
+/* Papan pengumuman: warna amber dipakai karena memang menandai pengumuman */
+.notice-board { background: var(--warn-bg); border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent); border-radius: .75rem; padding: 1.75rem; }
+
 /* Bagan struktur pemerintahan: tingkat dari kata di jabatan, garis penghubung dari border */
 .org { --gap: 2rem; --person: 11.5rem; display: grid; justify-items: center; }
 .org-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5rem var(--gap); position: relative; width: 100%; }
