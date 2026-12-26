@@ -44,12 +44,12 @@
 
 <main id="main">
 {{-- HERO --}}
-<section id="beranda" class="relative isolate min-h-[100svh] flex items-end text-white">
+<section id="beranda" class="relative isolate min-h-[80svh] md:min-h-[100svh] flex items-end text-white">
   <div class="absolute inset-0 -z-10 overflow-hidden">
     <img id="heroMedia" src="{{ asset('images/desa.jpg') }}" alt="Pemandangan {{ $v['name'] }}" class="absolute inset-x-0 -top-[12%] h-[124%] w-full object-cover will-change-transform" fetchpriority="high">
   </div>
   <div class="absolute inset-0 -z-10 hero-shade"></div>
-  <div class="container-x pt-32 pb-32 md:pb-36">
+  <div class="container-x pt-28 pb-24 md:pt-32 md:pb-36">
     <div class="max-w-2xl">
       <p class="text-white/85 mb-3">Selamat datang di website resmi {{ $v['name'] }}</p>
       <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold">Dana Desa, Terbuka untuk Semua Warga.</h1>
@@ -80,7 +80,7 @@
 </section>
 
 {{-- LAYANAN & TRANSPARANSI --}}
-<section id="layanan" class="section bg-surface !mt-12 md:!mt-16">
+<section id="layanan" class="section bg-surface !mt-4 md:!mt-16">
   <div class="container-x">
     <div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-start">
       <div class="reveal">
