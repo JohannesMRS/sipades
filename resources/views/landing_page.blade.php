@@ -52,10 +52,10 @@
   <div class="container-x pt-32 pb-32 md:pb-36">
     <div class="max-w-2xl">
       <p class="text-white/85 mb-3">Selamat datang di website resmi {{ $v['name'] }}</p>
-      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold">Mengenal Desa, Membangun Masa Depan Bersama.</h1>
-      <p class="mt-5 text-base sm:text-lg text-white/85 max-w-xl">Temukan informasi, potensi, dan berbagai layanan desa dalam satu platform digital yang mudah diakses oleh seluruh masyarakat.</p>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold">Dana Desa, Terbuka untuk Semua Warga.</h1>
+      <p class="mt-5 text-base sm:text-lg text-white/85 max-w-xl">Lihat dari mana dana desa berasal, untuk apa dipakai, dan pembangunan yang sedang berjalan.</p>
       <div class="mt-8 flex flex-col sm:flex-row gap-3">
-        <a href="#profil" class="btn btn-light">Jelajahi Desa</a>
+        <a href="{{ route('apbdes') }}" class="btn btn-light">Lihat Anggaran Desa</a>
         <a href="#informasi" class="btn btn-outline-light">Lihat Informasi</a>
       </div>
     </div>
