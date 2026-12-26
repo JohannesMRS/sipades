@@ -6,15 +6,21 @@
 <section class="section bg-[var(--bg)]">
   <div class="container-x">
 
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-4">
-      @foreach([['area','Total Anggaran','a'],['coins','Total Realisasi','r'],['clock','Sisa Anggaran','s'],['chart','Persentase Realisasi','p']] as [$ic,$lb,$id])
-        <div class="panel p-4 sm:p-5">
-          <span class="text-primary-deep"><x-icon :name="$ic" class="size-6"/></span>
-          <p class="mt-3 text-sm text-muted">{{ $lb }}</p>
-          <p id="s-{{ $id }}" class="font-display text-lg sm:text-2xl font-extrabold text-primary break-words"></p>
-        </div>
-      @endforeach
-    </div>
+    <section class="panel p-5 sm:p-8 mt-4 grid lg:grid-cols-[5fr_7fr] gap-6 lg:gap-10 lg:items-end" aria-label="Ringkasan realisasi anggaran">
+      <div>
+        <p class="text-muted">Persentase Realisasi</p>
+        <p id="s-p" class="font-display font-extrabold text-primary-deep leading-tight text-[clamp(2.25rem,5vw,3.5rem)] tabular-nums"></p>
+        <div class="mt-4 h-3 rounded-full bg-tint overflow-hidden"><div id="s-meter" class="h-full rounded-full bg-primary" style="width:0"></div></div>
+      </div>
+      <dl class="grid sm:grid-cols-3 gap-4 sm:gap-0 border-t lg:border-t-0 lg:border-l border-[var(--line)] pt-5 lg:pt-0 tabular-nums">
+        @foreach([['Total Anggaran', 'a', 'text-primary-deep'], ['Total Realisasi', 'r', 'text-primary-deep'], ['Sisa Anggaran', 's', 'text-[var(--warn-text)]']] as [$label, $id, $tone])
+          <div class="sm:px-5 sm:first:pl-0 lg:first:pl-5">
+            <dt class="text-muted">{{ $label }}</dt>
+            <dd id="s-{{ $id }}" class="font-display font-bold text-lg xl:text-xl whitespace-nowrap {{ $tone }}"></dd>
+          </div>
+        @endforeach
+      </dl>
+    </section>
 
     <div class="panel p-5 sm:p-6 mt-6">
       <h2 class="font-bold text-lg text-primary-deep">Anggaran dan Realisasi per Bidang</h2>
@@ -24,10 +30,10 @@
         <div><dt class="font-semibold text-ink inline">Sisa:</dt> anggaran dikurangi realisasi.</div>
       </dl>
       <div class="mb-4 flex flex-wrap gap-4 text-sm">
-        <span class="flex items-center gap-2"><i class="size-3 rounded bg-primary-deep"></i>Anggaran</span>
-        <span class="flex items-center gap-2"><i class="size-3 rounded bg-[var(--amber)]"></i>Realisasi</span>
+        <span class="flex items-center gap-2"><i class="size-3 rounded-sm bg-[var(--chart-budget)]"></i>Anggaran</span>
+        <span class="flex items-center gap-2"><i class="size-3 rounded-sm bg-[var(--chart-realized)]"></i>Realisasi</span>
       </div>
-      <div id="chart"></div>
+      <div class="relative h-96"><canvas id="c-field" data-chart role="img" aria-label="Grafik batang horizontal anggaran dan realisasi per bidang"></canvas></div>
     </div>
 
     <div class="panel p-4 sm:p-6 mt-6">
@@ -65,8 +71,7 @@
 <script>
 const D = @json($budget['years']), BID = @json($budget['bidang']);
 const REPORT_PDFS = @json($reportPdfs);
-const PER = 6, st = { p: 1 };
-const badge = s => s === 'Selesai' ? 'badge' : s === 'Sedang Berjalan' ? 'badge badge-warn' : 'badge badge-gray';
+const PER = 10, st = { p: 1 };
 const set = (id, v) => q('#' + id).textContent = v;
 const yr = () => q('#f-y').value;
 const acts = () => D[yr()].activities;
@@ -85,10 +90,10 @@ const filtered = () => acts().filter(x =>
 
 function summary() {
   const A = acts(), b = sum(A, x => x[2]), r = sum(A, x => x[3]);
-  set('s-a', rp(b)); set('s-r', rp(r)); set('s-s', rp(b - r)); set('s-p', pc(r, b) + '%');
-  q('#chart').innerHTML = bars(Object.entries(BID).map(([k, n]) => {
-    const rows = A.filter(x => x[1] == k); return { l: n, b: sum(rows, x => x[2]), r: sum(rows, x => x[3]) };
-  }));
+  set('s-a', rp(b)); set('s-r', rp(r)); set('s-s', rp(b - r)); set('s-p', pc(r, b).toLocaleString('id-ID') + '%');
+  q('#s-meter').style.width = Math.min(pc(r, b), 100) + '%';
+  const fields = Object.entries(BID).map(([k, n]) => { const rows = A.filter(x => x[1] == k); return [n, sum(rows, x => x[2]), sum(rows, x => x[3])]; });
+  whenCharts(charts => charts.budgetBarChart(q('#c-field'), { labels: fields.map(f => f[0]), budget: fields.map(f => f[1]), realized: fields.map(f => f[2]), horizontal: true }));
 }
 function table() {
   const F = filtered(), pages = Math.max(1, Math.ceil(F.length / PER));
@@ -97,11 +102,9 @@ function table() {
   q('#rows').innerHTML = F.slice(start, start + PER).map((x, i) => `<tr>
     <td data-label="No.">${start + i + 1}</td><td data-label="Kegiatan" class="font-medium">${x[0]}</td><td data-label="Bidang">${BID[x[1]]}</td>
     <td data-label="Anggaran">${rp(x[2])}</td><td data-label="Realisasi">${rp(x[3])}</td><td data-label="Sisa">${rp(x[2] - x[3])}</td>
-    <td data-label="%">${pc(x[3], x[2])}%</td><td data-label="Status"><span class="${badge(x[4])}">${x[4]}</span></td></tr>`).join('');
+    <td data-label="%">${progressCell(pc(x[3], x[2]))}</td><td data-label="Status">${statusLabel(x[4])}</td></tr>`).join('');
   q('#empty').classList.toggle('hidden', F.length > 0);
-  q('#pager').innerHTML = F.length ? `<span class="text-muted">${F.length} kegiatan · halaman ${st.p} dari ${pages}</span>
-    <div class="flex gap-2"><button class="btn btn-ghost !min-h-10" data-go="${st.p - 1}" ${st.p === 1 ? 'disabled style="opacity:.4"' : ''}>Sebelumnya</button>
-    <button class="btn btn-ghost !min-h-10" data-go="${st.p + 1}" ${st.p === pages ? 'disabled style="opacity:.4"' : ''}>Berikutnya</button></div>` : '';
+  q('#pager').innerHTML = pagerHtml({ page: st.p, pages, start, shown: Math.min(PER, F.length - start), total: F.length, noun: 'kegiatan' });
 }
 q('#pager').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b && !b.disabled) { st.p = +b.dataset.go; table(); q('#rows').scrollIntoView({ block: 'center' }); } });
 ['f-q', 'f-b', 'f-s'].forEach(id => q('#' + id).addEventListener('input', () => { st.p = 1; table(); }));

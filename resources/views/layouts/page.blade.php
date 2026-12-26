@@ -70,13 +70,27 @@ const pc = (r, b) => b ? Math.round(r / b * 1000) / 10 : 0;
 const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
 const q = s => document.querySelector(s);
 const qa = s => [...document.querySelectorAll(s)];
+// Status of an activity or project: a coloured dot plus the status text, same size as the table text
+const statusLabel = s => `<span class="status ${s === 'Selesai' ? 'status-done' : s === 'Sedang Berjalan' ? 'status-running' : 'status-idle'}">${s}</span>`;
+// Percentage with a small progress bar
+const progressCell = p => `<span class="progress-cell"><span>${Math.round(p)}%</span><span class="progress-track"><i style="width:${Math.min(p, 100)}%"></i></span></span>`;
+// Numbered pagination: ‹ 1 2 3 … 8 › plus "Menampilkan a–b dari n"; buttons carry data-go for the page's click handler
+function pagerHtml({ page, pages, start, shown, total, noun }) {
+  if (!total) return '';
+  const icon = d => `<svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const list = pages <= 7 ? Array.from({ length: pages }, (_, i) => i + 1)
+    : [...new Set([1, pages, page - 1, page, page + 1].filter(n => n >= 1 && n <= pages))].sort((a, b) => a - b)
+        .flatMap((n, i, all) => i && n - all[i - 1] > 1 ? ['…', n] : [n]);
+  const btn = (n, label, content, extra = '') => `<li><button type="button" class="page-btn" data-go="${n}" aria-label="${label}" ${extra}>${content}</button></li>`;
+  return `<p class="text-muted">Menampilkan ${start + 1}–${start + shown} dari ${total} ${noun}</p>
+    <ul class="flex flex-wrap gap-1.5" aria-label="Halaman">
+      ${btn(page - 1, 'Halaman sebelumnya', icon('M15 6l-6 6 6 6'), page === 1 ? 'disabled' : '')}
+      ${list.map(n => n === '…' ? '<li class="self-center px-1 text-muted" aria-hidden="true">…</li>' : btn(n, `Halaman ${n}`, n, n === page ? 'aria-current="page"' : '')).join('')}
+      ${btn(page + 1, 'Halaman berikutnya', icon('M9 6l6 6-6 6'), page === pages ? 'disabled' : '')}
+    </ul>`;
+}
 // Runs fn with the chart helpers from resources/js/charts.js once they are loaded
 const whenCharts = fn => window.sipadesCharts ? fn(window.sipadesCharts) : addEventListener('charts:ready', e => fn(e.detail), { once: true });
-
-// Horizontal comparison bars: g = [{l: label, b: budget, r: realization}]
-const bars = g => g.map(x => `<div class="mb-5"><p class="text-sm font-semibold mb-1.5">${x.l}</p>` +
-  [['Anggaran', x.b, 'bg-primary-deep'], ['Realisasi', x.r, 'bg-[var(--amber)]']].map(([n, v, c]) =>
-    `<div class="flex items-center gap-2 mb-1"><div class="flex-1 h-5 rounded bg-black/5"><div tabindex="0" data-tip="${x.l} · ${n}: ${rp(v)}" class="h-5 rounded ${c}" style="width:${v ? Math.max(2, v / x.b * 100) : 0}%"></div></div><span class="w-20 text-right text-xs text-muted">${cm(v)}</span></div>`).join('') + '</div>').join('');
 
 // Tooltip
 const tip = q('#tip');

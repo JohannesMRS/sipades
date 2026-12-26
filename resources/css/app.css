@@ -12,6 +12,7 @@
   --chart-series-1: #257de0; --chart-series-2: #f47230; --chart-series-3: #00b894;
   --chart-series-4: #f2a600; --chart-series-5: #ee7fac; --chart-series-6: #008a17;
   --chart-budget: var(--chart-series-1); --chart-realized: var(--chart-series-4);
+  --status-done: #15803D; --status-running: #B45309; --status-idle: #64748B;
   --font-body: 'Source Sans 3', system-ui, sans-serif;
   --font-display: 'Lexend', system-ui, sans-serif;
 }
@@ -83,6 +84,22 @@ dialog#lightbox::backdrop { background: rgb(var(--shade-rgb) / .8); }
 .chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-dark); }
 
 /* ---- Halaman layanan ---- */
+/* Status: coloured dot + text in the table's own font size */
+.status { display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; }
+.status::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--status-dot); flex: none; }
+.status-done { --status-dot: var(--status-done); }
+.status-running { --status-dot: var(--status-running); }
+.status-idle { --status-dot: var(--status-idle); }
+.progress-cell { display: inline-grid; grid-template-columns: 2.75rem 4rem; gap: .5rem; align-items: center; }
+.progress-track { height: .375rem; background: var(--tint); border-radius: 999px; overflow: hidden; }
+.progress-track i { display: block; height: 100%; background: var(--primary); }
+/* Numbered pagination */
+.page-btn { display: inline-grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding-inline: .5rem; border-radius: .5rem;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 600; transition: background-color .2s, border-color .2s, color .2s; }
+.page-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.page-btn[aria-current="page"] { background: var(--primary); border-color: var(--primary); color: var(--on-dark); }
+.page-btn:disabled { opacity: .4; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .page-btn { transition: none; } }
 /* Underlined tabs on the photo hero; the current page carries aria-current="page" */
 .tab { display: inline-flex; align-items: center; min-height: 2.75rem; margin-bottom: -1px; font-weight: 500;
   color: rgb(var(--on-dark-rgb) / .75); border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
