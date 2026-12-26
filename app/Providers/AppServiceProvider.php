@@ -144,7 +144,7 @@ class AppServiceProvider extends ServiceProvider
      * Summary of the latest active budget year for the home page, or null when no year exists.
      *
      * @param  array{years: array<int, array{income: array<int, array<int, mixed>>, activities: array<int, array<int, mixed>>}>}  $budget
-     * @return array{year: int, percent: float, income: string, expense: string, realized: string, has_gap: bool}|null
+     * @return array{year: int, updated: ?string, percent: float, income: string, expense: string, realized: string, has_gap: bool}|null
      */
     private function budgetSummary(array $budget): ?array
     {
@@ -164,6 +164,7 @@ class AppServiceProvider extends ServiceProvider
 
         return [
             'year' => (int) $year,
+            'updated' => $data['updated'] ?? null,
             'percent' => $expense > 0 ? round($realized / $expense * 100, 1) : 0.0,
             'income' => $compact($income),
             'expense' => $compact($expense),

@@ -17,6 +17,7 @@
         <p class="text-muted">Total Pengeluaran Desa</p>
         <p id="s-all" class="font-display font-extrabold text-primary-deep leading-tight text-[clamp(1.9rem,3.6vw,2.9rem)] whitespace-nowrap tabular-nums"></p>
         <p id="n-all" class="mt-1 text-sm text-muted"></p>
+        <p id="n-updated" class="mt-1 text-sm text-muted"></p>
       </div>
       <dl class="grid sm:grid-cols-3 gap-4 sm:gap-0 border-t lg:border-t-0 lg:border-l border-[var(--line)] pt-5 lg:pt-0 tabular-nums">
         @foreach([['Total Pendapatan', 'inc'], ['Total Belanja', 'exp'], ['Pembiayaan (Netto)', 'fin']] as [$label, $id])
@@ -118,6 +119,7 @@ function draw(y) {
   const fb = pb - kb, fr = pr - kr;
   const ab = eb + kb;
 
+  set('n-updated', d.updated ? `Data diperbarui ${d.updated} oleh Pemerintah Desa.` : '');
   set('s-all', rp(ab)); set('n-all', 'Belanja ditambah pembayaran pembiayaan (misalnya cicilan atau penyertaan modal)');
   set('s-inc', 'Rp\u00A0' + cm(ib)); set('n-inc', `Realisasi Rp\u00A0${cm(ir)}`);
   set('s-exp', 'Rp\u00A0' + cm(eb)); set('n-exp', `Realisasi Rp\u00A0${cm(er)}`);

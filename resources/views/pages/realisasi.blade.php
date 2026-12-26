@@ -11,6 +11,7 @@
         <p class="text-muted">Persentase Realisasi</p>
         <p id="s-p" class="font-display font-extrabold text-primary-deep leading-tight text-[clamp(2.25rem,5vw,3.5rem)] tabular-nums"></p>
         <div class="mt-4 h-3 rounded-full bg-tint overflow-hidden"><div id="s-meter" class="h-full rounded-full bg-primary" style="width:0"></div></div>
+        <p id="n-updated" class="mt-3 text-sm text-muted"></p>
       </div>
       <dl class="grid sm:grid-cols-3 gap-4 sm:gap-0 border-t lg:border-t-0 lg:border-l border-[var(--line)] pt-5 lg:pt-0 tabular-nums">
         @foreach([['Total Anggaran', 'a', 'text-primary-deep'], ['Total Realisasi', 'r', 'text-primary-deep'], ['Sisa Anggaran', 's', 'text-[var(--warn-text)]']] as [$label, $id, $tone])
@@ -91,6 +92,7 @@ const filtered = () => acts().filter(x =>
 function summary() {
   const A = acts(), b = sum(A, x => x[2]), r = sum(A, x => x[3]);
   set('s-a', rp(b)); set('s-r', rp(r)); set('s-s', rp(b - r)); set('s-p', pc(r, b).toLocaleString('id-ID') + '%');
+  const updated = D[yr()].updated; set('n-updated', updated ? `Data diperbarui ${updated} oleh Pemerintah Desa.` : '');
   q('#s-meter').style.width = Math.min(pc(r, b), 100) + '%';
   const fields = Object.entries(BID).map(([k, n]) => { const rows = A.filter(x => x[1] == k); return [n, sum(rows, x => x[2]), sum(rows, x => x[3])]; });
   whenCharts(charts => charts.budgetBarChart(q('#c-field'), { labels: fields.map(f => f[0]), budget: fields.map(f => f[1]), realized: fields.map(f => f[2]), horizontal: true }));

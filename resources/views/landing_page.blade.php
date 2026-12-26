@@ -100,6 +100,9 @@
             @if($b['has_gap'])
               <p class="mt-1 text-sm text-muted">Selisih belanja ditutup dari pembiayaan desa.</p>
             @endif
+            @if($b['updated'])
+              <p class="mt-1 text-sm text-muted">Data diperbarui {{ $b['updated'] }} oleh Pemerintah Desa.</p>
+            @endif
           </a>
         @endif
       </div>
