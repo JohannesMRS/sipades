@@ -16,7 +16,8 @@
     request()->routeIs('profil-desa') => 'profil',
     default => null,
   };
-  $menu = ['beranda' => 'Beranda', 'profil' => 'Profil Desa', 'pemerintahan' => 'Pemerintahan', 'informasi' => 'Informasi', 'potensi' => 'Potensi Desa', 'layanan' => 'Layanan Desa', 'kontak' => 'Kontak'];
+  $menu = ['beranda' => 'Beranda', 'layanan' => 'Anggaran Desa', 'profil' => 'Profil Desa', 'pemerintahan' => 'Pemerintahan', 'informasi' => 'Informasi', 'potensi' => 'Potensi Desa', 'kontak' => 'Kontak'];
+  $menuUrl = fn (string $id): string => $id === 'layanan' ? route('apbdes') : url('/').'#'.$id;
 @endphp
 <!DOCTYPE html>
 <html lang="id">
@@ -40,7 +41,7 @@
       <span class="brand font-display font-bold hidden sm:block">{{ $v['name'] }}</span>
     </a>
     <nav class="hidden lg:flex gap-5 xl:gap-7" aria-label="Utama">
-      @foreach($menu as $id => $label)<a href="{{ url('/') }}#{{ $id }}" @class(['nav-link', 'active' => $activeMenu === $id]) @if($activeMenu === $id) aria-current="page" @endif>{{ $label }}</a>@endforeach
+      @foreach($menu as $id => $label)<a href="{{ $menuUrl($id) }}" @class(['nav-link', 'active' => $activeMenu === $id]) @if($activeMenu === $id) aria-current="page" @endif>{{ $label }}</a>@endforeach
     </nav>
     <button id="nav-toggle" class="burger lg:hidden grid place-items-center size-11 -mr-2" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu">
       <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -48,7 +49,7 @@
   </div>
   <div id="mobile-menu" class="hidden lg:hidden bg-surface border-t border-[var(--line)] shadow-lg">
     <nav class="container-x py-2 grid" aria-label="Seluler">
-      @foreach($menu as $id => $label)<a href="{{ url('/') }}#{{ $id }}" @class(['py-3.5 font-display font-medium border-b border-[var(--line)] last:border-0', 'text-primary' => $activeMenu === $id]) @if($activeMenu === $id) aria-current="page" @endif>{{ $label }}</a>@endforeach
+      @foreach($menu as $id => $label)<a href="{{ $menuUrl($id) }}" @class(['py-3.5 font-display font-medium border-b border-[var(--line)] last:border-0', 'text-primary' => $activeMenu === $id]) @if($activeMenu === $id) aria-current="page" @endif>{{ $label }}</a>@endforeach
     </nav>
   </div>
 </header>

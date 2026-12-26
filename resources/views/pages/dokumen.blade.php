@@ -35,7 +35,7 @@
         <span class="mx-auto grid place-items-center size-20 rounded-full bg-primary-soft text-primary-deep"><x-icon name="doc" class="size-10"/></span>
         <h2 id="et" class="mt-6 text-2xl font-bold text-primary-deep">{{ $search || $category || $year ? 'Dokumen Tidak Ditemukan' : 'Belum Ada Dokumen' }}</h2>
         <p id="ep" class="mt-2 mx-auto max-w-md text-muted">{{ $search || $category || $year ? 'Belum ada dokumen yang cocok dengan pencarian atau filter Anda. Coba ubah kata kunci atau pilih "Semua".' : 'Dokumen publik desa belum tersedia saat ini. Silakan kunjungi kembali halaman ini untuk mendapatkan informasi dan dokumen terbaru.' }}</p>
-        <a href="{{ url('/') }}#layanan" class="btn btn-ghost mt-6">Kembali ke Layanan Desa</a>
+        <a href="{{ route('apbdes') }}" class="btn btn-ghost mt-6">Kembali ke Anggaran Desa</a>
       </div>
     @endif
   </div>

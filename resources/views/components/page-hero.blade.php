@@ -1,4 +1,4 @@
-@props(['title', 'text', 'tabs' => true, 'crumb' => 'Layanan Desa', 'crumbUrl' => null])
+@props(['title', 'text', 'tabs' => true, 'crumb' => 'Anggaran Desa', 'crumbUrl' => null])
 @php
   $crumbUrl = $crumbUrl ?? url('/') . '#layanan';
   $tabList = [['apbdes', 'APBDes'], ['realisasi-anggaran', 'Realisasi Anggaran'], ['informasi-pembangunan', 'Informasi Pembangunan'], ['dokumen-publik', 'Dokumen Publik']];
