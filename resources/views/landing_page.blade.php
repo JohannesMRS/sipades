@@ -117,17 +117,22 @@
 <section id="pemerintahan" class="section bg-[var(--bg)]">
   <div class="container-x">
     <x-section-heading class="reveal" title="Pemerintahan Desa" text="Perangkat desa yang melayani masyarakat." />
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-8">
-      @foreach($v['officials'] as $o)
-        <figure class="text-center reveal">
-          <div class="aspect-[4/5] overflow-hidden rounded-md bg-tint">
-            <img class="img-cover" loading="lazy" src="{{ $o['photo'] }}" alt="Foto {{ $o['role'] }}">
-          </div>
-          <figcaption class="mt-4">
-            <p class="font-display font-bold leading-snug text-primary-deep">{{ $o['name'] }}</p>
-            <p class="text-sm text-muted">{{ $o['role'] }}</p>
-          </figcaption>
-        </figure>
+    @php
+      $orgLevels = collect($v['officials'])->groupBy(fn ($o) => str_contains(strtolower($o['role']), 'kepala desa') ? 0 : (str_contains(strtolower($o['role']), 'sekretaris') ? 1 : 2))->sortKeys()->values();
+    @endphp
+    <div class="org reveal">
+      @foreach($orgLevels as $depth => $people)
+        <div class="org-row {{ $loop->first ? '' : ($people->count() > 1 ? 'many' : 'single') }}" style="--depth: {{ $depth }}; --n: {{ min($people->count(), 4) }}">
+          @foreach($people as $o)
+            <figure class="person {{ $loop->parent->first ? 'lead' : '' }}">
+              <div class="person-photo"><img class="img-cover" loading="lazy" src="{{ $o['photo'] }}" alt="Foto {{ $o['role'] }}"></div>
+              <figcaption>
+                <p class="font-display font-bold leading-snug text-primary-deep">{{ $o['name'] }}</p>
+                <p class="text-sm text-muted">{{ $o['role'] }}</p>
+              </figcaption>
+            </figure>
+          @endforeach
+        </div>
       @endforeach
     </div>
   </div>

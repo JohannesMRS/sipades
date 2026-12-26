@@ -83,6 +83,26 @@ dialog#lightbox::backdrop { background: rgb(var(--shade-rgb) / .8); }
 .chip:hover { border-color: var(--primary); color: var(--primary); }
 .chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-dark); }
 
+/* Bagan struktur pemerintahan: tingkat dari kata di jabatan, garis penghubung dari border */
+.org { --gap: 2rem; --person: 11.5rem; display: grid; justify-items: center; }
+.org-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5rem var(--gap); position: relative; width: 100%; }
+.org-row + .org-row { margin-top: 3rem; }
+.person { width: var(--person); text-align: center; position: relative; }
+.person.lead { width: 14rem; }
+.person-photo { aspect-ratio: 4 / 5; overflow: hidden; border-radius: .5rem; background: var(--tint); margin-bottom: .75rem; }
+.org-row + .org-row .person::before { content: ""; position: absolute; left: 50%; top: -1.5rem; height: 1.5rem; border-left: 2px solid var(--line); }
+.org-row.single::before, .org-row.many::before { content: ""; position: absolute; left: 50%; top: -3rem; height: 1.5rem; border-left: 2px solid var(--line); }
+.org-row.many::after { content: ""; position: absolute; top: -1.5rem; left: calc(50% - (var(--n) - 1) / 2 * (var(--person) + var(--gap))); width: calc((var(--n) - 1) * (var(--person) + var(--gap))); border-top: 2px solid var(--line); }
+@media (max-width: 767px) {
+  .org { justify-items: stretch; }
+  .org-row { flex-direction: column; flex-wrap: nowrap; gap: 1rem; padding-left: calc(var(--depth) * 1.25rem); margin-left: calc(var(--depth) * .5rem); border-left: 2px solid var(--line); }
+  .org-row:first-child { border-left: 0; padding-left: 0; margin-left: 0; }
+  .org-row + .org-row { margin-top: 1rem; }
+  .org-row::before, .org-row::after, .org-row + .org-row .person::before { display: none; }
+  .person, .person.lead { width: 100%; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; align-items: center; text-align: left; }
+  .person-photo { margin-bottom: 0; }
+}
+
 /* ---- Halaman layanan ---- */
 /* Status: coloured dot + text in the table's own font size */
 .status { display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; }
