@@ -62,7 +62,8 @@ class VillageSetting extends Page
                             ->schema([
                                 TextInput::make('name')->label('Nama Desa')->required(),
                                 TextInput::make('tagline')->label('Tagline'),
-                                FileUpload::make('logo')->label('Logo')->image()->disk('public')->directory('desa')->nullable(),
+                                FileUpload::make('logo')->label('Logo')->image()->disk('public')->directory('desa')->nullable()
+                                    ->automaticallyResizeImagesToWidth('512')->automaticallyResizeImagesToHeight('512'),
                             ])
                             ->columns(2),
                         Tab::make('Statistik')

@@ -9,6 +9,7 @@ use App\Models\PotensiDesa;
 use App\Models\VillageSetting;
 use App\Services\BudgetDataService;
 use Carbon\Carbon;
+use Filament\Forms\Components\FileUpload;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -28,6 +29,13 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Carbon::setLocale(config('app.locale'));
+
+        // Foto dikecilkan di browser admin sebelum diunggah; foto yang sudah kecil dan dokumen tidak diubah
+        FileUpload::configureUsing(fn (FileUpload $upload): FileUpload => $upload
+            ->automaticallyResizeImagesMode('contain')
+            ->automaticallyResizeImagesToWidth('1600')
+            ->automaticallyResizeImagesToHeight('1600')
+            ->automaticallyUpscaleImagesWhenResizing(false));
 
         View::composer('landing_page', function ($view): void {
             $fallback = config('village', []);
