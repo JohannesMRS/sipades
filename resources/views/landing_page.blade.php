@@ -45,59 +45,8 @@
 
 <x-landing.transparansi :budget="$v['budget'] ?? null" :links="$v['transparency'] ?? []" />
 
-{{-- INFORMASI & BERITA --}}
 @if(isset($menu['informasi']))
-<section id="informasi" class="section bg-[var(--bg)]">
-  <div class="container-x">
-    <div class="flex flex-wrap items-end justify-between gap-x-6">
-      <x-section-heading class="reveal" title="Informasi & Berita" text="Kabar terbaru, pengumuman penting, dan informasi publik." />
-      <a href="{{ route('berita') }}" class="btn btn-ghost mb-8 md:mb-10 hidden sm:inline-flex">Lihat Semua Berita</a>
-    </div>
-    @php
-      $notices = collect($v['news'])->where('category', 'Pengumuman');
-      $stories = collect($v['news'])->where('category', '!=', 'Pengumuman');
-    @endphp
-    <div class="grid {{ $notices->isNotEmpty() && $stories->isNotEmpty() ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]' : '' }} gap-8 lg:gap-14 items-start">
-      @if($notices->isNotEmpty())
-        <div class="notice-board reveal">
-          <h3 class="font-display font-bold text-lg text-[var(--warn-text)]">Pengumuman</h3>
-          @foreach($notices as $n)
-            <article class="mt-5">
-              <a href="{{ $n['url'] ?? '#' }}" class="group block">
-                <time @if($n['datetime'] ?? null) datetime="{{ $n['datetime'] }}" @endif class="block text-sm text-[var(--warn-text)]">{{ $n['date'] }}</time>
-                <h4 class="mt-1 font-display font-bold text-xl leading-snug text-primary-deep group-hover:underline">{{ $n['title'] }}</h4>
-              </a>
-              @if(filled($n['excerpt'] ?? null))<p class="mt-2 text-muted">{{ $n['excerpt'] }}</p>@endif
-            </article>
-          @endforeach
-        </div>
-      @endif
-      @if($stories->isNotEmpty())
-        <ul class="reveal">
-          @foreach($stories as $n)
-            <li class="border-b border-[var(--line)] first:border-t">
-              <a href="{{ $n['url'] ?? '#' }}" class="group grid grid-cols-[4rem_minmax(0,1fr)] sm:grid-cols-[4.5rem_minmax(0,1fr)_7rem] gap-4 sm:gap-5 py-5 items-start">
-                <time @if($n['datetime'] ?? null) datetime="{{ $n['datetime'] }}" @endif class="text-center rounded-md border border-[var(--line)] bg-surface py-1.5">
-                  <span class="block font-display font-bold text-2xl leading-tight text-primary-deep">{{ $n['day'] ?? '—' }}</span>
-                  <span class="block text-sm text-muted">{{ $n['month'] ?? '' }}</span>
-                </time>
-                <span class="min-w-0">
-                  <span class="text-sm font-semibold text-primary">{{ $n['category'] }}</span>
-                  <h4 class="font-display font-semibold leading-snug text-primary-deep group-hover:underline">{{ $n['title'] }}</h4>
-                  @if(filled($n['excerpt'] ?? null))<p class="mt-1 text-muted line-clamp-2">{{ $n['excerpt'] }}</p>@endif
-                </span>
-                @if(filled($n['image'] ?? null))
-                  <img class="hidden sm:block w-28 aspect-[4/3] object-cover rounded-md" loading="lazy" src="{{ $n['image'] }}" alt="">
-                @endif
-              </a>
-            </li>
-          @endforeach
-        </ul>
-      @endif
-    </div>
-    <a href="{{ route('berita') }}" class="btn btn-ghost mt-8 w-full sm:hidden">Lihat Semua Berita</a>
-  </div>
-</section>
+<x-landing.berita :items="$v['news']" />
 @endif
 
 {{-- GALERI --}}

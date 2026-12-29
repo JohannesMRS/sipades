@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Berita;
+use App\Models\BeritaCategory;
 use App\Models\BudgetActivity;
 use App\Models\BudgetField;
 use App\Models\BudgetYear;
@@ -161,6 +163,24 @@ class LandingPageTest extends TestCase
         foreach (['apbdes', 'realisasi', 'pembangunan', 'dokumen'] as $route) {
             $this->assertStringContainsString('href="'.route($route).'"', $section[0]);
         }
+    }
+
+    public function test_latest_news_are_all_linked_and_missing_photo_has_no_image(): void
+    {
+        $category = BeritaCategory::query()->create(['name' => 'Pengumuman', 'slug' => 'pengumuman']);
+        $items = Berita::factory()->count(3)->create(['berita_category_id' => $category->id]);
+        $withoutPhoto = Berita::factory()->create(['berita_category_id' => $category->id, 'image' => null]);
+
+        $html = $this->get('/')->assertOk()
+            ->assertSee('href="'.route('berita').'"', false)
+            ->getContent();
+
+        $this->assertSame(1, preg_match('/<section id="informasi" class="lp lp-krem lp-berita".*?<\/section>/s', $html, $section));
+        foreach ($items->push($withoutPhoto) as $item) {
+            $this->assertStringContainsString('href="'.route('berita.show', $item->slug).'"', $section[0]);
+        }
+        $this->assertSame(3, substr_count($section[0], '<img '));
+        $this->assertSame(4, substr_count($section[0], '<span class="lp-pengumuman">Pengumuman</span>'));
     }
 
     private function createBudget(int $year, int $budget, int $realized): void
