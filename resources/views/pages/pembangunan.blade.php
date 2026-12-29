@@ -8,7 +8,7 @@
     {{-- halaman.js mengganti isi setiap [data-isi] saat status dipilih --}}
     <nav class="lp-saring" aria-label="Filter status" data-isi="status">
       @foreach(['' => 'Semua', ...$labels] as $value => $label)
-        <a href="{{ route('pembangunan', array_filter(['status' => $value])) }}" data-muat="status"@if($value === (string) $status) aria-current="true"@endif>{{ $label }} ({{ $value === '' ? $total : $counts->get($value, 0) }})</a>
+        <a href="{{ route('pembangunan', array_filter(['status' => $value])) }}" data-muat @if($value === (string) $status) aria-current="true"@endif>{{ $label }} ({{ $value === '' ? $total : $counts->get($value, 0) }})</a>
       @endforeach
     </nav>
     <div data-isi="proyek">

@@ -17,13 +17,14 @@ const swap = (block, next) => {
   const value = bar => bar.style.getPropertyValue('--isi').trim();
   const before = $$('.lp-batang', block).map(value);
   block.innerHTML = next.innerHTML;
+  $$('.lp-m', block).forEach(element => element.classList.add('in'));
   $$('.lp-batang', block).forEach((bar, index) => {
     bar.classList.add('in');
     if (still.matches) return;
     $('i', bar).animate([{ transform: `scaleX(${before[index] ?? 0})` }, { transform: `scaleX(${value(bar)})` }], { duration: 1000, easing: out });
   });
   if (still.matches) return;
-  $$('.lp-nominal, .lp-biaya-nominal, .lp-hasil :is(.lp-persen, dd), .lp-proyek li, .lp-proyek-kosong, .lp-dok li', block).forEach(amount => amount.animate(
+  $$('.lp-nominal, .lp-biaya-nominal, .lp-hasil :is(.lp-persen, dd), .lp-proyek li, .lp-proyek-kosong, .lp-dok li, .lp-kabar li', block).forEach(amount => amount.animate(
     [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: out }));
 };
 
@@ -83,13 +84,14 @@ document.addEventListener('click', async e => {
   e.preventDefault();
   clearTimeout(typing);
   const url = new URL(link.href);
-  const target = link.dataset.muat;
-  if (filterForm) $$('[name]:not([type="hidden"])', filterForm).forEach(field => { field.value = url.searchParams.get(field.name) ?? ''; });
+  const target = link.dataset.muat, menu = link.closest('.lp-saring');
+  if (filterForm) $$('[name]', filterForm).forEach(field => { field.value = url.searchParams.get(field.name) ?? ''; });
   if (!await load(url)) return;
-  if (target === 'status') return $('.lp-saring [aria-current]').focus();
+  if (menu) return $('[aria-current]', menu).focus();
   if (target) return filterForm.elements[target].focus();
-  $('#kegiatan h2').focus({ preventScroll: true });
-  $('#kegiatan').scrollIntoView();
+  const list = $(url.hash);
+  $('h2', list).focus({ preventScroll: true });
+  list.scrollIntoView();
 });
 
 // Project details open as a dialog, also when the address already names a project
