@@ -9,7 +9,6 @@
       'informasi' => filled($v['news'] ?? []) ? 'Informasi' : null,
       'kontak' => 'Kontak',
   ]);
-  $cats = collect($v['gallery'])->pluck('cat')->unique();
 @endphp
 <!DOCTYPE html>
 <html lang="id">
@@ -49,79 +48,11 @@
 <x-landing.berita :items="$v['news']" />
 @endif
 
-{{-- GALERI --}}
-<section id="galeri" class="section bg-[var(--bg)]">
-  <div class="container-x">
-    <x-section-heading class="reveal" title="Galeri Desa" text="Potret kegiatan dan lingkungan desa." />
-    @if($cats->count() > 1)
-    <div class="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filter galeri">
-      <button data-filter="all" aria-pressed="true" class="chip">Semua</button>
-      @foreach($cats as $c)<button data-filter="{{ $c }}" aria-pressed="false" class="chip">{{ $c }}</button>@endforeach
-    </div>
-    @endif
-    <div class="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3">
-      @foreach($v['gallery'] as $g)
-        <button class="gal-item aspect-[4/3] rounded-md overflow-hidden bg-primary" data-cat="{{ $g['cat'] }}" data-full="{{ $g['src'] }}" data-alt="{{ $g['alt'] }}" aria-label="Perbesar: {{ $g['alt'] }}">
-          <img class="img-cover" loading="lazy" src="{{ $g['src'] }}" alt="{{ $g['alt'] }}">
-        </button>
-      @endforeach
-    </div>
-  </div>
-</section>
+<x-landing.galeri :items="$v['gallery'] ?? []" />
 
-{{-- KONTAK --}}
-<section id="kontak" class="section bg-surface">
-  <div class="container-x">
-    <div class="grid lg:grid-cols-2 overflow-hidden rounded-xl bg-primary-deep text-white reveal">
-      <div class="p-6 sm:p-10">
-        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold">Kontak & Lokasi</h2>
-        @php
-          $phoneDigits = preg_replace('/[^0-9+]/', '', (string) ($v['contact']['phone'] ?? ''));
-          $email = (string) ($v['contact']['email'] ?? '');
-          $contactLinks = [
-              'phone' => $phoneDigits !== '' ? 'tel:'.$phoneDigits : null,
-              'email' => filter_var($email, FILTER_VALIDATE_EMAIL) ? 'mailto:'.$email : null,
-          ];
-          $contactAction = $contactLinks['phone'] ?? $contactLinks['email'];
-        @endphp
-        <ul class="mt-6 grid gap-5">
-          @foreach([['pin','Alamat','address'],['phone','Telepon','phone'],['mail','Email','email'],['clock','Jam Operasional','hours']] as [$ic,$lb,$k])
-            <li class="flex gap-4">
-              <span class="mt-0.5 text-[var(--primary-soft)]"><x-icon :name="$ic" class="size-6"/></span>
-              <div><p class="font-display font-semibold text-sm">{{ $lb }}</p>
-                @if(($contactLinks[$k] ?? null))
-                  <a href="{{ $contactLinks[$k] }}" class="inline-flex items-center min-h-11 text-white/80 underline underline-offset-4 decoration-white/40 hover:text-white">{{ $v['contact'][$k] }}</a>
-                @else
-                  <p class="text-white/80">{{ $v['contact'][$k] }}</p>
-                @endif
-              </div>
-            </li>
-          @endforeach
-        </ul>
-        @if($contactAction)
-          <a href="{{ $contactAction }}" class="btn btn-light mt-8 w-full sm:w-auto">Hubungi Pemerintah Desa</a>
-        @endif
-      </div>
-      <div class="relative min-h-72 lg:min-h-0 bg-primary">
-        @if($v['contact']['map_embed'])
-          <iframe src="{{ $v['contact']['map_embed'] }}" title="Peta lokasi kantor desa" class="absolute inset-0 size-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-          <a href="{{ $v['contact']['map_link'] }}" target="_blank" rel="noopener" class="btn btn-light !min-h-10 text-sm absolute bottom-3 left-3 shadow">Buka di Google Maps</a>
-        @else
-          <div class="h-full min-h-72 grid place-items-center text-center p-6 text-white/80">
-            <div><x-icon name="map" class="size-8 mx-auto text-[var(--primary-soft)]"/><p class="mt-2 text-sm">Peta Google Maps akan ditampilkan di sini.</p></div>
-          </div>
-        @endif
-      </div>
-    </div>
-  </div>
-</section>
+<x-landing.kontak :contact="$v['contact']" />
 </main>
 
 <x-landing.footer :name="$v['name']" :logo="$v['logo']" :transparency="$v['transparency'] ?? []" :contact="$v['contact']" />
-
-<dialog id="lightbox" aria-label="Pratinjau gambar">
-  <button data-close class="absolute right-3 top-3 btn btn-primary !min-h-0 !p-2 size-10" aria-label="Tutup">✕</button>
-  <img id="lightbox-img" class="block w-full max-h-[85vh] object-contain" src="" alt="">
-</dialog>
 </body>
 </html>

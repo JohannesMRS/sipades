@@ -37,6 +37,23 @@ rows.forEach((row, index) => $('button', row).addEventListener('click', () => {
   screens.forEach(photo => photo.classList.toggle('on', +photo.dataset.layar === index));
 }));
 
+// Gallery filter and lightbox
+const filters = $$('.lp-saring button'), lightbox = $('.lp-lightbox');
+filters.forEach(button => button.addEventListener('click', () => {
+  filters.forEach(b => b.setAttribute('aria-pressed', b === button));
+  $$('.lp-galeri-isi li').forEach(item => { item.hidden = button.dataset.filter !== 'all' && item.dataset.kategori !== button.dataset.filter; });
+}));
+if (lightbox) {
+  const photo = $('img', lightbox);
+  $$('[data-foto]').forEach(button => button.addEventListener('click', () => {
+    delete photo.dataset.fb;
+    photo.src = button.dataset.foto;
+    photo.alt = $('img', button).alt;
+    lightbox.showModal();
+  }));
+  lightbox.addEventListener('click', e => { if (e.target === lightbox || e.target.closest('.lp-lightbox-tutup')) lightbox.close(); });
+}
+
 // Soft reveal, once per element
 const reveal = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }

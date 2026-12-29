@@ -1,6 +1,6 @@
-// If an image fails to load, fall back to the local village photo
+// If an image fails to load, fall back to the local village photo. An <img> without a source yet (lightbox) is not a failure.
 const fallback = img => {
-  if (img.dataset.fb) return;
+  if (img.dataset.fb || !img.getAttribute('src')) return;
   img.dataset.fb = '1';
   img.removeAttribute('srcset');
   img.src = '/images/desa.jpg';

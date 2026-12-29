@@ -7,6 +7,7 @@ use App\Models\BeritaCategory;
 use App\Models\BudgetActivity;
 use App\Models\BudgetField;
 use App\Models\BudgetYear;
+use App\Models\Gallery;
 use App\Models\PerangkatDesa;
 use App\Models\PotensiDesa;
 use App\Models\VillageSetting;
@@ -181,6 +182,54 @@ class LandingPageTest extends TestCase
         }
         $this->assertSame(3, substr_count($section[0], '<img '));
         $this->assertSame(4, substr_count($section[0], '<span class="lp-pengumuman">Pengumuman</span>'));
+    }
+
+    public function test_gallery_filter_only_appears_with_several_categories(): void
+    {
+        $this->createGalleryPhoto('Kegiatan', 'Foto A', 1);
+
+        $this->get('/')->assertOk()
+            ->assertSee('lp-galeri-tunggal', false)
+            ->assertSee('alt="Foto A"', false)
+            ->assertDontSee('data-filter', false);
+
+        $this->createGalleryPhoto('Lingkungan', 'Foto B', 2);
+
+        $this->get('/')->assertOk()
+            ->assertDontSee('lp-galeri-tunggal', false)
+            ->assertSee('alt="Foto B"', false)
+            ->assertSee('data-filter="Lingkungan"', false);
+    }
+
+    public function test_gallery_is_hidden_when_empty(): void
+    {
+        config(['village.gallery' => []]);
+
+        $this->get('/')->assertOk()->assertDontSee('id="galeri"', false);
+    }
+
+    public function test_contact_links_use_phone_and_email_and_skip_empty_values(): void
+    {
+        VillageSetting::factory()->create(['id' => 1, 'phone' => '0812 3456', 'email' => 'desa@example.test', 'operational_hours' => null]);
+
+        $html = $this->get('/')->assertOk()->getContent();
+
+        $this->assertSame(1, preg_match('/<section id="kontak" class="lp lp-kontak">.*?<\/section>/s', $html, $section));
+        $this->assertStringContainsString('<a class="lp-btn lp-btn-utama" href="tel:08123456">Hubungi Pemerintah Desa</a>', $section[0]);
+        $this->assertStringContainsString('href="mailto:desa@example.test"', $section[0]);
+        $this->assertStringContainsString('title="Peta lokasi kantor desa"', $section[0]);
+        $this->assertStringNotContainsString('Jam Operasional', $section[0]);
+    }
+
+    private function createGalleryPhoto(string $category, string $alt, int $order): void
+    {
+        Gallery::query()->create([
+            'category' => $category,
+            'image' => 'galeri/'.$order.'.jpg',
+            'alt' => $alt,
+            'sort_order' => $order,
+            'is_active' => true,
+        ]);
     }
 
     private function createBudget(int $year, int $budget, int $realized): void
