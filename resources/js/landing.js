@@ -41,7 +41,7 @@ rows.forEach((row, index) => $('button', row).addEventListener('click', () => {
 const reveal = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
 }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
-$$('.lp-m').forEach(el => reveal.observe(el));
+$$('.lp-m, .lp-meter').forEach(el => reveal.observe(el));
 
 // One scroll handler: solid header, shifting photos [data-geser], widening bands [data-lebar]
 const photos = $$('[data-geser]'), bands = $$('[data-lebar]');

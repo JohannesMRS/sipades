@@ -2,6 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Models\BudgetActivity;
+use App\Models\BudgetField;
+use App\Models\BudgetYear;
 use App\Models\PerangkatDesa;
 use App\Models\PotensiDesa;
 use App\Models\VillageSetting;
@@ -133,6 +136,45 @@ class LandingPageTest extends TestCase
             ->getContent();
 
         $this->assertSame(1, substr_count($html, '<h3>Budi</h3>'));
+    }
+
+    public function test_transparency_shows_the_latest_budget_year(): void
+    {
+        $this->createBudget(2025, 1000000, 950000);
+        $this->createBudget(2026, 1000000, 681000);
+
+        $this->get('/')->assertOk()
+            ->assertSeeText('68,1%')
+            ->assertSeeText('tahun anggaran 2026')
+            ->assertSee('--isi: 0.681', false)
+            ->assertSee('aria-label="68,1 persen belanja terealisasi"', false)
+            ->assertSeeText('Selisih belanja ditutup dari pembiayaan desa.');
+    }
+
+    public function test_transparency_links_remain_without_budget_year(): void
+    {
+        $html = $this->get('/')->assertOk()
+            ->assertDontSeeText('Belanja desa yang sudah terealisasi')
+            ->getContent();
+
+        $this->assertSame(1, preg_match('/<section id="layanan" class="lp lp-trans">.*?<\/section>/s', $html, $section));
+        foreach (['apbdes', 'realisasi', 'pembangunan', 'dokumen'] as $route) {
+            $this->assertStringContainsString('href="'.route($route).'"', $section[0]);
+        }
+    }
+
+    private function createBudget(int $year, int $budget, int $realized): void
+    {
+        $budgetYear = BudgetYear::query()->create(['year' => $year, 'is_active' => true]);
+        $field = BudgetField::query()->firstOrCreate(['code' => 1], ['name' => 'Pemerintahan']);
+        BudgetActivity::query()->create([
+            'budget_year_id' => $budgetYear->id,
+            'budget_field_id' => $field->id,
+            'name' => 'Kegiatan Uji',
+            'budget_amount' => $budget,
+            'realized_amount' => $realized,
+            'status' => 'Sedang Berjalan',
+        ]);
     }
 
     private function createOfficial(string $name, string $position, string $image, int $order): void
