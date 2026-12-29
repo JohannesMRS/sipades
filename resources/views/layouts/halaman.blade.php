@@ -1,7 +1,7 @@
 @php
   $setting = \App\Models\VillageSetting::query()->find(1);
   $name = $setting?->name ?: 'Desa';
-  $logo = $setting?->logo ?: 'images/logo.png';
+  $logo = $setting?->logoUrl() ?? 'images/logo.png';
   $contact = [
     'address' => $setting?->address ?: config('village.contact.address'),
     'phone' => $setting?->phone,

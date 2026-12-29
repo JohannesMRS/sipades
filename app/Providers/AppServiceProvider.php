@@ -87,7 +87,7 @@ class AppServiceProvider extends ServiceProvider
             $village = $fallback;
             $village['name'] = $setting?->name ?: ($fallback['name'] ?? '—');
             $village['tagline'] = $setting?->tagline ?: ($fallback['tagline'] ?? '—');
-            $village['logo'] = $setting?->logo ?: ($fallback['logo'] ?? 'images/logo.png');
+            $village['logo'] = $setting?->logoUrl() ?? ($fallback['logo'] ?? 'images/logo.png');
             $profileImage = $setting?->foto_profil;
             $profileMissions = is_array($setting?->misi) ? $setting->misi : [];
             $village['profile'] = [

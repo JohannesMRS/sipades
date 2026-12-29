@@ -33,28 +33,13 @@ class AdminPanelProvider extends PanelProvider
             ->brandName(fn (): string => (string) (VillageSetting::query()->value('name') ?: 'SIPADES'))
             ->brandLogo(function (): HtmlString {
                 $setting = VillageSetting::query()->find(1);
-                $logo = $setting?->logo;
-                $logoUrl = filled($logo)
-                    ? (str_starts_with($logo, 'http://') || str_starts_with($logo, 'https://')
-                        ? $logo
-                        : asset('storage/'.ltrim($logo, '/')))
-                    : asset('images/logo.png');
+                $logoUrl = $setting?->logoUrl() ?? asset('images/logo.png');
                 $villageName = e((string) ($setting?->name ?: 'SIPADES'));
 
                 return new HtmlString('<span style="display:flex;align-items:center;gap:.625rem;white-space:nowrap"><img src="'.e($logoUrl).'" alt="" style="height:2.5rem;width:auto"><span>'.$villageName.'</span></span>');
             })
             ->brandLogoHeight('2.5rem')
-            ->favicon(function (): string {
-                $logo = VillageSetting::query()->value('logo');
-
-                if (blank($logo)) {
-                    return asset('images/logo.png');
-                }
-
-                return str_starts_with($logo, 'http://') || str_starts_with($logo, 'https://')
-                    ? $logo
-                        : asset('storage/'.ltrim($logo, '/'));
-            })
+            ->favicon(fn (): string => VillageSetting::query()->find(1)?->logoUrl() ?? asset('images/logo.png'))
             ->darkMode(false)
             ->themeSwitcher(false)
             ->colors([

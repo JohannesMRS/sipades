@@ -2,9 +2,15 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Pages\VillageSetting as VillageSettingPage;
 use App\Models\PerangkatDesa;
+use App\Models\User;
 use App\Models\VillageSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Livewire\Livewire;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class VillageSettingTest extends TestCase
@@ -49,5 +55,42 @@ class VillageSettingTest extends TestCase
     public function test_public_home_page_remains_available(): void
     {
         $this->get('/')->assertOk();
+    }
+
+    /** @return array<string, array{?string, string}> */
+    public static function logos(): array
+    {
+        return [
+            'uploaded in the admin' => ['desa/logo-baru.png', '/storage/desa/logo-baru.png'],
+            'bundled with the site' => ['images/logo.png', '/images/logo.png'],
+            'external address' => ['https://example.com/logo.png', 'https://example.com/logo.png'],
+            'not set' => [null, '/images/logo.png'],
+        ];
+    }
+
+    #[DataProvider('logos')]
+    public function test_logo_is_shown_on_public_pages_and_in_the_admin(?string $logo, string $address): void
+    {
+        VillageSetting::factory()->create(['id' => 1, 'logo' => $logo]);
+
+        foreach (['/', '/apbdes', '/admin/login'] as $page) {
+            $this->get($page)->assertOk()->assertSee('src="'.asset($address).'"', false);
+        }
+    }
+
+    public function test_logo_uploaded_through_the_admin_form_appears_on_the_public_site(): void
+    {
+        Storage::fake('public');
+        VillageSetting::factory()->create(['id' => 1, 'logo' => null, 'phone' => '081234567890', 'email' => 'desa@example.com']);
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+
+        Livewire::test(VillageSettingPage::class)
+            ->fillForm(['logo' => UploadedFile::fake()->image('logo.png', 200, 200)])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $logo = VillageSetting::query()->findOrFail(1)->logo;
+        Storage::disk('public')->assertExists($logo);
+        $this->get('/')->assertSee('src="'.asset('storage/'.$logo).'"', false);
     }
 }
