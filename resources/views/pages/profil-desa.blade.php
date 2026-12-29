@@ -1,103 +1,95 @@
-@extends('layouts.page')
+@extends('layouts.halaman')
 @section('title', 'Profil Desa')
 @if(filled($setting?->deskripsi_singkat))
   @section('meta-description', $setting->deskripsi_singkat)
 @endif
 @section('content')
-<x-page-hero title="Profil Desa" :text="$heroText" :tabs="false" crumb="Beranda" :crumb-url="url('/')" />
+@php
+  $visions = collect(preg_split('/\R+/', (string) $setting?->visi))->map(fn (string $line): string => trim($line))->filter()->values();
+@endphp
+<x-halaman.kepala title="Profil Desa" :text="$heroText" crumb="Beranda" :crumb-url="url('/')" :image="$photoUrl" :image-alt="'Foto profil '.$villageName" :tall="$photoUrl !== null" />
 
-<section class="section bg-[var(--bg)]">
-  <div class="container-x grid gap-6 sm:gap-8">
-    @if($hasProfileContent)
-      @if($photoUrl || filled($setting?->deskripsi_singkat))
-        <section class="panel grid gap-5 p-5 sm:gap-8 sm:p-8 lg:grid-cols-2 lg:items-center">
-          @if($photoUrl)
-            <div class="overflow-hidden rounded-lg bg-tint">
-              <img src="{{ $photoUrl }}" alt="Foto profil {{ $villageName }}" class="aspect-9/7 w-full object-cover" loading="lazy">
-            </div>
-          @endif
-          @if(filled($setting?->deskripsi_singkat))
-            <div class="max-w-prose">
-              <h2 class="font-display text-xl font-bold text-primary-deep sm:text-2xl">Mengenal Lebih Dekat {{ $villageName }}</h2>
-              <p class="mt-3 leading-relaxed text-muted">{{ $setting->deskripsi_singkat }}</p>
-            </div>
-          @endif
-        </section>
-      @endif
-
-      @if($hasHistory)
-        <section class="panel p-5 sm:p-8">
-          <h2 class="font-display text-xl font-bold text-primary-deep sm:text-2xl">Sejarah Desa</h2>
-          <div class="prose mt-4 max-w-prose leading-relaxed text-muted">{!! $history !!}</div>
-        </section>
-      @endif
-
-      @if(filled($setting?->visi) || $missions->isNotEmpty())
-        <section class="panel grid gap-6 p-5 sm:p-8 lg:grid-cols-2">
-          @if(filled($setting?->visi))
-            <div>
-              <h2 class="font-display text-xl font-bold text-primary-deep sm:text-2xl">Visi Desa</h2>
-              <blockquote class="mt-4 border-l-4 border-(--amber) pl-4 text-lg leading-relaxed text-ink sm:text-xl">
-                {{ $setting->visi }}
-              </blockquote>
-            </div>
-          @endif
-          @if($missions->isNotEmpty())
-            <div>
-              <h2 class="font-display text-xl font-bold text-primary-deep sm:text-2xl">Misi Desa</h2>
-              <ol class="mt-4 list-decimal space-y-3 pl-5 leading-relaxed text-muted">
-                @foreach($missions as $mission)
-                  <li>{{ $mission }}</li>
-                @endforeach
-              </ol>
-            </div>
-          @endif
-        </section>
-      @endif
-
-      @if($hasGeographicLocation || $boundaries->isNotEmpty())
-        <section class="panel p-5 sm:p-8">
-          <h2 class="font-display text-xl font-bold text-primary-deep sm:text-2xl">Letak Geografis</h2>
-          @if($hasGeographicLocation)
-            <div class="prose mt-4 max-w-prose leading-relaxed text-muted">{!! $geographicLocation !!}</div>
-          @endif
-          @if($boundaries->isNotEmpty())
-            <dl class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              @foreach($boundaries as $direction => $neighbor)
-                <div class="rounded-lg bg-tint p-4">
-                  <dt class="text-sm font-semibold text-primary-deep">Sebelah {{ $direction }}</dt>
-                  <dd class="mt-1 wrap-break-word text-sm text-muted">{{ $neighbor }}</dd>
-                </div>
-              @endforeach
-            </dl>
-          @endif
-        </section>
-      @endif
-
-      @if($summary->isNotEmpty())
-        <section class="panel p-5 sm:p-8">
-          <h2 class="font-display text-xl font-bold text-primary-deep sm:text-2xl">Data Ringkas</h2>
-          <dl class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+@if($hasProfileContent)
+  @if(filled($setting?->deskripsi_singkat) || $summary->isNotEmpty())
+    <section class="lp lp-bagian" aria-label="Tentang desa">
+      <div class="lp-x">
+        @if(filled($setting?->deskripsi_singkat))
+          <div class="lp-dua">
+            <h2 class="lp-pembuka-judul lp-m">Mengenal Lebih Dekat {{ $villageName }}</h2>
+            <p class="lp-pembuka lp-m" style="--i: 1">{{ $setting->deskripsi_singkat }}</p>
+          </div>
+        @endif
+        @if($summary->isNotEmpty())
+          <dl class="lp-angka" style="--n: {{ $summary->count() }}" aria-label="Data Ringkas">
             @foreach($summary as $label => $value)
-              <div class="rounded-lg bg-tint p-4">
-                <dt class="text-sm leading-relaxed text-muted">{{ $label }}</dt>
-                <dd class="mt-1 wrap-break-word font-display text-lg font-bold text-primary sm:text-xl">{{ $value }}</dd>
-              </div>
+              <div class="lp-m" style="--i: {{ $loop->index }}"><dt>{{ $label }}</dt><dd>{{ $value }}</dd></div>
             @endforeach
           </dl>
-        </section>
-      @endif
+        @endif
+      </div>
+    </section>
+  @endif
 
-      <div class="flex justify-center">
-        <a href="{{ url('/') }}#pemerintahan" class="btn btn-ghost w-full sm:w-auto">Lihat Perangkat Desa</a>
+  @if($hasHistory)
+    <section class="lp lp-krem lp-bagian lp-sejarah" data-lebar>
+      <div class="lp-x lp-dua">
+        <h2>Sejarah Desa</h2>
+        <div class="lp-prosa lp-m">{!! $history !!}</div>
       </div>
-    @else
-      <div class="panel mx-auto w-full max-w-2xl p-6 text-center sm:p-10">
-        <h2 class="font-display text-xl font-bold text-primary-deep sm:text-2xl">Profil lengkap desa belum tersedia.</h2>
-        <p class="mt-2 text-sm leading-relaxed text-muted">Informasi profil desa akan ditampilkan setelah dilengkapi.</p>
-        <a href="{{ url('/') }}" class="btn btn-primary mt-6 w-full sm:w-auto">Kembali ke Beranda</a>
+    </section>
+  @endif
+
+  @if($visions->isNotEmpty() || $missions->isNotEmpty())
+    <section class="lp lp-bagian" aria-label="Visi dan misi">
+      <div class="lp-x lp-tekad">
+        @foreach(['Visi Desa' => $visions, 'Misi Desa' => $missions] as $heading => $lines)
+          @if($lines->isNotEmpty())
+            <div class="lp-dua">
+              <h2 class="lp-m">{{ $heading }}</h2>
+              <ul>
+                @foreach($lines as $line)<li class="lp-m" style="--i: {{ $loop->index }}">{{ $line }}</li>@endforeach
+              </ul>
+            </div>
+          @endif
+        @endforeach
       </div>
-    @endif
-  </div>
-</section>
+    </section>
+  @endif
+
+  <section class="lp lp-bagian lp-gelap" aria-label="Letak dan perangkat desa">
+    <div class="lp-x">
+      @if($hasGeographicLocation || $boundaries->isNotEmpty())
+        <div class="lp-letak">
+          <div class="lp-m">
+            <h2>Letak Geografis</h2>
+            @if($hasGeographicLocation)<div class="lp-prosa">{!! $geographicLocation !!}</div>@endif
+          </div>
+          @if($boundaries->isNotEmpty())
+            <div class="lp-m" style="--i: 1">
+              <div class="lp-angin">
+                <dl>
+                  @foreach($boundaries as $direction => $neighbor)
+                    <div class="lp-angin-{{ strtolower($direction) }}"><dt>Sebelah {{ $direction }}</dt><dd>{{ $neighbor }}</dd></div>
+                  @endforeach
+                </dl>
+                <div class="lp-angin-foto"><img src="{{ asset('images/hero-sawah-1280.webp') }}" alt="" loading="lazy"></div>
+              </div>
+            </div>
+          @endif
+        </div>
+      @endif
+      <p class="lp-penutup"><a class="lp-btn" href="{{ url('/') }}#pemerintahan">Lihat Perangkat Desa</a></p>
+    </div>
+  </section>
+@else
+  <section class="lp lp-bagian">
+    <div class="lp-x">
+      <div class="lp-kosong">
+        <h2>Profil lengkap desa belum tersedia.</h2>
+        <p>Informasi profil desa akan ditampilkan setelah dilengkapi.</p>
+        <a class="lp-btn lp-btn-utama" href="{{ url('/') }}">Kembali ke Beranda</a>
+      </div>
+    </div>
+  </section>
+@endif
 @endsection

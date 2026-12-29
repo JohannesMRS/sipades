@@ -1,4 +1,4 @@
-/* Landing page "Alam Megah". Hanya dimuat di beranda, dan beranda tidak memuat app.css. */
+/* Landing page "Alam Megah". Dimuat di beranda dan, bersama halaman.css, di halaman dalam. Tidak bersama app.css. */
 .lp {
   --paper: oklch(24% .052 158); --paper-0: oklch(24% .052 158 / 0); --paper-2: oklch(19.5% .045 158); --paper-3: oklch(29.5% .05 158);
   --ink: oklch(93% .022 88); --ink-2: oklch(84% .03 150); --muted: oklch(75% .042 150); --rule: oklch(38% .05 158);

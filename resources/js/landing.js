@@ -16,7 +16,8 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && nav.classList.contains('buka')) { setMenu(false); toggle.focus(); }
 });
 
-// Mark the menu link of the section in view
+// Mark the menu link of the section in view; inner pages link away and keep the link marked by the server
+const inPage = links.some(a => a.getAttribute('href').startsWith('#'));
 const spy = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   links.forEach(a => {
@@ -25,7 +26,7 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
     if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
   });
 }), { rootMargin: '-45% 0px -50% 0px' });
-$$('main section[id]').forEach(s => spy.observe(s));
+if (inPage) $$('main section[id]').forEach(s => spy.observe(s));
 
 // Potentials: one open row at a time, with its photo in the large frame
 const rows = $$('.lp-daftar li'), screens = $$('.lp-layar img');

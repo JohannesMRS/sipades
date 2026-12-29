@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/css/landing.css', 'resources/js/landing.js'],
+            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/css/landing.css', 'resources/css/halaman.css', 'resources/js/landing.js'],
             refresh: true,
             fonts: [
                 google('Prata', {
