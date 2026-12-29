@@ -23,7 +23,7 @@ const swap = (block, next) => {
     $('i', bar).animate([{ transform: `scaleX(${before[index] ?? 0})` }, { transform: `scaleX(${value(bar)})` }], { duration: 1000, easing: out });
   });
   if (still.matches) return;
-  $$('.lp-nominal, .lp-biaya-nominal, .lp-hasil :is(.lp-persen, dd), .lp-proyek li, .lp-proyek-kosong', block).forEach(amount => amount.animate(
+  $$('.lp-nominal, .lp-biaya-nominal, .lp-hasil :is(.lp-persen, dd), .lp-proyek li, .lp-proyek-kosong, .lp-dok li', block).forEach(amount => amount.animate(
     [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: out }));
 };
 
@@ -45,7 +45,7 @@ const load = async url => {
       block.html = next.innerHTML;
     });
     const news = $('[data-kabar]');
-    if (news) news.textContent = $('[data-isi="kegiatan"] p')?.textContent ?? '';
+    if (news) news.textContent = $('[data-hasil]')?.textContent ?? '';
     history.replaceState(null, '', url);
     return true;
   } catch {
@@ -84,7 +84,7 @@ document.addEventListener('click', async e => {
   clearTimeout(typing);
   const url = new URL(link.href);
   const target = link.dataset.muat;
-  if (filterForm) ['q', 'bidang', 'status'].forEach(name => { filterForm.elements[name].value = url.searchParams.get(name) ?? ''; });
+  if (filterForm) $$('[name]:not([type="hidden"])', filterForm).forEach(field => { field.value = url.searchParams.get(field.name) ?? ''; });
   if (!await load(url)) return;
   if (target === 'status') return $('.lp-saring [aria-current]').focus();
   if (target) return filterForm.elements[target].focus();

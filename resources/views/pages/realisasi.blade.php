@@ -105,7 +105,7 @@
       </form>
       <div data-isi="kegiatan">
         @if($activities->isEmpty())
-          <p class="lp-kosong">Tidak ada kegiatan yang cocok dengan filter.</p>
+          <p class="lp-kosong" data-hasil>Tidak ada kegiatan yang cocok dengan filter.</p>
         @else
           <table class="lp-tabel lp-kegiatan">
             <thead><tr><th scope="col">Nama Kegiatan</th><th scope="col">Anggaran</th><th scope="col">Realisasi</th><th scope="col">Sisa</th><th scope="col">%</th><th scope="col">Status</th></tr></thead>

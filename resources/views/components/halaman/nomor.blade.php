@@ -10,7 +10,7 @@
     $arrows = ['sebelumnya' => ['M15 6l-6 6 6 6', $paginator->previousPageUrl()], 'berikutnya' => ['M9 6l6 6-6 6', $paginator->nextPageUrl()]];
   @endphp
   <nav class="lp-halaman" aria-label="Halaman">
-    <p>Menampilkan {{ $paginator->firstItem() }}–{{ $paginator->lastItem() }} dari {{ $paginator->total() }} {{ $noun }}</p>
+    <p data-hasil>Menampilkan {{ $paginator->firstItem() }}–{{ $paginator->lastItem() }} dari {{ $paginator->total() }} {{ $noun }}</p>
     @if($last > 1)
       <ul>
         @foreach($arrows as $direction => [$path, $url])

@@ -15,9 +15,9 @@ class DokumenController extends Controller
     {
         $query = Dokumen::query()->where('is_published', true);
 
-        $search = trim((string) $request->query('q', ''));
-        $category = trim((string) $request->query('category', ''));
-        $year = trim((string) $request->query('year', ''));
+        [$search, $category, $year] = collect(['q', 'category', 'year'])
+            ->map(fn (string $name): string => is_string($value = $request->query($name)) ? trim($value) : '')
+            ->all();
 
         if ($search !== '') {
             $searchLower = mb_strtolower($search);

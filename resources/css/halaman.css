@@ -47,6 +47,12 @@
 .lp-tahun { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 .lp-tahun .lp-isian { grid-template-columns: auto 8.5rem; align-items: center; gap: 1rem; }
 
+.lp-krem .lp-isian { color: var(--paper); }
+.lp-krem .lp-isian option { background: var(--ink); color: var(--paper); }
+.lp-krem .lp-btn { border-color: var(--paper); color: var(--paper); }
+.lp-krem .lp-btn:hover { background: oklch(24% .052 158 / .08); }
+.lp-krem .lp-btn-utama, .lp-krem .lp-btn-utama:hover { background: var(--paper); color: var(--ink); }
+
 /* Batang anggaran: panjang = anggaran, bagian terisi = realisasi */
 .lp-batang { display: block; width: calc(var(--l) * 100%); height: .75rem; overflow: clip; background: var(--pagu); }
 .lp-batang i { display: block; height: 100%; background: var(--isi-warna); transform: scaleX(var(--isi)); transform-origin: 0 0; transition: transform 1.4s .1s var(--out); }
@@ -108,6 +114,7 @@
 html:not(.js) [data-cetak] { display: none; }
 .lp-saringan { display: grid; grid: auto / minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 1fr); grid-auto-flow: column; grid-auto-columns: auto; align-items: end; gap: 1rem; margin-bottom: 1.5rem; }
 .lp-saringan > span:empty { display: none; }
+.lp-saringan + div > .lp-kosong { margin-top: 3rem; }
 .lp-kegiatan :is(th, td):first-child { width: 38%; }
 .lp-kegiatan :is(th, td):last-child { text-align: left; }
 .lp-kegiatan .lp-batang { width: 7rem; height: .5rem; margin: .5rem 0 0 auto; }
@@ -164,6 +171,18 @@ html:not(.js) [data-cetak] { display: none; }
 html:not(.js) .lp-dialog { display: block; position: static; width: 100%; max-height: none; margin-block: 3rem; border-top: 1.5px solid var(--moss); scroll-margin-top: 6rem; }
 html:not(.js) .lp-dialog-tutup { display: none; }
 
+/* Dokumen publik */
+.lp-dok { border-top: 1.5px solid var(--moss); }
+.lp-dok li { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; align-items: center; gap: .5rem 2rem; padding-block: 1.6rem; border-bottom: 1px solid var(--rule); }
+.lp-dok-tahun { font: 400 1.75rem/1.2 var(--display); font-variant-numeric: lining-nums; color: var(--moss); }
+.lp-dok h2 { font-size: clamp(1.3rem, 1.9vw, 1.65rem); line-height: 1.25; overflow-wrap: break-word; }
+.lp-dok-ket { max-width: 44rem; margin-top: .35rem; font-size: 1rem; line-height: 1.55; }
+.lp-belum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: center; }
+.lp-belum h2 { font-size: clamp(2.4rem, 5vw, 4.25rem); }
+.lp-belum p { max-width: 32rem; margin-block: 1.25rem 2rem; }
+.lp-krem .lp-tautan-judul { color: var(--paper); }
+.lp-krem .lp-tautan svg { color: var(--moss); }
+
 /* Nomor halaman */
 .lp-halaman { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; font-size: 1rem; }
 .lp-halaman ul { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
@@ -213,7 +232,7 @@ html:not(.js) .lp-dialog-tutup { display: none; }
 .lp-kosong p { margin-block: 1rem 2rem; }
 
 @media (max-width: 1000px) {
-  .lp-letak { grid-template-columns: minmax(0, 1fr); }
+  .lp-letak, .lp-belum { grid-template-columns: minmax(0, 1fr); }
   .lp-saringan { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; }
 }
 /* Nama kegiatan mendapat ruang lebih sebelum tabel menjadi bertumpuk */
@@ -246,7 +265,7 @@ html:not(.js) .lp-dialog-tutup { display: none; }
   .lp-kegiatan .lp-batang { display: none; }
 }
 @media (max-width: 620px) {
-  .lp-besar, .lp-biaya, .lp-hasil dl > div, .lp-bidang a, .lp-saringan, .lp-proyek li, .lp-dialog dl { grid-template-columns: minmax(0, 1fr); }
+  .lp-besar, .lp-biaya, .lp-hasil dl > div, .lp-bidang a, .lp-saringan, .lp-proyek li, .lp-dialog dl, .lp-dok li { grid-template-columns: minmax(0, 1fr); }
   .lp-kegiatan tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lp-unduh, .lp-unduh span, .lp-unduh .lp-btn, .lp-saringan .lp-btn { width: 100%; }
   .lp-halaman { justify-content: center; }
