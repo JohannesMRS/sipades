@@ -9,6 +9,7 @@ const out = 'cubic-bezier(.16, 1, .3, 1)';
 const fill = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); fill.unobserve(e.target); }
 }), { threshold: .2 });
+const blocks = $$('[data-isi]').map(element => ({ element, html: element.innerHTML }));
 $$('.lp-batang').forEach(bar => fill.observe(bar));
 
 // Replace a block; its bars move from their old value to the new one and its large amounts fade in
@@ -22,27 +23,72 @@ const swap = (block, next) => {
     $('i', bar).animate([{ transform: `scaleX(${before[index] ?? 0})` }, { transform: `scaleX(${value(bar)})` }], { duration: 1000, easing: out });
   });
   if (still.matches) return;
-  $$('.lp-nominal, .lp-biaya-nominal', block).forEach(amount => amount.animate(
+  $$('.lp-nominal, .lp-biaya-nominal, .lp-hasil :is(.lp-persen, dd)', block).forEach(amount => amount.animate(
     [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: out }));
 };
 
-// Budget year: fetch the same page for the chosen year and swap every [data-isi]; the address keeps the year
+// Year, filters and page numbers: fetch the same page for the new address and swap every [data-isi] that changed
 const yearForm = $('[data-tahun]');
-if (yearForm) {
-  let request;
-  yearForm.addEventListener('change', async () => {
-    const url = new URL(location.pathname, location.origin);
-    url.search = new URLSearchParams(new FormData(yearForm));
-    request?.abort();
-    const current = request = new AbortController();
-    try {
-      const response = await fetch(url, { signal: current.signal });
-      if (!response.ok) throw new Error(response.status);
-      const page = new DOMParser().parseFromString(await response.text(), 'text/html');
-      $$('[data-isi]').forEach(block => swap(block, $(`[data-isi="${block.dataset.isi}"]`, page)));
-      history.replaceState(null, '', url);
-    } catch {
-      if (!current.signal.aborted) location.assign(url);
-    }
+const filterForm = $('[data-saring]');
+let request;
+const load = async url => {
+  request?.abort();
+  const current = request = new AbortController();
+  try {
+    const response = await fetch(url, { signal: current.signal });
+    if (!response.ok) throw new Error(response.status);
+    const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+    blocks.forEach(block => {
+      const next = $(`[data-isi="${block.element.dataset.isi}"]`, page);
+      if (next.innerHTML === block.html) return;
+      swap(block.element, next);
+      block.html = next.innerHTML;
+    });
+    const news = $('[data-kabar]');
+    if (news) news.textContent = $('[data-isi="kegiatan"] p')?.textContent ?? '';
+    history.replaceState(null, '', url);
+    return true;
+  } catch {
+    if (!current.signal.aborted) location.assign(url);
+    return false;
+  }
+};
+
+// The chosen year wins over the hidden year in the filter form
+const loadForms = () => {
+  const url = new URL(location.pathname, location.origin);
+  [filterForm, yearForm].filter(Boolean).forEach(form => new FormData(form).forEach((value, key) => {
+    if (value.trim()) url.searchParams.set(key, value.trim());
+  }));
+  load(url);
+};
+
+let typing;
+[filterForm, yearForm].filter(Boolean).forEach(form => {
+  form.addEventListener('input', e => {
+    clearTimeout(typing);
+    typing = setTimeout(loadForms, e.target.type === 'search' ? 250 : 0);
   });
-}
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    clearTimeout(typing);
+    loadForms();
+  });
+});
+
+// Field, page number and "Hapus filter" links work the same way; the filter form then follows their address
+if (filterForm) document.addEventListener('click', async e => {
+  const link = e.target.closest('a[data-muat], .lp-halaman a[href]');
+  if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  clearTimeout(typing);
+  const url = new URL(link.href);
+  const field = link.dataset.muat;
+  ['q', 'bidang', 'status'].forEach(name => { filterForm.elements[name].value = url.searchParams.get(name) ?? ''; });
+  if (!await load(url)) return;
+  if (field) return filterForm.elements[field].focus();
+  $('#kegiatan h2').focus({ preventScroll: true });
+  $('#kegiatan').scrollIntoView();
+});
+
+$('[data-cetak]')?.addEventListener('click', () => print());
