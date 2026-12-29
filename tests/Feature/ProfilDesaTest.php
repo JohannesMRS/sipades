@@ -117,4 +117,43 @@ class ProfilDesaTest extends TestCase
             ->assertSee("panelAspectRatio: '9:7'", false)
             ->assertSee('isImageEditorExplicitlyEnabled: true', false);
     }
+
+    public function test_profile_page_uses_the_new_design_with_links_back_to_the_landing_page(): void
+    {
+        VillageSetting::factory()->create(['id' => 1, 'name' => 'Desa Uji', 'visi' => "Visi satu\nVisi dua"]);
+
+        $html = $this->get('/profil-desa')->assertOk()
+            ->assertDontSee('fonts.googleapis.com', false)
+            ->assertSee('<h1>Profil Desa</h1>', false)
+            ->assertSee('href="'.url('/').'#potensi"', false)
+            ->assertSee('href="'.route('apbdes').'"', false)
+            ->assertSee('<li class="lp-m" style="--i: 1">Visi dua</li>', false)
+            ->assertSeeText('Ini adalah proyek mata kuliah semata')
+            ->getContent();
+
+        $this->assertSame(1, preg_match_all('/<a[^>]*class="on"[^>]*>([^<]+)<\/a>/', $html, $active));
+        $this->assertSame('Profil Desa', $active[1][0]);
+    }
+
+    public function test_profile_page_hides_sections_without_content(): void
+    {
+        VillageSetting::query()->create(['name' => 'Desa Uji', 'visi' => 'Visi Uji', 'area_unit' => 'km²']);
+
+        $this->get('/profil-desa')->assertOk()
+            ->assertSeeText('Visi Desa')
+            ->assertDontSeeText('Misi Desa')
+            ->assertDontSeeText('Sejarah Desa')
+            ->assertDontSeeText('Letak Geografis')
+            ->assertDontSeeText('Jumlah Penduduk')
+            ->assertDontSee('alt="Foto profil', false);
+    }
+
+    public function test_boundaries_are_shown_without_a_location_text(): void
+    {
+        VillageSetting::query()->create(['name' => 'Desa Uji', 'batas_barat' => 'Desa Barat Uji', 'area_unit' => 'km²']);
+
+        $this->get('/profil-desa')->assertOk()
+            ->assertSeeTextInOrder(['Letak Geografis', 'Sebelah Barat', 'Desa Barat Uji'])
+            ->assertDontSeeText('Sebelah Utara');
+    }
 }

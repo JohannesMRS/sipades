@@ -1,53 +1,28 @@
-@extends('layouts.page')
-@section('title', $item['title'])
+@extends('layouts.halaman')
+@section('title', $item->title)
+@section('meta-description', $item->excerpt)
 @section('content')
-@php
-  $item = [
-      'title' => $item->title,
-      'category' => $item->category?->name ?? 'Berita',
-      'date' => $item->published_at?->translatedFormat('j F Y') ?? '—',
-      'image' => $item->image
-          ? (str_starts_with($item->image, 'http://') || str_starts_with($item->image, 'https://')
-              ? $item->image
-              : '/storage/'.ltrim($item->image, '/'))
-          : '',
-      'excerpt' => $item->excerpt,
-      'content' => $item->content ? [$item->content] : null,
-  ];
+<x-halaman.kepala :title="$item->title" :text="($item->category?->name ?? 'Berita').', '.$item->published_at->translatedFormat('j F Y')" crumb="Informasi & Berita" :crumb-url="route('berita')" article />
 
-  $others = collect($others)->map(fn ($berita) => [
-      'category' => $berita->category?->name ?? 'Berita',
-      'date' => $berita->published_at?->translatedFormat('j F Y') ?? '—',
-      'title' => $berita->title,
-      'excerpt' => $berita->excerpt,
-      'image' => $berita->image
-          ? (str_starts_with($berita->image, 'http://') || str_starts_with($berita->image, 'https://')
-              ? $berita->image
-              : '/storage/'.ltrim($berita->image, '/'))
-          : '',
-      'url' => route('berita.show', $berita->slug),
-  ])->filter(fn ($n) => $n['title'] !== $item['title'])->take(3);
-  $paras = $item['content'] ?? [$item['excerpt']];
-@endphp
-<x-page-hero :title="$item['title']" :text="$item['category'] . ' · ' . $item['date']" :tabs="false" crumb="Informasi & Berita" :crumb-url="route('berita')" />
-
-<section class="section bg-[var(--bg)]">
-  <div class="container-x grid lg:grid-cols-3 gap-10">
-    <article class="lg:col-span-2">
-      <div class="aspect-[16/9] overflow-hidden rounded-md bg-tint"><img class="img-cover" src="{{ $item['image'] }}" alt="{{ $item['title'] }}"></div>
-      <div class="mt-6 grid gap-4 text-base sm:text-lg leading-relaxed max-w-prose">
-        @foreach($paras as $p)
-          @if(isset($item['content'])){!! \App\Support\NewsHtml::sanitize($p) !!}@else<p>{{ $p }}</p>@endif
-        @endforeach
-        @unless(isset($item['content']))<p class="text-sm text-muted">[Isi lengkap berita akan ditampilkan di sini.]</p>@endunless
+<section class="lp lp-krem lp-bagian">
+  <div class="lp-x">
+    <article class="lp-artikel">
+      @if($item->imageUrl())<div class="lp-artikel-foto"><img src="{{ $item->imageUrl() }}" alt="{{ $item->title }}"></div>@endif
+      <div class="lp-prosa">
+        @if(filled($item->content))
+          {!! \App\Support\NewsHtml::sanitize($item->content) !!}
+        @else
+          <p>{{ $item->excerpt }}</p>
+          <p class="lp-redup">[Isi lengkap berita akan ditampilkan di sini.]</p>
+        @endif
       </div>
-      <a href="{{ route('berita') }}" class="btn btn-ghost mt-8 w-full sm:w-auto">← Semua Berita</a>
+      <p class="lp-penutup"><a class="lp-btn" href="{{ route('berita') }}">Semua Berita</a></p>
     </article>
     @if($others->isNotEmpty())
-      <aside>
-        <h2 class="font-bold text-lg text-primary-deep mb-4">Berita Lainnya</h2>
-        @foreach($others as $n)<x-news-card :item="$n" />@endforeach
-      </aside>
+      <div class="lp-lainnya">
+        <h2>Berita Lainnya</h2>
+        <x-halaman.kabar :news="$others" heading="h3" />
+      </div>
     @endif
   </div>
 </section>
