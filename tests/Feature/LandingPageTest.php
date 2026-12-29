@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\PotensiDesa;
 use App\Models\VillageSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -92,5 +93,41 @@ class LandingPageTest extends TestCase
         $this->get('/')->assertOk()->assertSeeInOrder([
             'id="beranda"', 'id="profil"', 'id="potensi"', 'id="pemerintahan"', 'id="layanan"', 'id="informasi"', 'id="galeri"', 'id="kontak"',
         ], false);
+    }
+
+    public function test_potentials_are_listed_by_category_with_tourism_open_first(): void
+    {
+        $this->createPotential('Sawah Hijau', 'Pertanian', 1);
+        $this->createPotential('Air Terjun', 'Wisata Desa', 2);
+
+        $html = $this->get('/')->assertOk()
+            ->assertSee('<span class="lp-daftar-judul">Pertanian</span>', false)
+            ->assertSeeText('Sawah Hijau')
+            ->getContent();
+
+        $this->assertSame(1, preg_match_all('/aria-expanded="true" aria-controls="lp-potensi-(\d+)"/', $html, $open));
+        $this->assertSame('1', $open[1][0]);
+    }
+
+    public function test_potentials_with_the_same_category_are_listed_by_title(): void
+    {
+        $this->createPotential('Kopi Bukit', 'UMKM', 1);
+        $this->createPotential('Keripik Pisang', 'UMKM', 2);
+
+        $this->get('/')->assertOk()
+            ->assertSee('<span class="lp-daftar-judul">Kopi Bukit</span>', false)
+            ->assertSee('<span class="lp-daftar-judul">Keripik Pisang</span>', false);
+    }
+
+    private function createPotential(string $title, string $category, int $order): void
+    {
+        PotensiDesa::query()->create([
+            'title' => $title,
+            'type' => 'umkm',
+            'category' => $category,
+            'description' => 'Uraian '.$title,
+            'sort_order' => $order,
+            'is_active' => true,
+        ]);
     }
 }

@@ -27,6 +27,16 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
 }), { rootMargin: '-45% 0px -50% 0px' });
 $$('main section[id]').forEach(s => spy.observe(s));
 
+// Potentials: one open row at a time, with its photo in the large frame
+const rows = $$('.lp-daftar li'), screens = $$('.lp-layar img');
+rows.forEach((row, index) => $('button', row).addEventListener('click', () => {
+  rows.forEach(r => {
+    r.classList.toggle('on', r === row);
+    $('button', r).setAttribute('aria-expanded', r === row);
+  });
+  screens.forEach(photo => photo.classList.toggle('on', +photo.dataset.layar === index));
+}));
+
 // Soft reveal, once per element
 const reveal = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }

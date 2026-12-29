@@ -33,29 +33,8 @@
 
 <x-landing.profil :name="$v['name']" :profile="$v['profile'] ?? []" :stats="$v['stats'] ?? []" />
 
-{{-- POTENSI --}}
 @if(isset($menu['potensi']))
-<section id="potensi" class="section bg-primary-deep text-white">
-  <div class="container-x">
-    <x-section-heading class="reveal" :light="true" title="Potensi Desa" text="Wisata, usaha warga, hasil bumi, dan budaya yang menjadi kekuatan desa." />
-    <div class="grid grid-cols-2 md:grid-cols-3 auto-rows-[14rem] md:auto-rows-[15rem] gap-3">
-      @foreach($v['potentials'] as $i => $p)
-        @php
-          $span = match($i) { 0 => 'col-span-2 md:row-span-2', 3 => 'col-span-2', 4 => 'col-span-2 md:col-span-1', default => '' };
-        @endphp
-        <article class="relative overflow-hidden rounded-md bg-primary {{ $span }}">
-          <img class="img-cover absolute inset-0" loading="lazy" src="{{ $p['image'] }}" alt="">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
-          <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-            <p class="text-sm text-white/80">{{ $p['category'] }}</p>
-            <h3 class="mt-0.5 font-bold text-lg {{ $i === 0 ? 'sm:text-2xl' : '' }}">{{ $p['title'] }}</h3>
-            <p class="mt-1 text-sm text-white/85 {{ $i === 0 ? '' : 'hidden sm:block' }}">{{ $p['text'] }}</p>
-          </div>
-        </article>
-      @endforeach
-    </div>
-  </div>
-</section>
+<x-landing.potensi :items="$v['potentials']" />
 @endif
 
 <x-landing.visi :vision="$v['profile']['vision'] ?? null" :missions="$v['profile']['missions'] ?? []" />
