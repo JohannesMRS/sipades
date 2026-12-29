@@ -1,18 +1,22 @@
+import './image-fallback.js';
+
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
 // Navbar: solid after scroll or while the mobile menu is open
 const nav = $('#navbar'), menu = $('#mobile-menu'), toggle = $('#nav-toggle');
-const sync = () => nav.classList.toggle('solid', scrollY > 40 || !menu.classList.contains('hidden') || nav.dataset.solid !== undefined);
-sync(); addEventListener('scroll', sync, { passive: true });
-const setMenu = open => {
-  menu.classList.toggle('hidden', !open);
-  toggle.setAttribute('aria-expanded', open);
-  sync();
-};
-toggle.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
-$$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
-addEventListener('resize', () => { if (innerWidth >= 1024) setMenu(false); });
+if (nav) {
+  const sync = () => nav.classList.toggle('solid', scrollY > 40 || !menu.classList.contains('hidden') || nav.dataset.solid !== undefined);
+  sync(); addEventListener('scroll', sync, { passive: true });
+  const setMenu = open => {
+    menu.classList.toggle('hidden', !open);
+    toggle.setAttribute('aria-expanded', open);
+    sync();
+  };
+  toggle.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
+  $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('resize', () => { if (innerWidth >= 1024) setMenu(false); });
+}
 
 // Active nav link
 const links = $$('[data-nav]');
@@ -31,20 +35,12 @@ $$('[data-filter]').forEach(b => b.addEventListener('click', () => {
   $$('.gal-item').forEach(i => i.classList.toggle('hidden', b.dataset.filter !== 'all' && i.dataset.cat !== b.dataset.filter));
 }));
 const box = $('#lightbox'), boxImg = $('#lightbox-img');
-$$('.gal-item').forEach(i => i.addEventListener('click', () => {
-  boxImg.src = i.dataset.full; boxImg.alt = i.dataset.alt; box.showModal();
-}));
-box.addEventListener('click', e => { if (e.target === box || e.target.closest('[data-close]')) box.close(); });
-
-
-// If a placeholder image fails to load, fall back to the local village photo
-const fallback = img => {
-  if (img.dataset.fb) return;
-  img.dataset.fb = '1';
-  img.src = '/images/desa.jpg';
-};
-document.addEventListener('error', e => { if (e.target.tagName === 'IMG') fallback(e.target); }, true);
-$$('img').forEach(i => { if (i.complete && i.naturalWidth === 0) fallback(i); });
+if (box) {
+  $$('.gal-item').forEach(i => i.addEventListener('click', () => {
+    boxImg.src = i.dataset.full; boxImg.alt = i.dataset.alt; box.showModal();
+  }));
+  box.addEventListener('click', e => { if (e.target === box || e.target.closest('[data-close]')) box.close(); });
+}
 
 // Charts: load Chart.js only on pages that have a [data-chart] canvas, then hand the helpers to page scripts
 if ($('[data-chart]')) {
