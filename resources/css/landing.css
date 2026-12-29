@@ -1,9 +1,13 @@
 /* Landing page "Alam Megah". Dimuat di beranda dan, bersama halaman.css, di halaman dalam. */
+/* Dipakai juga oleh html, di luar .lp */
+:root { --paper-2: oklch(19.5% .045 158); }
+/* Latar di belakang dialog; ::backdrop di browser lama tidak mewarisi token dari .lp */
+.lp, .lp::backdrop { --tirai: 15% .04 158; }
 .lp {
-  --paper: oklch(24% .052 158); --paper-0: oklch(24% .052 158 / 0); --paper-2: oklch(19.5% .045 158); --paper-3: oklch(29.5% .05 158);
-  --ink: oklch(93% .022 88); --ink-2: oklch(84% .03 150); --muted: oklch(75% .042 150); --rule: oklch(38% .05 158);
+  --paper: oklch(24% .052 158); --paper-0: oklch(24% .052 158 / 0); --paper-3: oklch(29.5% .05 158);
+  --ink: oklch(93% .022 88); --ink-2: oklch(84% .03 150); --muted: oklch(75% .042 150); --rule: oklch(38% .05 158); --ink-rule: oklch(93% .022 88 / .35); --ink-rule-2: oklch(93% .022 88 / .2);
   --accent: oklch(87% .19 118); --accent-2: oklch(92% .13 118); --accent-ink: oklch(22% .05 158); --accent-wash: oklch(87% .19 118 / .14);
-  --moss: oklch(44% .11 130); --krem-text: oklch(33% .045 158); --krem-rule: oklch(80% .035 110); --krem-muted: oklch(42% .05 155); --notice: oklch(45% .15 30);
+  --moss: oklch(44% .11 130); --krem-text: oklch(33% .045 158); --krem-rule: oklch(80% .035 110); --krem-muted: oklch(42% .05 155); --krem-wash: oklch(24% .052 158 / .08); --notice: oklch(45% .15 30);
   --focus: oklch(92% .13 118); --scrim: 19% .045 158;
   --display: var(--font-prata), Georgia, serif; --body: var(--font-manrope), system-ui, sans-serif;
   --out: cubic-bezier(.16, 1, .3, 1); --gap: clamp(5rem, 10vw, 9rem);
@@ -20,7 +24,7 @@
 html, body { margin: 0; overflow-x: clip; }
 /* Latar tidak ikut bergulir saat dialog atau foto besar terbuka */
 html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
-html { background: oklch(19.5% .045 158); scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { background: var(--paper-2); scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 .lp :is(h1, h2, h3) { font-family: var(--display); font-weight: 400; font-synthesis: none; letter-spacing: normal; color: var(--ink); line-height: 1.14; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
 .lp :focus-visible, .lp:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
@@ -210,7 +214,7 @@ html:not(.js) .lp-nav { position: absolute; }
 .lp-galeri-isi img { transition: transform 1.4s var(--out); }
 .lp-galeri-isi button:hover img { transform: scale(1.04); }
 .lp-lightbox { width: fit-content; max-width: min(94vw, 80rem); max-height: 90svh; margin: auto; border: 0; background: var(--paper-2); color: var(--ink); }
-.lp-lightbox::backdrop { background: oklch(15% .04 158 / .88); }
+.lp-lightbox::backdrop { background: oklch(var(--tirai) / .88); }
 .lp-lightbox img { width: auto; height: auto; max-width: 100%; max-height: 90svh; object-fit: contain; }
 .lp-lightbox-tutup { position: absolute; top: .75rem; right: .75rem; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--paper-2); }
 
