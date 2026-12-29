@@ -31,27 +31,64 @@
 <main id="main">
 <x-landing.hero :name="$v['name']" :has-profile="$v['profile']['has_content'] ?? false" :has-news="isset($menu['informasi'])" />
 
-{{-- Di HP ringkasan anggaran tampil sebelum statistik penduduk --}}
-<div class="flex flex-col">
-{{-- STATISTIK --}}
-<section aria-label="Statistik desa" class="order-2 md:order-1 bg-surface pb-12 md:pt-12 md:pb-0">
+<x-landing.profil :name="$v['name']" :profile="$v['profile'] ?? []" :stats="$v['stats'] ?? []" />
+
+{{-- POTENSI --}}
+@if(isset($menu['potensi']))
+<section id="potensi" class="section bg-primary-deep text-white">
   <div class="container-x">
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--line)] rounded-lg overflow-hidden border border-[var(--line)] shadow-sm">
-      @foreach($v['stats'] as $s)
-        <div class="bg-surface p-4 sm:p-6 flex items-center gap-3 sm:gap-4">
-          <span class="text-primary-deep shrink-0 hidden sm:block"><x-icon :name="$s['icon']" class="size-7"/></span>
-          <div>
-            <p class="font-display text-xl sm:text-3xl font-extrabold text-primary leading-none">{{ $s['value'] }}</p>
-            <p class="mt-1 text-sm text-muted">{{ $s['label'] }}</p>
+    <x-section-heading class="reveal" :light="true" title="Potensi Desa" text="Wisata, usaha warga, hasil bumi, dan budaya yang menjadi kekuatan desa." />
+    <div class="grid grid-cols-2 md:grid-cols-3 auto-rows-[14rem] md:auto-rows-[15rem] gap-3">
+      @foreach($v['potentials'] as $i => $p)
+        @php
+          $span = match($i) { 0 => 'col-span-2 md:row-span-2', 3 => 'col-span-2', 4 => 'col-span-2 md:col-span-1', default => '' };
+        @endphp
+        <article class="relative overflow-hidden rounded-md bg-primary {{ $span }}">
+          <img class="img-cover absolute inset-0" loading="lazy" src="{{ $p['image'] }}" alt="">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
+          <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+            <p class="text-sm text-white/80">{{ $p['category'] }}</p>
+            <h3 class="mt-0.5 font-bold text-lg {{ $i === 0 ? 'sm:text-2xl' : '' }}">{{ $p['title'] }}</h3>
+            <p class="mt-1 text-sm text-white/85 {{ $i === 0 ? '' : 'hidden sm:block' }}">{{ $p['text'] }}</p>
           </div>
+        </article>
+      @endforeach
+    </div>
+  </div>
+</section>
+@endif
+
+<x-landing.visi :vision="$v['profile']['vision'] ?? null" :missions="$v['profile']['missions'] ?? []" />
+
+{{-- PEMERINTAHAN --}}
+@if(isset($menu['pemerintahan']))
+<section id="pemerintahan" class="section bg-surface">
+  <div class="container-x">
+    <x-section-heading class="reveal" title="Pemerintahan Desa" text="Perangkat desa yang melayani masyarakat." />
+    @php
+      $orgLevels = collect($v['officials'])->groupBy(fn ($o) => str_contains(strtolower($o['role']), 'kepala desa') ? 0 : (str_contains(strtolower($o['role']), 'sekretaris') ? 1 : 2))->sortKeys()->values();
+    @endphp
+    <div class="org reveal">
+      @foreach($orgLevels as $depth => $people)
+        <div class="org-row {{ $loop->first ? '' : ($people->count() > 1 ? 'many' : 'single') }}" style="--depth: {{ $depth }}; --n: {{ min($people->count(), 4) }}">
+          @foreach($people as $o)
+            <figure class="person {{ $loop->parent->first ? 'lead' : '' }}">
+              <div class="person-photo"><img class="img-cover" loading="lazy" src="{{ $o['photo'] }}" alt="Foto {{ $o['role'] }}"></div>
+              <figcaption>
+                <p class="font-display font-bold leading-snug text-primary-deep">{{ $o['name'] }}</p>
+                <p class="text-sm text-muted">{{ $o['role'] }}</p>
+              </figcaption>
+            </figure>
+          @endforeach
         </div>
       @endforeach
     </div>
   </div>
 </section>
+@endif
 
 {{-- LAYANAN & TRANSPARANSI --}}
-<section id="layanan" class="order-1 md:order-2 section !pt-8 md:!pt-[clamp(3rem,8vw,5.5rem)] bg-surface">
+<section id="layanan" class="section bg-surface">
   <div class="container-x">
     <div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-start">
       <div class="reveal">
@@ -93,70 +130,6 @@
     </div>
   </div>
 </section>
-</div>
-
-{{-- PROFIL --}}
-<section id="profil" class="section bg-[var(--bg)]">
-  <div class="container-x grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-    <div class="relative order-2 md:order-1 reveal">
-      <div class="relative aspect-[9/7] overflow-hidden rounded-md bg-tint">
-        <img class="img-cover" loading="lazy" src="{{ $v['profile']['image'] ?? '/images/desa.jpg' }}" alt="Suasana {{ $v['name'] }}">
-      </div>
-    </div>
-    <div class="order-1 md:order-2 reveal">
-      <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-primary-deep">Mengenal Lebih Dekat Desa Kami</h2>
-      @if(filled($v['profile']['description'] ?? null))
-        <p class="mt-4 text-muted">{{ $v['profile']['description'] }}</p>
-      @endif
-      @if($v['profile']['has_content'] ?? false)
-        <a href="{{ route('profil-desa') }}" class="btn btn-primary mt-6 w-full sm:w-auto">Selengkapnya Tentang Desa</a>
-      @endif
-    </div>
-  </div>
-  @if(filled($v['profile']['vision'] ?? null) || filled($v['profile']['missions'] ?? []))
-    <div class="container-x mt-14 md:mt-20 pt-10 md:pt-12 border-t border-[var(--line)] grid md:grid-cols-[10rem_minmax(0,1fr)] gap-x-12 gap-y-6 reveal">
-      @if(filled($v['profile']['vision'] ?? null))
-        <h3 class="font-semibold text-primary">Visi</h3>
-        <blockquote class="font-display font-medium text-[clamp(1.3rem,2.4vw,1.75rem)] leading-snug text-primary-deep max-w-3xl whitespace-pre-line">{{ $v['profile']['vision'] }}</blockquote>
-      @endif
-      @if(filled($v['profile']['missions'] ?? []))
-        <h3 class="font-semibold text-primary md:mt-4">Misi</h3>
-        <ol class="grid gap-5 max-w-3xl md:mt-4">
-          @foreach($v['profile']['missions'] as $mission)
-            <li class="grid grid-cols-[3rem_minmax(0,1fr)] items-baseline"><span class="font-display font-bold text-xl text-primary tabular-nums" aria-hidden="true">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><span>{{ $mission }}</span></li>
-          @endforeach
-        </ol>
-      @endif
-    </div>
-  @endif
-</section>
-
-{{-- PEMERINTAHAN --}}
-@if(isset($menu['pemerintahan']))
-<section id="pemerintahan" class="section bg-surface">
-  <div class="container-x">
-    <x-section-heading class="reveal" title="Pemerintahan Desa" text="Perangkat desa yang melayani masyarakat." />
-    @php
-      $orgLevels = collect($v['officials'])->groupBy(fn ($o) => str_contains(strtolower($o['role']), 'kepala desa') ? 0 : (str_contains(strtolower($o['role']), 'sekretaris') ? 1 : 2))->sortKeys()->values();
-    @endphp
-    <div class="org reveal">
-      @foreach($orgLevels as $depth => $people)
-        <div class="org-row {{ $loop->first ? '' : ($people->count() > 1 ? 'many' : 'single') }}" style="--depth: {{ $depth }}; --n: {{ min($people->count(), 4) }}">
-          @foreach($people as $o)
-            <figure class="person {{ $loop->parent->first ? 'lead' : '' }}">
-              <div class="person-photo"><img class="img-cover" loading="lazy" src="{{ $o['photo'] }}" alt="Foto {{ $o['role'] }}"></div>
-              <figcaption>
-                <p class="font-display font-bold leading-snug text-primary-deep">{{ $o['name'] }}</p>
-                <p class="text-sm text-muted">{{ $o['role'] }}</p>
-              </figcaption>
-            </figure>
-          @endforeach
-        </div>
-      @endforeach
-    </div>
-  </div>
-</section>
-@endif
 
 {{-- INFORMASI & BERITA --}}
 @if(isset($menu['informasi']))
@@ -209,31 +182,6 @@
       @endif
     </div>
     <a href="{{ route('berita') }}" class="btn btn-ghost mt-8 w-full sm:hidden">Lihat Semua Berita</a>
-  </div>
-</section>
-@endif
-
-{{-- POTENSI --}}
-@if(isset($menu['potensi']))
-<section id="potensi" class="section bg-primary-deep text-white">
-  <div class="container-x">
-    <x-section-heading class="reveal" :light="true" title="Potensi Desa" text="Wisata, usaha warga, hasil bumi, dan budaya yang menjadi kekuatan desa." />
-    <div class="grid grid-cols-2 md:grid-cols-3 auto-rows-[14rem] md:auto-rows-[15rem] gap-3">
-      @foreach($v['potentials'] as $i => $p)
-        @php
-          $span = match($i) { 0 => 'col-span-2 md:row-span-2', 3 => 'col-span-2', 4 => 'col-span-2 md:col-span-1', default => '' };
-        @endphp
-        <article class="relative overflow-hidden rounded-md bg-primary {{ $span }}">
-          <img class="img-cover absolute inset-0" loading="lazy" src="{{ $p['image'] }}" alt="">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
-          <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-            <p class="text-sm text-white/80">{{ $p['category'] }}</p>
-            <h3 class="mt-0.5 font-bold text-lg {{ $i === 0 ? 'sm:text-2xl' : '' }}">{{ $p['title'] }}</h3>
-            <p class="mt-1 text-sm text-white/85 {{ $i === 0 ? '' : 'hidden sm:block' }}">{{ $p['text'] }}</p>
-          </div>
-        </article>
-      @endforeach
-    </div>
   </div>
 </section>
 @endif

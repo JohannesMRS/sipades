@@ -60,4 +60,37 @@ class LandingPageTest extends TestCase
             $this->assertStringContainsString('href="'.route($route).'"', $footer[0]);
         }
     }
+
+    public function test_stats_without_value_are_hidden(): void
+    {
+        VillageSetting::factory()->create(['id' => 1, 'population' => 1650, 'hamlet_count' => null]);
+
+        $this->get('/')->assertOk()
+            ->assertSeeText('1.650')
+            ->assertSeeText('Jumlah Penduduk')
+            ->assertDontSee('>Dusun<', false);
+    }
+
+    public function test_vision_and_missions_are_shown_as_written(): void
+    {
+        VillageSetting::factory()->create(['id' => 1, 'visi' => "Visi satu\nVisi dua", 'misi' => ['Misi uji']]);
+
+        $this->get('/')->assertOk()
+            ->assertSee('<li class="lp-m" style="--i: 1">Visi dua</li>', false)
+            ->assertSeeTextInOrder(['Visi', 'Visi satu', 'Visi dua', 'Misi', 'Misi uji']);
+    }
+
+    public function test_vision_section_is_hidden_when_empty(): void
+    {
+        VillageSetting::factory()->create(['id' => 1]);
+
+        $this->get('/')->assertOk()->assertDontSee('lp-visi', false);
+    }
+
+    public function test_sections_follow_the_menu_order(): void
+    {
+        $this->get('/')->assertOk()->assertSeeInOrder([
+            'id="beranda"', 'id="profil"', 'id="potensi"', 'id="pemerintahan"', 'id="layanan"', 'id="informasi"', 'id="galeri"', 'id="kontak"',
+        ], false);
+    }
 }
