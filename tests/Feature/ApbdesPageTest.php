@@ -45,6 +45,16 @@ class ApbdesPageTest extends TestCase
         $this->get('/apbdes?tahun[]=2025')->assertOk()->assertSeeText("Rp\u{00A0}1.800.000.000");
     }
 
+    public function test_shown_year_is_available_to_announce_after_a_change(): void
+    {
+        $this->createBudget(2025, 1000000000);
+        $this->createBudget(2026, 1800000000);
+
+        $this->get('/apbdes?tahun=2025')->assertOk()
+            ->assertSee('role="status" data-kabar', false)
+            ->assertSee('data-hasil>Data anggaran tahun 2025</p>', false);
+    }
+
     public function test_income_is_grouped_by_source_with_the_largest_first(): void
     {
         $year = $this->createBudget(2026, 800000000, 'Dana Desa (DD)');

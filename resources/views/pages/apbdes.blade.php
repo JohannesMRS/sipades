@@ -29,7 +29,9 @@
         <x-halaman.kunci />
         <x-halaman.tahun :years="$years" :year="$year" />
       </div>
+      <p class="lp-baca" role="status" data-kabar></p>
       <div data-isi="ringkasan">
+        <p class="lp-baca" data-hasil>Data anggaran tahun {{ $year }}</p>
         <dl class="lp-besar">
           @foreach([
             ['Pendapatan', 'Uang yang diterima desa dalam satu tahun.', $income],
