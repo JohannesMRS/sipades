@@ -1,5 +1,5 @@
-@props(['title', 'text' => null, 'crumb', 'crumbUrl', 'image' => null, 'imageAlt' => '', 'tall' => false])
-{{-- Kepala halaman dalam. Tanpa :image, foto sawah beranda yang dipakai. --}}
+@props(['title', 'text' => null, 'crumb', 'crumbUrl', 'image' => null, 'imageAlt' => '', 'tall' => false, 'tabs' => false])
+{{-- Kepala halaman dalam. Tanpa :image, foto sawah beranda yang dipakai. :tabs menampilkan navigasi antarhalaman anggaran. --}}
 <section @class(['lp', 'lp-judul', 'lp-judul-tinggi' => $tall])>
   <div class="lp-judul-foto">
     @if($image)
@@ -16,5 +16,12 @@
     </nav>
     <h1>{{ $title }}</h1>
     @if(filled($text))<p class="lp-judul-teks">{{ $text }}</p>@endif
+    @if($tabs)
+      <nav class="lp-tab" aria-label="Halaman layanan">
+        @foreach(['apbdes' => 'APBDes', 'realisasi' => 'Realisasi Anggaran', 'pembangunan' => 'Informasi Pembangunan', 'dokumen' => 'Dokumen Publik'] as $route => $label)
+          <a href="{{ route($route) }}"@if(request()->routeIs($route)) aria-current="page"@endif>{{ $label }}</a>
+        @endforeach
+      </nav>
+    @endif
   </div>
 </section>

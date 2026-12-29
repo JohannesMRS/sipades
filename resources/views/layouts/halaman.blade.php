@@ -26,7 +26,7 @@
   @endif
   <script>document.documentElement.classList.add('js')</script>
   @fonts(['prata', 'manrope'])
-  @vite(['resources/css/landing.css', 'resources/css/halaman.css', 'resources/js/landing.js'])
+  @vite(['resources/css/landing.css', 'resources/css/halaman.css', 'resources/js/halaman.js'])
 </head>
 <body>
 <x-landing.header :name="$name" :logo="$logo" :menu="$menu" :home="url('/')" :urls="['layanan' => route('apbdes')]" :active="$active" />
