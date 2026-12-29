@@ -23,7 +23,7 @@ const swap = (block, next) => {
     $('i', bar).animate([{ transform: `scaleX(${before[index] ?? 0})` }, { transform: `scaleX(${value(bar)})` }], { duration: 1000, easing: out });
   });
   if (still.matches) return;
-  $$('.lp-nominal, .lp-biaya-nominal, .lp-hasil :is(.lp-persen, dd)', block).forEach(amount => amount.animate(
+  $$('.lp-nominal, .lp-biaya-nominal, .lp-hasil :is(.lp-persen, dd), .lp-proyek li, .lp-proyek-kosong', block).forEach(amount => amount.animate(
     [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: out }));
 };
 
@@ -76,19 +76,34 @@ let typing;
   });
 });
 
-// Field, page number and "Hapus filter" links work the same way; the filter form then follows their address
-if (filterForm) document.addEventListener('click', async e => {
+// Filter and page number links work the same way; the filter form, if any, then follows their address
+document.addEventListener('click', async e => {
   const link = e.target.closest('a[data-muat], .lp-halaman a[href]');
   if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   clearTimeout(typing);
   const url = new URL(link.href);
-  const field = link.dataset.muat;
-  ['q', 'bidang', 'status'].forEach(name => { filterForm.elements[name].value = url.searchParams.get(name) ?? ''; });
+  const target = link.dataset.muat;
+  if (filterForm) ['q', 'bidang', 'status'].forEach(name => { filterForm.elements[name].value = url.searchParams.get(name) ?? ''; });
   if (!await load(url)) return;
-  if (field) return filterForm.elements[field].focus();
+  if (target === 'status') return $('.lp-saring [aria-current]').focus();
+  if (target) return filterForm.elements[target].focus();
   $('#kegiatan h2').focus({ preventScroll: true });
   $('#kegiatan').scrollIntoView();
+});
+
+// Project details open as a dialog, also when the address already names a project
+const openProject = hash => {
+  const dialog = /^#proyek-\d+$/.test(hash) && $(hash);
+  if (dialog) dialog.showModal();
+  return dialog;
+};
+openProject(location.hash);
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href^="#proyek-"]');
+  if (link && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && openProject(link.hash)) e.preventDefault();
+  if (e.target.matches('.lp-dialog')) e.target.close();
+  e.target.closest('[data-tutup]')?.closest('dialog').close();
 });
 
 $('[data-cetak]')?.addEventListener('click', () => print());

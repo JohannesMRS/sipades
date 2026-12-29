@@ -46,12 +46,14 @@ filters.forEach(button => button.addEventListener('click', () => {
 }));
 if (lightbox) {
   const photo = $('img', lightbox);
-  $$('[data-foto]').forEach(button => button.addEventListener('click', () => {
+  document.addEventListener('click', e => {
+    const button = e.target.closest('[data-foto]');
+    if (!button) return;
     delete photo.dataset.fb;
     photo.src = button.dataset.foto;
     photo.alt = $('img', button).alt;
     lightbox.showModal();
-  }));
+  });
   lightbox.addEventListener('click', e => { if (e.target === lightbox || e.target.closest('.lp-lightbox-tutup')) lightbox.close(); });
 }
 

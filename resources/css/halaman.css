@@ -118,6 +118,52 @@ html:not(.js) [data-cetak] { display: none; }
 /* Hanya dibacakan pembaca layar */
 .lp-baca { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
+/* Informasi pembangunan */
+.lp-saring a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; transition: color .3s var(--out), border-color .3s var(--out); }
+.lp-saring a:hover, .lp-saring a[aria-current] { color: var(--ink); }
+.lp-saring a[aria-current] { border-color: var(--accent); }
+.lp-krem .lp-saring a:hover, .lp-krem .lp-saring a[aria-current] { color: var(--paper); }
+.lp-krem .lp-saring a[aria-current] { border-color: var(--moss); }
+.lp-proyek { border-top: 1.5px solid var(--moss); }
+.lp-proyek li { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); padding-block: clamp(1.75rem, 3.2vw, 2.75rem); border-bottom: 1px solid var(--rule); }
+.lp-proyek-foto { aspect-ratio: 16 / 10; overflow: clip; background: var(--krem-rule); }
+.lp-proyek-foto img { transition: transform 1.4s var(--out); }
+.lp-proyek li:hover img { transform: scale(1.04); }
+.lp-proyek-isi { display: flex; flex-direction: column; min-width: 0; }
+.lp-proyek-atas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; font-size: 1rem; }
+.lp-proyek h2 { margin-top: .6rem; font-size: clamp(1.6rem, 2.7vw, 2.35rem); line-height: 1.2; }
+.lp-proyek h2 a { text-decoration: none; }
+.lp-proyek .lp-proyek-polos { grid-template-columns: minmax(0, 1fr); }
+.lp-proyek h2 a::after { content: ""; position: absolute; inset: 0; }
+.lp-proyek h2 a:focus-visible { outline: 0; }
+.lp-proyek li:has(a:focus-visible) { outline: 3px solid var(--focus); outline-offset: 4px; }
+.lp-proyek li:hover h2 a { text-decoration: underline; text-decoration-color: var(--moss); text-decoration-thickness: 1.5px; text-underline-offset: .22em; }
+.lp-proyek dl { display: flex; flex-wrap: wrap; gap: .75rem 3rem; margin-block: 1rem 1.5rem; font-size: 1rem; line-height: 1.55; }
+.lp-proyek dt, .lp-dialog dt { color: var(--muted); }
+.lp-proyek dd, .lp-dialog dd { font-weight: 600; color: var(--paper); font-variant-numeric: lining-nums; }
+.lp-proyek-maju { margin-top: auto; }
+.lp-proyek .lp-apit, .lp-dialog .lp-apit { margin-block: 0 .5rem; color: var(--paper); }
+.lp-dialog { width: min(100% - 1.5rem, 66rem); max-height: 92svh; margin: auto; border: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--ink); color: var(--krem-text); }
+.lp-dialog::backdrop { background: oklch(15% .04 158 / .82); }
+.lp-dialog[open] { animation: lp-buka .6s var(--out); }
+.lp-dialog[open]::backdrop { animation: lp-redam .4s; }
+@keyframes lp-buka { from { opacity: 0; transform: translateY(36px); } }
+@keyframes lp-redam { from { opacity: 0; } }
+.lp-dialog-foto { height: clamp(13rem, 34vw, 25rem); background: var(--krem-rule); }
+.lp-dialog-tutup { position: sticky; top: .75rem; z-index: 2; float: right; display: grid; place-items: center; width: 3rem; height: 3rem; margin: .75rem .75rem -3.75rem 0; border-radius: 50%; background: var(--paper-2); color: var(--ink); }
+.lp-dialog-isi { padding: clamp(1.5rem, 4vw, 3.25rem); }
+.lp-dialog h2 { margin-block: .75rem; font-size: clamp(1.8rem, 3.4vw, 2.9rem); }
+.lp-dialog dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; margin-block: 1.75rem; }
+.lp-dialog dl div { padding-block: .8rem; border-top: 1px solid var(--rule); font-size: 1rem; line-height: 1.5; }
+.lp-dialog h3 { margin-block: 2.5rem 1.25rem; font-size: 1.75rem; }
+.lp-tahap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.5rem 1rem; }
+.lp-tahap button { display: block; width: 100%; aspect-ratio: 4 / 3; margin-block: .5rem .6rem; overflow: clip; cursor: zoom-in; background: var(--krem-rule); }
+.lp-tahap h4 { font: 400 1.25rem/1.3 var(--display); color: var(--paper); }
+.lp-tahap figcaption { font-size: 1rem; line-height: 1.45; }
+.lp-dialog .lp-batang { height: 1rem; }
+html:not(.js) .lp-dialog { display: block; position: static; width: 100%; max-height: none; margin-block: 3rem; border-top: 1.5px solid var(--moss); scroll-margin-top: 6rem; }
+html:not(.js) .lp-dialog-tutup { display: none; }
+
 /* Nomor halaman */
 .lp-halaman { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; font-size: 1rem; }
 .lp-halaman ul { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
@@ -200,7 +246,7 @@ html:not(.js) [data-cetak] { display: none; }
   .lp-kegiatan .lp-batang { display: none; }
 }
 @media (max-width: 620px) {
-  .lp-besar, .lp-biaya, .lp-hasil dl > div, .lp-bidang a, .lp-saringan { grid-template-columns: minmax(0, 1fr); }
+  .lp-besar, .lp-biaya, .lp-hasil dl > div, .lp-bidang a, .lp-saringan, .lp-proyek li, .lp-dialog dl { grid-template-columns: minmax(0, 1fr); }
   .lp-kegiatan tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lp-unduh, .lp-unduh span, .lp-unduh .lp-btn, .lp-saringan .lp-btn { width: 100%; }
   .lp-halaman { justify-content: center; }
@@ -215,6 +261,7 @@ html:not(.js) [data-cetak] { display: none; }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   .js .lp-batang:not(.in) i { transform: scaleX(var(--isi)); }
+  .lp-dialog[open]::backdrop { animation: none; }
 }
 /* Laporan cetak: di layar tersembunyi, di kertas hanya laporan yang tampil */
 @media screen {
