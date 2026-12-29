@@ -1,6 +1,14 @@
 @php
   $v = $v ?? ['name' => 'Desa', 'logo' => 'images/logo.png', 'stats' => [], 'officials' => [], 'news' => [], 'potentials' => [], 'transparency' => [], 'gallery' => [], 'contact' => ['address' => '—', 'phone' => '—', 'email' => '—', 'hours' => '—', 'map_embed' => null, 'map_link' => '#'], 'images' => ['profile' => 'images/desa.jpg']];
-  $menu = ['beranda' => 'Beranda', 'layanan' => 'Anggaran Desa', 'profil' => 'Profil Desa', 'pemerintahan' => 'Pemerintahan', 'informasi' => 'Informasi', 'potensi' => 'Potensi Desa', 'kontak' => 'Kontak'];
+  $menu = array_filter([
+      'beranda' => 'Beranda',
+      'profil' => 'Profil Desa',
+      'potensi' => filled($v['potentials'] ?? []) ? 'Potensi Desa' : null,
+      'pemerintahan' => filled($v['officials'] ?? []) ? 'Pemerintahan' : null,
+      'layanan' => 'Anggaran Desa',
+      'informasi' => filled($v['news'] ?? []) ? 'Informasi' : null,
+      'kontak' => 'Kontak',
+  ]);
   $cats = collect($v['gallery'])->pluck('cat')->unique();
 @endphp
 <!DOCTYPE html>
@@ -14,59 +22,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js')</script>
-  @vite(['resources/css/app.css', 'resources/js/app.js'])
+  @fonts(['prata', 'manrope'])
+  @vite(['resources/css/app.css', 'resources/css/landing.css', 'resources/js/app.js', 'resources/js/landing.js'])
 </head>
 <body>
-<a href="#main" class="skip-link">Langsung ke isi</a>
-<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-white focus:p-3">Lewati ke konten</a>
-
-{{-- NAVBAR --}}
-<header id="navbar" class="fixed inset-x-0 top-0 z-40">
-  <div class="container-x flex items-center justify-between h-16 lg:h-[4.5rem] gap-4">
-    <a href="#beranda" class="flex items-center gap-2.5" aria-label="{{ $v['name'] }}">
-      <span class="flex rounded-md bg-white p-1"><img src="{{ asset($v['logo']) }}" alt="Logo {{ $v['name'] }}" class="h-8 w-auto"></span>
-      <span class="brand font-display font-bold truncate max-w-[11rem] sm:max-w-none">{{ $v['name'] }}</span>
-    </a>
-    <nav class="hidden lg:flex gap-5 xl:gap-7" aria-label="Utama">
-      @foreach($menu as $id => $label)<a data-nav href="#{{ $id }}" class="nav-link">{{ $label }}</a>@endforeach
-    </nav>
-    <button id="nav-toggle" class="burger lg:hidden grid place-items-center size-11 -mr-2" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu">
-      <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-  </div>
-  <div id="mobile-menu" class="hidden lg:hidden bg-surface border-t border-[var(--line)] shadow-lg">
-    <nav class="container-x py-2 grid" aria-label="Seluler">
-      @foreach($menu as $id => $label)
-        <a href="#{{ $id }}" class="py-3.5 font-display font-medium text-ink border-b border-[var(--line)] last:border-0">{{ $label }}</a>
-      @endforeach
-    </nav>
-  </div>
-</header>
+<x-landing.header :name="$v['name']" :logo="$v['logo']" :menu="$menu" />
 
 <main id="main">
-{{-- HERO --}}
-<section id="beranda" class="relative isolate min-h-[70svh] md:min-h-[100svh] flex items-end text-white">
-  <div class="absolute inset-0 -z-10 overflow-hidden">
-    <img id="heroMedia" src="{{ asset('images/desa.jpg') }}" alt="Pemandangan {{ $v['name'] }}" class="absolute inset-x-0 -top-[12%] h-[124%] w-full object-cover will-change-transform" fetchpriority="high">
-  </div>
-  <div class="absolute inset-0 -z-10 hero-shade"></div>
-  <div class="container-x pt-24 pb-12 md:pt-32 md:pb-36">
-    <div class="max-w-2xl">
-      <p class="text-white/85 mb-3">Selamat datang di website resmi {{ $v['name'] }}</p>
-      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold">Dana Desa, Terbuka untuk Semua Warga.</h1>
-      <p class="mt-5 text-base sm:text-lg text-white/85 max-w-xl">Lihat dari mana dana desa berasal, untuk apa dipakai, dan pembangunan yang sedang berjalan.</p>
-      <div class="mt-8 flex flex-col sm:flex-row gap-3">
-        <a href="{{ route('apbdes') }}" class="btn btn-light">Lihat Anggaran Desa</a>
-        <a href="#informasi" class="btn btn-outline-light">Berita &amp; Pengumuman</a>
-      </div>
-    </div>
-  </div>
-</section>
+<x-landing.hero :name="$v['name']" :has-profile="$v['profile']['has_content'] ?? false" :has-news="isset($menu['informasi'])" />
 
-{{-- Di HP statistik penduduk tampil setelah ringkasan anggaran, agar angka anggaran masuk layar pertama; di layar lebar kartu statistik tetap menumpuk di bawah hero --}}
+{{-- Di HP ringkasan anggaran tampil sebelum statistik penduduk --}}
 <div class="flex flex-col">
 {{-- STATISTIK --}}
-<section aria-label="Statistik desa" class="order-2 md:order-1 relative z-10 bg-surface pb-12 md:bg-transparent md:pb-0 md:-mt-16">
+<section aria-label="Statistik desa" class="order-2 md:order-1 bg-surface pb-12 md:pt-12 md:pb-0">
   <div class="container-x">
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--line)] rounded-lg overflow-hidden border border-[var(--line)] shadow-sm">
       @foreach($v['stats'] as $s)
@@ -83,7 +51,7 @@
 </section>
 
 {{-- LAYANAN & TRANSPARANSI --}}
-<section id="layanan" class="order-1 md:order-2 section !pt-8 md:!pt-[clamp(3rem,8vw,5.5rem)] bg-surface md:!mt-16">
+<section id="layanan" class="order-1 md:order-2 section !pt-8 md:!pt-[clamp(3rem,8vw,5.5rem)] bg-surface">
   <div class="container-x">
     <div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-start">
       <div class="reveal">
@@ -164,6 +132,7 @@
 </section>
 
 {{-- PEMERINTAHAN --}}
+@if(isset($menu['pemerintahan']))
 <section id="pemerintahan" class="section bg-surface">
   <div class="container-x">
     <x-section-heading class="reveal" title="Pemerintahan Desa" text="Perangkat desa yang melayani masyarakat." />
@@ -187,8 +156,10 @@
     </div>
   </div>
 </section>
+@endif
 
 {{-- INFORMASI & BERITA --}}
+@if(isset($menu['informasi']))
 <section id="informasi" class="section bg-[var(--bg)]">
   <div class="container-x">
     <div class="flex flex-wrap items-end justify-between gap-x-6">
@@ -240,8 +211,10 @@
     <a href="{{ route('berita') }}" class="btn btn-ghost mt-8 w-full sm:hidden">Lihat Semua Berita</a>
   </div>
 </section>
+@endif
 
 {{-- POTENSI --}}
+@if(isset($menu['potensi']))
 <section id="potensi" class="section bg-primary-deep text-white">
   <div class="container-x">
     <x-section-heading class="reveal" :light="true" title="Potensi Desa" text="Wisata, usaha warga, hasil bumi, dan budaya yang menjadi kekuatan desa." />
@@ -263,6 +236,7 @@
     </div>
   </div>
 </section>
+@endif
 
 {{-- GALERI --}}
 <section id="galeri" class="section bg-[var(--bg)]">
