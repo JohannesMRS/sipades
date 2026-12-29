@@ -1,5 +1,9 @@
 import './image-fallback.js';
 
+// Too late: the page already switched to its version without JavaScript (components/landing/js.blade.php), so leave it as it is
+const root = document.documentElement;
+if (!root.classList.contains('js')) throw new Error('Skrip terlambat dimuat; halaman tetap memakai versi tanpa JavaScript.');
+
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -92,3 +96,4 @@ addEventListener('scroll', requestPaint, { passive: true });
 addEventListener('resize', requestPaint);
 still.addEventListener('change', requestPaint);
 paint();
+root.setAttribute('data-siap', '');

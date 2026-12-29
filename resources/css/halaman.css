@@ -9,6 +9,11 @@
 .lp-judul-foto { position: absolute; inset: 0 0 1px; z-index: -2; overflow: clip; }
 .lp-judul-foto img { object-position: 50% 78%; }
 .lp-judul::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to right, oklch(var(--scrim) / .84), oklch(var(--scrim) / .5) 55%, oklch(var(--scrim) / .16)), linear-gradient(to top, oklch(var(--scrim) / .85), oklch(var(--scrim) / 0) 45%); }
+/* Lapisan gelap di belakang header agar menu terbaca di atas langit; hilang saat header solid */
+.lp-nav::before { content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: 11rem; pointer-events: none; transition: opacity .5s var(--out);
+  background: linear-gradient(to bottom, oklch(var(--scrim) / .74), oklch(var(--scrim) / .68) 40%, oklch(var(--scrim) / .3) 72%, oklch(var(--scrim) / 0)); }
+.lp-nav:is(.solid, .buka)::before { opacity: 0; }
+body:has(.lp-judul-polos) .lp-nav::before { content: none; }
 /* Tanpa foto */
 .lp-judul-polos::before { content: none; }
 .lp-judul-polos .lp-x { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
@@ -276,6 +281,7 @@ html:not(.js) .lp-dialog-tutup { display: none; }
 @media (max-width: 860px) {
   .lp-dua, .lp-hasil { grid-template-columns: minmax(0, 1fr); }
   .lp-sejarah h2 { position: static; }
+  .lp-judul:not(.lp-judul-tinggi, .lp-judul-polos)::before { background: linear-gradient(to right, oklch(var(--scrim) / .84), oklch(var(--scrim) / .62) 55%, oklch(var(--scrim) / .4)), linear-gradient(to top, oklch(var(--scrim) / .85), oklch(var(--scrim) / 0) 45%); }
   .lp-tab { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; }
   .lp-tab a { line-height: 1.25; }
   .lp-tab a + a + a { border-top: 1px solid oklch(93% .022 88 / .2); }
@@ -296,6 +302,10 @@ html:not(.js) .lp-dialog-tutup { display: none; }
   .lp-kegiatan tr > :is(th, td:last-child) { grid-column: 1 / -1; }
   .lp-kegiatan td:last-child::before { content: none; }
   .lp-kegiatan .lp-batang { display: none; }
+}
+/* Tanpa JavaScript header kecil sudah berlatar solid */
+@media (max-width: 1120px) {
+  html:not(.js) .lp-nav::before { content: none; }
 }
 @media (max-width: 620px) {
   .lp-besar, .lp-biaya, .lp-hasil dl > div, .lp-bidang a, .lp-saringan, .lp-proyek li, .lp-dialog dl, .lp-dok li, .lp-kabar a, .lp-kabar:not(.lp-kabar-rata) > li:first-child a { grid-template-columns: minmax(0, 1fr); }

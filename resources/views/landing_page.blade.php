@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ $v['name'] }}</title>
   <meta name="description" content="Informasi, potensi, dan layanan {{ $v['name'] }} dalam satu platform digital.">
-  <script>document.documentElement.classList.add('js')</script>
+  <x-landing.js />
   @fonts(['prata', 'manrope'])
   @vite(['resources/css/landing.css', 'resources/js/landing.js'])
 </head>
