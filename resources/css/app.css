@@ -3,7 +3,7 @@
 :root {
   --bg: #F8FAFC; --surface: #FFFFFF; --tint: #E8ECF1;
   --primary: #0369A1; --primary-deep: #0F172A; --primary-soft: #E0F2FE;
-  --amber: #F59E0B; --warn-bg: #FEF3C7; --warn-text: #B45309;
+  --amber: #F59E0B; --warn-text: #B45309;
   --ink: #020617; --muted: #475569; --line: #E2E8F0;
   --on-dark: #FFFFFF; --neutral-bg: #F1F5F9;
   --on-dark-rgb: 255 255 255; --shade-rgb: 15 23 42;
@@ -38,10 +38,6 @@ h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0
 .btn-primary:hover { background: var(--primary-deep); }
 .btn-ghost { border: 1.5px solid var(--primary); color: var(--primary); }
 .btn-ghost:hover { background: var(--primary); color: var(--on-dark); }
-.btn-light { background: var(--on-dark); color: var(--primary-deep); }
-.btn-light:hover { background: var(--primary-soft); }
-.btn-outline-light { border: 1.5px solid rgb(var(--on-dark-rgb) / .7); color: var(--on-dark); }
-.btn-outline-light:hover { background: rgb(var(--on-dark-rgb) / .15); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 /* On dark surfaces (photo hero, navy blocks, transparent navbar) the ring turns white to stay visible */
 .text-white :focus-visible, #navbar:not(.solid) :focus-visible { outline-color: var(--focus-on-dark); }
@@ -56,11 +52,9 @@ h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0
 #navbar.solid .nav-link:hover, #navbar.solid .nav-link.active { color: var(--primary-deep); border-color: var(--primary); }
 .burger { color: var(--on-dark); } #navbar.solid .burger { color: var(--primary-deep); }
 
-.hero-shade { background: linear-gradient(to top, rgb(var(--shade-rgb) / .88) 0%, rgb(var(--shade-rgb) / .5) 55%, rgb(var(--shade-rgb) / .65) 100%); }
-
 .img-cover { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
 /* Zoom only on photos that are links or buttons, so it signals something to click */
-a.group:hover .img-cover, button.group:hover .img-cover, .gal-item:hover .img-cover { transform: scale(1.04); }
+a.group:hover .img-cover, button.group:hover .img-cover { transform: scale(1.04); }
 
 /* Skip link: hidden until focused with the keyboard */
 .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 70; background: var(--primary-deep); color: var(--on-dark); padding: .75rem 1rem; border-radius: .5rem; font-weight: 600; }
@@ -70,16 +64,11 @@ a.group:hover .img-cover, button.group:hover .img-cover, .gal-item:hover .img-co
 .link { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
 .text-ink { color: var(--ink); }
 
-/* Content stays visible without JavaScript: the hidden start state applies only once <html> has .js */
-.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
-.js .reveal.in { opacity: 1; transform: none; }
-
 dialog#lightbox { border: 0; border-radius: .5rem; padding: 0; max-width: min(94vw, 60rem); background: var(--surface); }
 dialog#lightbox::backdrop { background: rgb(var(--shade-rgb) / .8); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
   .img-cover, .btn, #navbar { transition: none; }
 }
 
@@ -88,35 +77,6 @@ dialog#lightbox::backdrop { background: rgb(var(--shade-rgb) / .8); }
   background: linear-gradient(rgb(var(--shade-rgb) / .84), rgb(var(--shade-rgb) / .9)), url('/images/desa.jpg') center / cover;
 }
 
-
-/* Gallery filter chips: pills that wrap; 44px tall keeps them easy to tap */
-.chip { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .3rem .9rem; border-radius: 999px; font-size: .875rem; font-weight: 500;
-  border: 1px solid var(--line); background: var(--surface); color: var(--muted); transition: background .2s, color .2s, border-color .2s; }
-.chip:hover { border-color: var(--primary); color: var(--primary); }
-.chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-dark); }
-
-/* Papan pengumuman: warna amber dipakai karena memang menandai pengumuman */
-.notice-board { background: var(--warn-bg); border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent); border-radius: .75rem; padding: 1.75rem; }
-
-/* Bagan struktur pemerintahan: tingkat dari kata di jabatan, garis penghubung dari border */
-.org { --gap: 2rem; --person: 11.5rem; display: grid; justify-items: center; }
-.org-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5rem var(--gap); position: relative; width: 100%; }
-.org-row + .org-row { margin-top: 3rem; }
-.person { width: var(--person); text-align: center; position: relative; }
-.person.lead { width: 14rem; }
-.person-photo { aspect-ratio: 4 / 5; overflow: hidden; border-radius: .5rem; background: var(--tint); margin-bottom: .75rem; }
-.org-row + .org-row .person::before { content: ""; position: absolute; left: 50%; top: -1.5rem; height: 1.5rem; border-left: 2px solid var(--line); }
-.org-row.single::before, .org-row.many::before { content: ""; position: absolute; left: 50%; top: -3rem; height: 1.5rem; border-left: 2px solid var(--line); }
-.org-row.many::after { content: ""; position: absolute; top: -1.5rem; left: calc(50% - (var(--n) - 1) / 2 * (var(--person) + var(--gap))); width: calc((var(--n) - 1) * (var(--person) + var(--gap))); border-top: 2px solid var(--line); }
-@media (max-width: 767px) {
-  .org { justify-items: stretch; }
-  .org-row { flex-direction: column; flex-wrap: nowrap; gap: 1rem; padding-left: calc(var(--depth) * 1.25rem); margin-left: calc(var(--depth) * .5rem); border-left: 2px solid var(--line); }
-  .org-row:first-child { border-left: 0; padding-left: 0; margin-left: 0; }
-  .org-row + .org-row { margin-top: 1rem; }
-  .org-row::before, .org-row::after, .org-row + .org-row .person::before { display: none; }
-  .person, .person.lead { width: 100%; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; align-items: center; text-align: left; }
-  .person-photo { margin-bottom: 0; }
-}
 
 /* ---- Halaman layanan ---- */
 /* Status: coloured dot + text in the table's own font size */

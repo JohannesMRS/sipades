@@ -1,5 +1,4 @@
-/* Landing page "Alam Megah". Hanya dimuat di beranda.
-   Token berada di .lp (bukan :root) agar tidak menimpa variabel bernama sama di app.css. */
+/* Landing page "Alam Megah". Hanya dimuat di beranda, dan beranda tidak memuat app.css. */
 .lp {
   --paper: oklch(24% .052 158); --paper-0: oklch(24% .052 158 / 0); --paper-2: oklch(19.5% .045 158); --paper-3: oklch(29.5% .05 158);
   --ink: oklch(93% .022 88); --ink-2: oklch(84% .03 150); --muted: oklch(75% .042 150); --rule: oklch(38% .05 158);
@@ -18,8 +17,8 @@
 :where(.lp) :is(ul, ol) { list-style: none; }
 :where(.lp) button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
 :where(.lp) a { color: inherit; }
-html, body { overflow-x: clip; }
-html { scroll-padding-top: 5rem; }
+html, body { margin: 0; overflow-x: clip; }
+html { background: oklch(19.5% .045 158); scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 .lp :is(h1, h2, h3) { font-family: var(--display); font-weight: 400; font-synthesis: none; letter-spacing: normal; color: var(--ink); line-height: 1.14; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
 .lp :focus-visible, .lp:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
@@ -281,6 +280,7 @@ html:not(.js) .lp-nav { position: absolute; }
   .lp-trans dl div { display: flex; justify-content: space-between; gap: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .lp, .lp *, .lp::before, .lp::after { animation: none !important; transition: none !important; }
   .js .lp-m { opacity: 1; transform: none; }
   .js .lp-meter:not(.in) span { transform: scaleX(var(--isi)); }

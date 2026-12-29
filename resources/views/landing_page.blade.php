@@ -17,12 +17,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ $v['name'] }}</title>
   <meta name="description" content="Informasi, potensi, dan layanan {{ $v['name'] }} dalam satu platform digital.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js')</script>
   @fonts(['prata', 'manrope'])
-  @vite(['resources/css/app.css', 'resources/css/landing.css', 'resources/js/app.js', 'resources/js/landing.js'])
+  @vite(['resources/css/landing.css', 'resources/js/landing.js'])
 </head>
 <body>
 <x-landing.header :name="$v['name']" :logo="$v['logo']" :menu="$menu" />

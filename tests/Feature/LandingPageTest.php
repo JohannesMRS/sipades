@@ -27,6 +27,13 @@ class LandingPageTest extends TestCase
             ->assertSee('/images/hero-sawah-1600.webp', false);
     }
 
+    public function test_landing_page_does_not_load_google_fonts(): void
+    {
+        $this->get('/')->assertOk()
+            ->assertDontSee('fonts.googleapis.com', false)
+            ->assertSee('Prata', false);
+    }
+
     public function test_hero_button_opens_full_profile_only_when_it_exists(): void
     {
         $setting = VillageSetting::factory()->create(['id' => 1]);
