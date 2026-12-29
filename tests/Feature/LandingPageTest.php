@@ -45,4 +45,19 @@ class LandingPageTest extends TestCase
             $this->assertStringNotContainsString('href="#'.$id.'"', $html);
         }
     }
+
+    public function test_footer_keeps_student_project_note_and_public_information_links(): void
+    {
+        VillageSetting::factory()->create(['id' => 1, 'name' => 'Desa Uji', 'address' => 'Jalan Uji 1', 'phone' => null]);
+
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertSame(1, preg_match('/<footer class="lp lp-footer">.*<\/footer>/s', $html, $footer));
+
+        $this->assertStringContainsString('Ini adalah proyek mata kuliah semata, kesamaan nama, alamat, dan lain-lain merupakan ketidaksengajaan', $footer[0]);
+        $this->assertStringContainsString('Jalan Uji 1', $footer[0]);
+        $this->assertStringNotContainsString('—', $footer[0]);
+        foreach (['apbdes', 'realisasi', 'pembangunan', 'dokumen'] as $route) {
+            $this->assertStringContainsString('href="'.route($route).'"', $footer[0]);
+        }
+    }
 }

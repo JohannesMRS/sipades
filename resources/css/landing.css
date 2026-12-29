@@ -64,6 +64,18 @@ html { scroll-padding-top: 5rem; }
 .lp-hero p { margin-top: 1.25rem; color: var(--ink); font-size: clamp(1.125rem, 1.5vw, 1.375rem); }
 .lp-aksi { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2rem; }
 
+/* Footer */
+.lp-footer { background: var(--paper-2); padding-block: 4rem 2rem; }
+.lp-footer-kolom { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr); gap: 2.5rem; }
+.lp-footer-nama { display: flex; align-items: center; gap: 1rem; font: 400 2rem/1.2 var(--display); color: var(--ink); }
+.lp-footer-nama p { min-width: 0; overflow-wrap: anywhere; }
+.lp-footer-ket { margin-top: 1rem; max-width: 26rem; }
+.lp-footer h2 { font-size: 1.4rem; line-height: 1.25; margin-bottom: .5rem; }
+.lp-footer li a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.lp-footer li a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .35em; }
+.lp-footer-kontak { display: grid; gap: .75rem; padding-top: .5rem; font-size: 1rem; line-height: 1.55; overflow-wrap: anywhere; }
+.lp-catatan { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: 1rem; line-height: 1.55; }
+
 /* Gerak: keadaan tersembunyi hanya berlaku saat JavaScript aktif (.js) */
 .js .lp-m { opacity: 0; transform: translateY(28px); }
 .js .lp-m.in { opacity: 1; transform: none; transition: opacity 1.1s var(--out), transform 1.1s var(--out); transition-delay: calc(var(--i, 0) * 90ms); }
@@ -88,6 +100,7 @@ html { scroll-padding-top: 5rem; }
   html:not(.js) .lp-nav ul { flex-wrap: wrap; gap: 0 1.5rem; }
 }
 @media (max-width: 860px) {
+  .lp-footer-kolom { grid-template-columns: minmax(0, 1fr); }
   .lp-hero::before { background: linear-gradient(to bottom, oklch(var(--scrim) / .84), oklch(var(--scrim) / .68) 60%, oklch(var(--scrim) / 0) 82%); }
 }
 @media (max-width: 520px) {

@@ -306,8 +306,7 @@
 </section>
 </main>
 
-{{-- FOOTER --}}
-<x-site-footer :name="$v['name']" :logo="$v['logo']" :menu="$menu" :transparency="$v['transparency']" :contact="$v['contact']" />
+<x-landing.footer :name="$v['name']" :logo="$v['logo']" :transparency="$v['transparency'] ?? []" :contact="$v['contact']" />
 
 <dialog id="lightbox" aria-label="Pratinjau gambar">
   <button data-close class="absolute right-3 top-3 btn btn-primary !min-h-0 !p-2 size-10" aria-label="Tutup">✕</button>
