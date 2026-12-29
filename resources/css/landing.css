@@ -129,6 +129,23 @@ html:not(.js) .lp-nav { position: absolute; }
 .lp-visi li { padding-block: 1.6rem; border-top: 1px solid var(--rule); font: 400 clamp(1.4rem, 2.3vw, 2rem)/1.38 var(--display); color: var(--paper); overflow-wrap: break-word; }
 .lp-visi li:first-child { border-top: 1.5px solid var(--moss); }
 
+/* Pemerintahan: kepala desa besar di kiri, perangkat lain di kanan */
+.lp-pemdes { background: var(--paper); padding-block: var(--gap); }
+.lp-pemdes-kepala { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.lp-pemdes-kepala p { margin-top: .75rem; }
+.lp-pemdes-isi { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem clamp(1rem, 2vw, 2rem); }
+.lp-pemdes-lain { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 2.5rem clamp(1rem, 2vw, 2rem); }
+.lp-pemdes-banyak { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lp-orang-foto { aspect-ratio: 1; overflow: clip; background: var(--paper-3); }
+.lp-orang-foto img { filter: saturate(.72); transition: filter .8s var(--out), transform 1.4s var(--out); }
+.lp-orang:hover img { filter: none; transform: scale(1.03); }
+.lp-orang h3 { margin-top: 1rem; font-size: 1.4rem; line-height: 1.25; }
+.lp-orang p { font-size: 1rem; font-weight: 500; color: var(--muted); }
+.lp-orang-utama { display: flex; flex-direction: column; }
+.lp-orang-utama .lp-orang-foto { flex: 1 1 auto; position: relative; aspect-ratio: auto; min-height: 30rem; max-height: 56rem; }
+.lp-orang-utama img { position: absolute; inset: 0; }
+.lp-orang-utama h3 { font-size: clamp(1.6rem, 2.6vw, 2.25rem); }
+
 /* Footer */
 .lp-footer { background: var(--paper-2); padding-block: 4rem 2rem; }
 .lp-footer-kolom { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr); gap: 2.5rem; }
@@ -165,7 +182,9 @@ html:not(.js) .lp-nav { position: absolute; }
   html:not(.js) .lp-nav ul { flex-wrap: wrap; gap: 0 1.5rem; }
 }
 @media (max-width: 860px) {
-  .lp-footer-kolom, .lp-profil-isi, .lp-visi .lp-x { grid-template-columns: minmax(0, 1fr); }
+  .lp-footer-kolom, .lp-profil-isi, .lp-visi .lp-x, .lp-pemdes-isi { grid-template-columns: minmax(0, 1fr); }
+  .lp-pemdes-banyak { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lp-orang-utama .lp-orang-foto { flex: none; aspect-ratio: 1; min-height: 0; }
   .lp-profil .lp-foto { aspect-ratio: 4 / 3; }
   .lp-angka { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lp-angka div:nth-child(odd) { padding-left: 0; border-left: 0; }

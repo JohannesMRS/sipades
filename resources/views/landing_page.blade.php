@@ -39,31 +39,8 @@
 
 <x-landing.visi :vision="$v['profile']['vision'] ?? null" :missions="$v['profile']['missions'] ?? []" />
 
-{{-- PEMERINTAHAN --}}
 @if(isset($menu['pemerintahan']))
-<section id="pemerintahan" class="section bg-surface">
-  <div class="container-x">
-    <x-section-heading class="reveal" title="Pemerintahan Desa" text="Perangkat desa yang melayani masyarakat." />
-    @php
-      $orgLevels = collect($v['officials'])->groupBy(fn ($o) => str_contains(strtolower($o['role']), 'kepala desa') ? 0 : (str_contains(strtolower($o['role']), 'sekretaris') ? 1 : 2))->sortKeys()->values();
-    @endphp
-    <div class="org reveal">
-      @foreach($orgLevels as $depth => $people)
-        <div class="org-row {{ $loop->first ? '' : ($people->count() > 1 ? 'many' : 'single') }}" style="--depth: {{ $depth }}; --n: {{ min($people->count(), 4) }}">
-          @foreach($people as $o)
-            <figure class="person {{ $loop->parent->first ? 'lead' : '' }}">
-              <div class="person-photo"><img class="img-cover" loading="lazy" src="{{ $o['photo'] }}" alt="Foto {{ $o['role'] }}"></div>
-              <figcaption>
-                <p class="font-display font-bold leading-snug text-primary-deep">{{ $o['name'] }}</p>
-                <p class="text-sm text-muted">{{ $o['role'] }}</p>
-              </figcaption>
-            </figure>
-          @endforeach
-        </div>
-      @endforeach
-    </div>
-  </div>
-</section>
+<x-landing.pemerintahan :officials="$v['officials']" />
 @endif
 
 {{-- LAYANAN & TRANSPARANSI --}}

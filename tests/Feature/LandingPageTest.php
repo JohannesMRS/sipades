@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\PerangkatDesa;
 use App\Models\PotensiDesa;
 use App\Models\VillageSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -117,6 +118,32 @@ class LandingPageTest extends TestCase
         $this->get('/')->assertOk()
             ->assertSee('<span class="lp-daftar-judul">Kopi Bukit</span>', false)
             ->assertSee('<span class="lp-daftar-judul">Keripik Pisang</span>', false);
+    }
+
+    public function test_village_head_comes_first_and_missing_photo_has_no_image(): void
+    {
+        $this->createOfficial('Ani', 'Sekretaris Desa', 'a.jpg', 1);
+        $this->createOfficial('Citra', 'Wakil Kepala Desa', 'c.jpg', 2);
+        $this->createOfficial('Budi', 'Kepala Desa', '', 3);
+
+        $html = $this->get('/')->assertOk()
+            ->assertSeeInOrder(['<h3>Budi</h3>', '<h3>Ani</h3>', '<h3>Citra</h3>'], false)
+            ->assertSee('src="/storage/a.jpg" alt="Foto Sekretaris Desa"', false)
+            ->assertDontSee('alt="Foto Kepala Desa"', false)
+            ->getContent();
+
+        $this->assertSame(1, substr_count($html, '<h3>Budi</h3>'));
+    }
+
+    private function createOfficial(string $name, string $position, string $image, int $order): void
+    {
+        PerangkatDesa::query()->create([
+            'name' => $name,
+            'position' => $position,
+            'image' => $image,
+            'sort_order' => $order,
+            'is_active' => true,
+        ]);
     }
 
     private function createPotential(string $title, string $category, int $order): void
