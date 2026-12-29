@@ -20,7 +20,11 @@
       </div>
       <div class="lp-foto lp-m" style="--i: 1">
         <div class="lp-geser" data-geser=".07">
-          <img src="{{ $image }}" alt="Suasana {{ $name }}" loading="lazy" @if($image === '/images/desa.jpg') srcset="{{ asset('images/desa-1200.webp') }} 1200w" sizes="(max-width: 860px) 100vw, 40vw" @endif>
+          @if($image === '/images/desa.jpg')
+            <x-landing.foto :src="$image" alt="Suasana {{ $name }}" srcset="{{ asset('images/desa-1200.webp') }} 1200w" sizes="(max-width: 53.75em) 110vw, 70vw" />
+          @else
+            <x-landing.foto :src="$image" alt="Suasana {{ $name }}" sizes="(max-width: 53.75em) 110vw, 70vw" />
+          @endif
         </div>
       </div>
     </div>

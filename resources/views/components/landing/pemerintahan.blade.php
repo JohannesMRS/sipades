@@ -15,7 +15,7 @@
     </div>
     <div class="lp-pemdes-isi">
       <div class="lp-orang lp-orang-utama lp-m">
-        <div class="lp-orang-foto">@if(filled($lead['photo']))<img src="{{ $lead['photo'] }}" alt="Foto {{ $lead['role'] }}" loading="lazy">@endif</div>
+        <div class="lp-orang-foto">@if(filled($lead['photo']))<x-landing.foto :src="$lead['photo']" alt="Foto {{ $lead['role'] }}" sizes="(max-width: 53.75em) 100vw, 45vw" />@endif</div>
         <h3>{{ $lead['name'] }}</h3>
         <p>{{ $lead['role'] }}</p>
       </div>
@@ -23,7 +23,7 @@
         <ul @class(['lp-pemdes-lain', 'lp-pemdes-banyak' => $others->count() > 4])>
           @foreach($others as $official)
             <li class="lp-orang lp-m" style="--i: {{ $loop->iteration }}">
-              <div class="lp-orang-foto">@if(filled($official['photo']))<img src="{{ $official['photo'] }}" alt="Foto {{ $official['role'] }}" loading="lazy">@endif</div>
+              <div class="lp-orang-foto">@if(filled($official['photo']))<x-landing.foto :src="$official['photo']" alt="Foto {{ $official['role'] }}" sizes="(max-width: 53.75em) 60vw, 25vw" />@endif</div>
               <h3>{{ $official['name'] }}</h3>
               <p>{{ $official['role'] }}</p>
             </li>

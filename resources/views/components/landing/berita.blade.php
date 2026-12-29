@@ -17,7 +17,7 @@
         <li class="lp-m" style="--i: {{ $loop->index }}">
           <a href="{{ $item['url'] ?? route('berita') }}">
             @if(filled($item['image'] ?? null))
-              <div class="lp-berita-foto"><img src="{{ $item['image'] }}" alt="" loading="lazy"></div>
+              <div class="lp-berita-foto"><x-landing.foto :src="$item['image']" alt="" sizes="(max-width: 53.75em) 100vw, 55vw" /></div>
             @endif
             <div class="lp-berita-teks">
               <p class="lp-berita-info"><span @class(['lp-pengumuman' => $item['category'] === 'Pengumuman'])>{{ $item['category'] }}</span>, <time @if($item['datetime'] ?? null) datetime="{{ $item['datetime'] }}" @endif>{{ $item['date'] }}</time></p>

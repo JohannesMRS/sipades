@@ -12,7 +12,7 @@
   @if($items->count() === 1)
     @php $photo = $items->first(); @endphp
     <button type="button" class="lp-foto lp-galeri-tunggal" data-foto="{{ $photo['src'] }}" aria-label="Perbesar: {{ $photo['alt'] }}">
-      <span class="lp-geser" data-geser=".08"><img src="{{ $photo['src'] }}" alt="{{ $photo['alt'] }}" loading="lazy"></span>
+      <span class="lp-geser" data-geser=".08"><x-landing.foto :src="$photo['src']" alt="{{ $photo['alt'] }}" sizes="(max-width: 53.75em) 150vw, 100vw" /></span>
     </button>
   @else
     <div class="lp-x">
@@ -25,7 +25,7 @@
       <ul class="lp-galeri-isi lp-m">
         @foreach($items as $photo)
           <li data-kategori="{{ $photo['cat'] }}">
-            <button type="button" data-foto="{{ $photo['src'] }}" aria-label="Perbesar: {{ $photo['alt'] }}"><img src="{{ $photo['src'] }}" alt="{{ $photo['alt'] }}" loading="lazy"></button>
+            <button type="button" data-foto="{{ $photo['src'] }}" aria-label="Perbesar: {{ $photo['alt'] }}"><x-landing.foto :src="$photo['src']" alt="{{ $photo['alt'] }}" sizes="{{ $loop->first ? '100vw' : '(max-width: 53.75em) 60vw, 45vw' }}" /></button>
           </li>
         @endforeach
       </ul>

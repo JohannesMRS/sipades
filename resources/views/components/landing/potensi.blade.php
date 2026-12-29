@@ -13,7 +13,7 @@
     <div class="lp-pilih">
       <div class="lp-layar lp-m" aria-hidden="true">
         @foreach($items as $i => $item)
-          @if(filled($item['image']))<img src="{{ $item['image'] }}" alt="" loading="lazy" data-layar="{{ $i }}" @class(['on' => $i === $open])>@endif
+          @if(filled($item['image']))<x-landing.foto :src="$item['image']" alt="" sizes="65vw" data-layar="{{ $i }}" @class(['on' => $i === $open]) />@endif
         @endforeach
       </div>
       <ul class="lp-daftar lp-m" style="--i: 1">
@@ -26,7 +26,7 @@
             <h3><button type="button" aria-expanded="{{ $i === $open ? 'true' : 'false' }}" aria-controls="lp-potensi-{{ $i }}"><span class="lp-daftar-judul">{{ $byTitle ? $item['title'] : $item['category'] }}</span></button></h3>
             <div class="lp-daftar-isi" id="lp-potensi-{{ $i }}">
               <div>
-                @if(filled($item['image']))<img src="{{ $item['image'] }}" alt="" loading="lazy">@endif
+                @if(filled($item['image']))<x-landing.foto :src="$item['image']" alt="" />@endif
                 @if($detail !== '—')<p class="lp-daftar-nama">{{ $detail }}</p>@endif
                 @if($item['text'] !== '—')<p>{{ $item['text'] }}</p>@endif
               </div>
