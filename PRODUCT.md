@@ -22,7 +22,7 @@ Transparansi anggaran adalah inti situs, bukan pelengkap profil desa. APBDes, re
 
 ## Capabilities and Constraints
 - Desa "Berkah Bahagia" adalah desa fiktif. Situs ini adalah proyek mata kuliah, dan catatan bahwa kesamaan nama dan alamat tidak disengaja harus tetap tampil di footer.
-- Stack yang sudah ada: Laravel, Blade, Tailwind CSS v4, Vite, dan Filament untuk admin. Chart.js telah disetujui untuk grafik anggaran (2026-12-26).
+- Stack yang sudah ada: Laravel, Blade, Tailwind CSS v4, Vite, dan Filament untuk admin. Grafik anggaran berupa batang HTML dan CSS, tanpa library grafik.
 - Teks situs tidak boleh diganti tanpa persetujuan pemilik proyek. Teks baru selalu diusulkan dulu.
 
 ## Brand Commitments
