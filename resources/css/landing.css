@@ -10,7 +10,7 @@
   --moss: oklch(44% .11 130); --krem-text: oklch(33% .045 158); --krem-rule: oklch(80% .035 110); --krem-muted: oklch(42% .05 155); --krem-wash: oklch(24% .052 158 / .08); --notice: oklch(45% .15 30);
   --focus: oklch(92% .13 118); --scrim: 19% .045 158;
   --display: var(--font-prata), Georgia, serif; --body: var(--font-manrope), system-ui, sans-serif;
-  --out: cubic-bezier(.16, 1, .3, 1); --gap: clamp(5rem, 10vw, 9rem);
+  --out: cubic-bezier(.16, 1, .3, 1); --lembut: cubic-bezier(.32, .72, 0, 1); --gap: clamp(5rem, 10vw, 9rem);
 
   font: 400 1.125rem/1.65 var(--body); color: var(--ink-2); -webkit-font-smoothing: antialiased;
 }
@@ -67,7 +67,12 @@ html:not(.js) .lp-nav { position: absolute; }
 .lp-nav li a { display: flex; align-items: center; min-height: 2.75rem; font-size: 1rem; font-weight: 500; text-decoration: none; white-space: nowrap;
   background: linear-gradient(var(--accent), var(--accent)) 0 82% / 0 1.5px no-repeat; transition: background-size .45s var(--out); }
 .lp-nav li a:hover, .lp-nav li a.on { background-size: 100% 1.5px; }
-.lp-menu { display: none; align-items: center; gap: .6rem; min-height: 2.75rem; font-weight: 600; }
+.lp-menu { display: none; align-items: center; justify-content: flex-end; min-width: 2.75rem; min-height: 2.75rem; }
+/* Dua garis ikon menyilang menjadi tanda tutup saat menu terbuka */
+.lp-menu path { transform-origin: 12px 8px; transition: transform .5s var(--lembut); }
+.lp-menu path + path { transform-origin: 12px 16px; }
+.lp-nav.buka .lp-menu path { transform: translateY(4px) rotate(45deg); }
+.lp-nav.buka .lp-menu path + path { transform: translateY(-4px) rotate(-45deg); }
 
 /* Hero */
 .lp-hero { position: relative; isolation: isolate; overflow: clip; height: 100svh; min-height: 42rem; max-height: 75rem; background: var(--paper); }
@@ -253,9 +258,12 @@ html:not(.js) .lp-nav { position: absolute; }
 
 @media (max-width: 70em) {
   .js .lp-menu { display: flex; }
-  .js .lp-nav ul { display: none; position: absolute; inset: 100% 0 auto; gap: 0; max-height: calc(100svh - 5rem); overflow-y: auto; padding: .5rem 1.25rem 1.5rem; background: var(--paper-2); }
-  .js .lp-nav.buka ul { display: grid; }
-  .js .lp-nav li { border-bottom: 1px solid var(--rule); }
+  /* Panel terbuka dari atas ke bawah, lalu tautannya menyusul satu per satu; saat ditutup semuanya naik bersama */
+  .js .lp-nav ul { display: grid; position: absolute; inset: 100% 0 auto; gap: 0; max-height: calc(100svh - 5rem); overflow-y: auto; padding: .5rem 1.25rem 1.5rem; background: var(--paper-2);
+    visibility: hidden; clip-path: inset(0 0 100%); transition: clip-path .4s var(--lembut), visibility 0s .4s; }
+  .js .lp-nav.buka ul { visibility: visible; clip-path: inset(0); transition: clip-path .6s var(--lembut), visibility 0s; }
+  .js .lp-nav li { border-bottom: 1px solid var(--rule); opacity: 0; transform: translateY(-14px); transition: opacity .25s var(--lembut), transform .4s var(--lembut); }
+  .js .lp-nav.buka li { opacity: 1; transform: none; transition: opacity .5s var(--lembut), transform .6s var(--lembut); transition-delay: calc(80ms + var(--i) * 40ms); }
   .js .lp-nav li a { min-height: 3.5rem; font: 400 1.375rem var(--display); }
   /* Tanpa JavaScript menu tampil sebagai daftar biasa di bawah nama desa */
   html:not(.js) .lp-nav { position: static; background: var(--paper-2); }
@@ -295,7 +303,6 @@ html:not(.js) .lp-nav { position: absolute; }
   .lp-nav .lp-x { gap: .5rem; }
   .lp-brand { gap: .4rem; font-size: 1rem; }
   .lp-logo { width: 2rem; height: 2rem; padding: .2rem; }
-  .lp-menu svg { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -8,12 +8,11 @@
       <span class="lp-brand-nama">{{ $name }}</span>
     </a>
     <nav aria-label="Utama">
-      <button type="button" class="lp-menu" aria-expanded="false" aria-controls="lp-menu-daftar">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
-        Menu
+      <button type="button" class="lp-menu" aria-label="Menu" aria-expanded="false" aria-controls="lp-menu-daftar">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg>
       </button>
       <ul id="lp-menu-daftar">
-        @foreach($menu as $id => $label)<li><a href="{{ $urls[$id] ?? $home.'#'.$id }}"@if($active === $id) class="on" aria-current="page"@endif>{{ $label }}</a></li>@endforeach
+        @foreach($menu as $id => $label)<li style="--i: {{ $loop->index }}"><a href="{{ $urls[$id] ?? $home.'#'.$id }}"@if($active === $id) class="on" aria-current="page"@endif>{{ $label }}</a></li>@endforeach
       </ul>
     </nav>
   </div>

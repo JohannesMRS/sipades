@@ -61,6 +61,13 @@ class LandingPageTest extends TestCase
         }
     }
 
+    public function test_icon_only_menu_button_keeps_its_name_for_screen_readers(): void
+    {
+        foreach (['/', '/apbdes'] as $page) {
+            $this->get($page)->assertOk()->assertSee('<button type="button" class="lp-menu" aria-label="Menu" aria-expanded="false"', false);
+        }
+    }
+
     public function test_footer_phone_and_email_are_links_on_every_page(): void
     {
         VillageSetting::factory()->create(['id' => 1, 'phone' => '0812 3456', 'email' => 'desa@example.test']);
