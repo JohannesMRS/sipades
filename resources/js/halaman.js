@@ -28,6 +28,23 @@ const swap = (block, next) => {
     [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: out }));
 };
 
+// Waiting sign, only when the answer takes longer than a moment
+const notice = document.createElement('p');
+notice.className = 'lp lp-memuat';
+notice.setAttribute('role', 'status');
+document.body.append(notice);
+let waiting;
+const showBusy = on => {
+  notice.textContent = on ? 'Memuat…' : '';
+  $('main').classList.toggle('lp-sibuk', on);
+  blocks.forEach(({ element }) => element.setAttribute('aria-busy', on));
+};
+const setBusy = on => {
+  clearTimeout(waiting);
+  if (on) waiting = setTimeout(showBusy, 200, true); else showBusy(false);
+};
+addEventListener('pagehide', () => setBusy(false));
+
 // Year, filters and page numbers: fetch the same page for the new address and swap every [data-isi] that changed
 const yearForm = $('[data-tahun]');
 const filterForm = $('[data-saring]');
@@ -35,6 +52,7 @@ let request;
 const load = async url => {
   request?.abort();
   const current = request = new AbortController();
+  setBusy(true);
   try {
     const response = await fetch(url, { signal: current.signal });
     if (!response.ok) throw new Error(response.status);
@@ -45,6 +63,7 @@ const load = async url => {
       swap(block.element, next);
       block.html = next.innerHTML;
     });
+    setBusy(false);
     const news = $('[data-kabar]');
     if (news) news.textContent = $('[data-hasil]')?.textContent ?? '';
     history.replaceState(null, '', url);

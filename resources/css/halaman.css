@@ -303,6 +303,12 @@ html:not(.js) .lp-dialog-tutup { display: none; }
   .lp-kegiatan td:last-child::before { content: none; }
   .lp-kegiatan .lp-batang { display: none; }
 }
+/* Tanda memuat: isi yang sedang diganti meredup dan label muncul di bawah layar */
+[data-isi] { transition: opacity .3s var(--out); }
+.lp-sibuk [data-isi]:not(.lp-saring) { opacity: .45; }
+.lp-memuat { position: fixed; inset: auto 0 calc(1.5rem + env(safe-area-inset-bottom)); z-index: 50; width: fit-content; margin: 0 auto; padding: .7rem 1.6rem; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink); font-size: 1.0625rem; font-weight: 700; box-shadow: 0 .5rem 1.5rem oklch(var(--scrim) / .35); pointer-events: none; transition: opacity .3s var(--out); }
+.lp-memuat:empty { opacity: 0; transition: none; }
 /* Tanpa JavaScript header kecil sudah berlatar solid */
 @media (max-width: 1120px) {
   html:not(.js) .lp-nav::before { content: none; }

@@ -16,6 +16,7 @@ const setMenu = open => {
 };
 toggle.addEventListener('click', () => setMenu(!nav.classList.contains('buka')));
 links.forEach(a => a.addEventListener('click', () => setMenu(false)));
+nav.addEventListener('focusout', e => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) setMenu(false); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && nav.classList.contains('buka')) { setMenu(false); toggle.focus(); }
 });
