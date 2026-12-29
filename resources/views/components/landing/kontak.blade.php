@@ -1,11 +1,6 @@
 @props(['contact' => []])
 @php
-  $phone = preg_replace('/[^0-9+]/', '', (string) ($contact['phone'] ?? ''));
-  $email = (string) ($contact['email'] ?? '');
-  $links = array_filter([
-      'phone' => $phone !== '' ? 'tel:'.$phone : null,
-      'email' => filter_var($email, FILTER_VALIDATE_EMAIL) ? 'mailto:'.$email : null,
-  ]);
+  $links = \App\Support\ContactLinks::for($contact);
   $details = collect(['address' => 'Alamat', 'phone' => 'Telepon', 'email' => 'Email', 'hours' => 'Jam Operasional'])
       ->reject(fn (string $label, string $key): bool => blank($contact[$key] ?? null) || $contact[$key] === '—');
 @endphp

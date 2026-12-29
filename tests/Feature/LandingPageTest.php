@@ -61,6 +61,18 @@ class LandingPageTest extends TestCase
         }
     }
 
+    public function test_footer_phone_and_email_are_links_on_every_page(): void
+    {
+        VillageSetting::factory()->create(['id' => 1, 'phone' => '0812 3456', 'email' => 'desa@example.test']);
+
+        foreach (['/', '/apbdes'] as $page) {
+            $footer = strstr($this->get($page)->assertOk()->getContent(), '<footer');
+
+            $this->assertStringContainsString('<a href="tel:08123456">0812 3456</a>', $footer);
+            $this->assertStringContainsString('<a href="mailto:desa@example.test">desa@example.test</a>', $footer);
+        }
+    }
+
     public function test_footer_keeps_student_project_note_and_public_information_links(): void
     {
         VillageSetting::factory()->create(['id' => 1, 'name' => 'Desa Uji', 'address' => 'Jalan Uji 1', 'phone' => null]);

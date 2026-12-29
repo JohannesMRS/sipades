@@ -1,6 +1,7 @@
 @props(['name', 'logo', 'transparency' => [], 'contact' => []])
 @php
-  $details = collect(['address', 'phone', 'email'])->map(fn (string $key): ?string => $contact[$key] ?? null)->reject(fn (?string $value): bool => blank($value) || $value === '—');
+  $links = \App\Support\ContactLinks::for($contact);
+  $details = collect($contact)->only(['address', 'phone', 'email'])->reject(fn (?string $value): bool => blank($value) || $value === '—');
 @endphp
 <footer class="lp lp-footer">
   <div class="lp-x">
@@ -22,7 +23,7 @@
         <div>
           <h2>Kontak</h2>
           <ul class="lp-footer-kontak">
-            @foreach($details as $detail)<li>{{ $detail }}</li>@endforeach
+            @foreach($details as $key => $detail)<li>@if(isset($links[$key]))<a href="{{ $links[$key] }}">{{ $detail }}</a>@else{{ $detail }}@endif</li>@endforeach
           </ul>
         </div>
       @endif
