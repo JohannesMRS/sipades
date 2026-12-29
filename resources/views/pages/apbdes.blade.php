@@ -1,5 +1,6 @@
 @extends('layouts.halaman')
 @section('title', 'APBDes')
+@section('meta-description', 'Anggaran Pendapatan dan Belanja Desa: dari mana dana desa berasal dan untuk apa dana tersebut digunakan.')
 @section('content')
 @php
   use App\Support\Rupiah;

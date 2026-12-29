@@ -1,5 +1,6 @@
 @extends('layouts.halaman')
 @section('title', 'Realisasi Anggaran')
+@section('meta-description', 'Pantau penggunaan anggaran desa: berapa yang direncanakan, berapa yang sudah terpakai, dan berapa yang tersisa.')
 @section('content')
 @php
   use App\Support\Rupiah;

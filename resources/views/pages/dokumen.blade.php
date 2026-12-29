@@ -1,5 +1,6 @@
 @extends('layouts.halaman')
 @section('title', 'Dokumen Publik')
+@section('meta-description', 'Tempat warga mencari dan mengunduh dokumen resmi pemerintah desa, seperti peraturan desa, laporan keuangan, dan rencana kerja.')
 @section('content')
 <x-halaman.kepala title="Dokumen Publik" text="Tempat warga mencari dan mengunduh dokumen resmi pemerintah desa, seperti peraturan desa, laporan keuangan, dan rencana kerja." crumb="Anggaran Desa" :crumb-url="route('apbdes')" tabs />
 

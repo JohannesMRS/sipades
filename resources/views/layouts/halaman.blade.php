@@ -24,6 +24,7 @@
   @hasSection('meta-description')
     <meta name="description" content="@yield('meta-description')">
   @endif
+  <x-landing.ikon :logo="$logo" />
   <x-landing.js />
   @fonts(['prata', 'manrope'])
   @vite(['resources/css/landing.css', 'resources/css/halaman.css', 'resources/js/halaman.js'])

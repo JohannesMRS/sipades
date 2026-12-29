@@ -93,4 +93,26 @@ class VillageSettingTest extends TestCase
         Storage::disk('public')->assertExists($logo);
         $this->get('/')->assertSee('src="'.asset('storage/'.$logo).'"', false);
     }
+
+    public function test_browser_tab_icon_follows_the_logo(): void
+    {
+        $setting = VillageSetting::factory()->create(['id' => 1, 'logo' => null]);
+
+        foreach (['/', '/apbdes'] as $page) {
+            $this->get($page)->assertSee('<link rel="icon" href="'.asset('favicon.ico').'">', false);
+        }
+
+        $setting->update(['logo' => 'desa/logo-baru.png']);
+
+        foreach (['/', '/apbdes'] as $page) {
+            $this->get($page)->assertSee('<link rel="icon" href="'.asset('storage/desa/logo-baru.png').'">', false);
+        }
+    }
+
+    public function test_public_pages_have_a_search_description(): void
+    {
+        foreach (['/', '/apbdes', '/realisasi-anggaran', '/informasi-pembangunan', '/dokumen-publik', '/berita'] as $page) {
+            $this->assertMatchesRegularExpression('/<meta name="description" content="[^"]{40,}">/', $this->get($page)->getContent(), $page);
+        }
+    }
 }

@@ -1,5 +1,6 @@
 @extends('layouts.halaman')
 @section('title', 'Informasi Pembangunan')
+@section('meta-description', 'Proyek pembangunan desa yang sudah selesai, sedang berjalan, dan akan dilaksanakan.')
 @section('content')
 <x-halaman.kepala title="Informasi Pembangunan" text="Proyek pembangunan desa yang sudah selesai, sedang berjalan, dan akan dilaksanakan." crumb="Anggaran Desa" :crumb-url="route('apbdes')" tabs />
 

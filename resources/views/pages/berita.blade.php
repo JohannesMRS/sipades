@@ -1,5 +1,6 @@
 @extends('layouts.halaman')
 @section('title', 'Informasi & Berita')
+@section('meta-description', 'Kabar terbaru, pengumuman penting, dan informasi publik dari desa.')
 @section('content')
 <x-halaman.kepala title="Informasi & Berita" text="Kabar terbaru, pengumuman penting, dan informasi publik dari desa." crumb="Informasi" :crumb-url="url('/').'#informasi'" plain />
 
